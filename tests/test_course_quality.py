@@ -71,6 +71,18 @@ class PublicationTests(unittest.TestCase):
                 if cell["cell_type"]=="code":
                     ast.parse("".join(cell["source"]),filename=str(notebook))
 
+
+    def test_desktop_ui_stylesheet_is_registered(self):
+        config = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+        stylesheet = ROOT / "docs/stylesheets/desktop-ui.css"
+        self.assertIn("stylesheets/desktop-ui.css", config)
+        self.assertTrue(stylesheet.exists())
+        css = stylesheet.read_text(encoding="utf-8")
+        self.assertIn("@media screen and (min-width: 1280px)", css)
+        self.assertIn("@media screen and (min-width: 1600px)", css)
+        self.assertIn('[data-md-color-scheme="slate"]', css)
+        self.assertIn("prefers-reduced-motion", css)
+
     def test_browser_demo_ids_match_csv(self):
         with (ROOT/"datasets/day03_demo.csv").open(encoding="utf-8",newline="") as f:
             ids={row["doc_id"] for row in csv.DictReader(f)}
