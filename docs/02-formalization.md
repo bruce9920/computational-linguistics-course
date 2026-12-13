@@ -81,7 +81,7 @@ $$
 
 ## 3. 有限状态自动机（Finite-State Automaton）
 
-有限状态自动机（FSA）可以表示为：
+有限状态自动机（FSA）可以用五元组 `M = (Q, Σ, δ, q₀, F)` 表示。
 
 $$
 M=(Q,\Sigma,\delta,q_0,F)
