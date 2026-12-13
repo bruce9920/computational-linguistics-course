@@ -87,6 +87,8 @@ nav:
       - 第五讲：概率论基础: 05-probability.md
       - 第六讲：信息论: 06-information-theory.md
       - 第七讲：统计语言模型: 07-ngram-language-model.md
+      - 第八讲：语言模型平滑: 08-language-model-smoothing.md
+      - 第九讲：序列标注模型: 09-sequence-labeling.md
   - 学习与实践:
       - 学习指南: learning-guide.md
       - 代码实践: notebooks.md

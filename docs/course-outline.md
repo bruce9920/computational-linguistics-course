@@ -31,8 +31,8 @@
 | 05 | [概率论基础](05-probability.md) | 联合概率、条件概率、贝叶斯公式 | **讲义和实验已发布** |
 | 06 | [信息论](06-information-theory.md) | 熵、交叉熵、互信息、困惑度 | **讲义和实验已发布** |
 | 07 | [统计语言模型](07-ngram-language-model.md) | Unigram、Bigram、N-gram | **讲义和实验已发布** |
-| 08 | 语言模型平滑 | 数据稀疏、平滑方法 | 规划中 |
-| 09 | 序列标注模型 | HMM、Viterbi、CRF | 规划中 |
+| 08 | [语言模型平滑](08-language-model-smoothing.md) | 数据稀疏、加法平滑、回退与插值 | **讲义和实验已发布** |
+| 09 | [序列标注模型](09-sequence-labeling.md) | HMM、Viterbi、线性链 CRF | **讲义和实验已发布** |
 
 ### 模块三｜语言学核心问题的计算分析
 

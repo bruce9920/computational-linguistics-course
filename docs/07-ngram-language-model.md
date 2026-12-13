@@ -168,4 +168,4 @@ else:
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 3</p>
 </div>
 
-[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/07-ngram-language-model.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/07-ngram-language-model.md) · [上一讲](06-information-theory.md)
+[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/07-ngram-language-model.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/07-ngram-language-model.md) · [上一讲](06-information-theory.md) · [下一讲](08-language-model-smoothing.md)

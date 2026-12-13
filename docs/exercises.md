@@ -19,6 +19,10 @@
 
 - Day 07：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/07-ngram-language-model.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/07-ngram-language-model.md)
 
+- Day 08：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/08-language-model-smoothing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/08-language-model-smoothing.md)
+
+- Day 09：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/09-sequence-labeling.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/09-sequence-labeling.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

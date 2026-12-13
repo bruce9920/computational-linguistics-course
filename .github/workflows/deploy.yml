@@ -51,7 +51,7 @@ jobs:
                   if line == "$":
                       raise SystemExit(f"{source}:{line_number}: use $ on its own line for display math")
 
-          for lesson in ("02-formalization", "03-corpus-design", "05-probability", "06-information-theory", "07-ngram-language-model"):
+          for lesson in ("02-formalization", "03-corpus-design", "05-probability", "06-information-theory", "07-ngram-language-model", "08-language-model-smoothing", "09-sequence-labeling"):
               page = Path("site", lesson, "index.html").read_text()
               formulas = re.findall(r'<(?:span|div) class="arithmatex">', page)
               rendered = re.findall(r'<(?:span|div) class="arithmatex"><math\b', page)
