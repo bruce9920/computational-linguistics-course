@@ -15,6 +15,8 @@
 
 ## 已提供的实践
 
+- [Day 01：中文歧义与词语切分（Python）](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/ambiguity_demo.py)
+
 - [Day 02：微型 CFG 生成器](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-formal-grammar.ipynb)
 
 ## 计划中的实践

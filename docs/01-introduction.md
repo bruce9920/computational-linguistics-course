@@ -149,7 +149,15 @@
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 3</p>
 </div>
 
-## 7. 研究型思考
+## 7. Python 实践：用规则演示语境消歧
+
+[运行 Day 01 歧义分析源代码](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/ambiguity_demo.py)。程序展示两个**人工指定的**切分方案，并使用明确的语境关键词选择解释。它不是训练出的分词器；目的在于区分“观察到歧义”和“设计消歧模型”两个步骤。
+
+```bash
+python src/linguistics/ambiguity_demo.py
+```
+
+## 8. 研究型思考
 
 假设你想研究“大语言模型生成的中文与人类自然写作究竟有哪些差异”：
 

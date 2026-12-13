@@ -20,7 +20,7 @@
 
 <div class="grid cards" markdown>
 
--   :material-book-open-page-variant: **课程大纲**
+-   **课程大纲**
 
     ---
 
@@ -28,7 +28,7 @@
 
     [查看课程大纲](course-outline.md)
 
--   :material-school-outline: **正式课程**
+-   **正式课程**
 
     ---
 
@@ -36,7 +36,7 @@
 
     [第一讲：什么是计算语言学？](01-introduction.md) · [第二讲：语言的形式化表示](02-formalization.md)
 
--   :material-code-braces: **代码实践**
+-   **代码实践**
 
     ---
 
@@ -44,7 +44,7 @@
 
     [进入代码实践](notebooks.md)
 
--   :material-pencil-ruler: **练习与项目**
+-   **练习与项目**
 
     ---
 
