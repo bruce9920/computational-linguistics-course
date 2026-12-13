@@ -1,20 +1,80 @@
-site_name: 计算语言学课程
-site_description: 从语言学理论到计算建模的中文系统课程
-site_url: ""
+site_name: 计算语言学：理论、方法与研究实践
+site_description: 一套从语言学理论到计算建模的 24 周中文系统课程
+site_url: https://bruce9920.github.io/computational-linguistics-course/
 repo_url: https://github.com/bruce9920/computational-linguistics-course
 repo_name: bruce9920/computational-linguistics-course
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026
+
 theme:
   name: material
   language: zh
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: 切换深色模式
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: 切换浅色模式
   features:
+    - navigation.instant
     - navigation.tabs
     - navigation.sections
     - navigation.top
+    - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css
+
 nav:
   - 首页: index.md
-  - 课程路线图: course-roadmap.md
-  - 第一章: 01-introduction.md
-  - 代码实践: ../notebooks/README.md
+  - 课程体系:
+      - 24 周课程大纲: course-outline.md
+      - 模块一：基础与形式化: modules/module-01.md
+      - 模块二：统计计算: modules/module-02.md
+      - 模块三：语言学计算分析: modules/module-03.md
+      - 模块四：机器学习与神经 NLP: modules/module-04.md
+      - 模块五：大语言模型: modules/module-05.md
+      - 模块六：论文与独立研究: modules/module-06.md
+  - 正式课程:
+      - 第一讲：什么是计算语言学？: 01-introduction.md
+  - 学习与实践:
+      - 学习指南: learning-guide.md
+      - 代码实践: notebooks.md
+      - 课后练习: exercises.md
+      - 综合项目: projects.md
+  - 关于:
+      - 项目说明: about.md
