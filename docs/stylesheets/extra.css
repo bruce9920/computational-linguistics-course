@@ -101,3 +101,9 @@
   .cl-compact-select { width: 100%; max-width: 100%; }
   .cl-widget .cl-button-row { align-items: stretch; }
 }
+
+/* Two clearly separated alternatives in the Day 01 design experiment. */
+.cl-design-switch { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:.85rem; align-items:stretch; }
+.cl-design-switch .cl-button { width:100%; min-height:48px; padding:.65rem .9rem; border:2px solid #94a3b8; border-radius:10px; font-size:.84rem; font-weight:700; text-align:center; background:transparent; color:var(--md-default-fg-color); }
+.cl-design-switch .cl-button.is-active { background:#d1fae5; border-color:#0f766e; color:#065f46; box-shadow:inset 0 0 0 1px rgba(15,118,110,.15); }
+@media(max-width:440px) { .cl-design-switch { grid-template-columns:1fr; gap:.5rem; } }

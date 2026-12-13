@@ -130,9 +130,9 @@
 
 <div class="cl-widget" data-cl-widget="day1-design">
   <div class="cl-widget-heading">控制体裁分布前后，平均句长差异会如何变化？</div>
-  <div class="cl-button-row">
-    <button type="button" class="cl-button is-active" data-cl-design="unmatched">体裁不匹配</button>
-    <button type="button" class="cl-button" data-cl-design="matched">体裁匹配</button>
+  <div class="cl-button-row cl-design-switch" role="group" aria-label="体裁分布对照方案">
+    <button type="button" class="cl-button is-active" aria-pressed="true" data-cl-design="unmatched">体裁不匹配</button>
+    <button type="button" class="cl-button" aria-pressed="false" data-cl-design="matched">体裁匹配</button>
   </div>
   <p class="cl-feedback" data-cl-design-counts aria-live="polite">人类：2 篇学术 + 8 篇新闻；AI：8 篇学术 + 2 篇新闻。</p>
   <div class="cl-agreement-results">

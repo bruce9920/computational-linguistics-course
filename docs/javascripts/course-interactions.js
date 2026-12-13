@@ -290,7 +290,7 @@
       matched: {human: [5, 5], ai: [5, 5]}
     };
     const means = {human: [24, 12], ai: [26, 14]};
-    const buttons = $(root, "[data-cl-design]");
+    const buttons = $$(root, "[data-cl-design]");
     const counts = $(root, "[data-cl-design-counts]");
     const humanOutput = $(root, "[data-cl-design-human]");
     const aiOutput = $(root, "[data-cl-design-ai]");
