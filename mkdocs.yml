@@ -26,7 +26,6 @@ theme:
         icon: material/weather-sunny
         name: 切换浅色模式
   features:
-    - navigation.instant
     - navigation.tabs
     - navigation.sections
     - navigation.top
