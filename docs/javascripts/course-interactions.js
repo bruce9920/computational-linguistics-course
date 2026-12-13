@@ -286,14 +286,14 @@
     if (root.dataset.clReady) return;
     root.dataset.clReady = "1";
     const scenarios = {
-      unmatched: {human: [2, 8], ai: [8, 2]},
-      matched: {human: [5, 5], ai: [5, 5]}
+      unmatched: {museum_a: [2, 8], museum_b: [8, 2]},
+      matched: {museum_a: [5, 5], museum_b: [5, 5]}
     };
-    const means = {human: [24, 12], ai: [26, 14]};
+    const means = {museum_a: [24, 12], museum_b: [26, 14]};
     const buttons = $$(root, "[data-cl-design]");
     const counts = $(root, "[data-cl-design-counts]");
-    const humanOutput = $(root, "[data-cl-design-human]");
-    const aiOutput = $(root, "[data-cl-design-ai]");
+    const museumAOutput = $(root, "[data-cl-design-museum-a]");
+    const museumBOutput = $(root, "[data-cl-design-museum-b]");
     const diffOutput = $(root, "[data-cl-design-diff]");
     const explanation = $(root, "[data-cl-design-explain]");
     function weighted(group, weights) {
@@ -309,16 +309,16 @@
         b.classList.toggle("is-active", selected);
         b.setAttribute("aria-pressed", selected ? "true" : "false");
       });
-      const h = weighted("human", scenario.human);
-      const a = weighted("ai", scenario.ai);
-      counts.textContent = "人类：" + scenario.human[0] + " 篇学术 + " +
-        scenario.human[1] + " 篇新闻；AI：" + scenario.ai[0] +
-        " 篇学术 + " + scenario.ai[1] + " 篇新闻。";
-      humanOutput.textContent = h.toFixed(1);
-      aiOutput.textContent = a.toFixed(1);
-      diffOutput.textContent = "+" + (a-h).toFixed(1);
+      const museumAMean = weighted("museum_a", scenario.museum_a);
+      const museumBMean = weighted("museum_b", scenario.museum_b);
+      counts.textContent = "甲馆：" + scenario.museum_a[0] + " 篇展览介绍 + " +
+        scenario.museum_a[1] + " 篇参观须知。乙馆：" + scenario.museum_b[0] +
+        " 篇展览介绍 + " + scenario.museum_b[1] + " 篇参观须知。";
+      museumAOutput.textContent = museumAMean.toFixed(1);
+      museumBOutput.textContent = museumBMean.toFixed(1);
+      diffOutput.textContent = "+" + (museumBMean - museumAMean).toFixed(1);
       explanation.textContent = mode === "unmatched" ?
-        "总差异被不一致的文体构成放大；仅凭 +9.2 字不能判断作者类型效应。" :
+        "两馆样本的体裁比例不同，合并后的差值扩大到了 9.2 字。" :
         "匹配体裁比例之后，合并差值等于各体裁内部的 +2 字。仍需考虑其他混杂因素。";
     }
     buttons.forEach(b => b.addEventListener("click", () => render(b.dataset.clDesign)));

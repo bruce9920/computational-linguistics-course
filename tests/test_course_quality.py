@@ -16,14 +16,14 @@ LESSONS = [ROOT / "docs" / f"{n:02d}-{slug}.md" for n,slug in
 class ResearchDesignTests(unittest.TestCase):
     def test_confounded_and_matched_means(self):
         a, b = comparison("unmatched"), comparison("matched")
-        self.assertAlmostEqual(a["human"],14.4)
-        self.assertAlmostEqual(a["ai"],23.6)
+        self.assertAlmostEqual(a["museum_a"],14.4)
+        self.assertAlmostEqual(a["museum_b"],23.6)
         self.assertAlmostEqual(a["difference"],9.2)
-        self.assertAlmostEqual(b["human"],18.0)
-        self.assertAlmostEqual(b["ai"],20.0)
+        self.assertAlmostEqual(b["museum_a"],18.0)
+        self.assertAlmostEqual(b["museum_b"],20.0)
         self.assertAlmostEqual(b["difference"],2.0)
         with self.assertRaises(ValueError):
-            weighted_mean("human", {"academic": -1})
+            weighted_mean("museum_a", {"exhibits": -1})
 
     def test_np_hierarchies(self):
         for size in range(2,6):

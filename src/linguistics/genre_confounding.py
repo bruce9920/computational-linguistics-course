@@ -3,17 +3,17 @@
 The means are invented for teaching; NOT real measurements.
 """
 GENRE_MEANS = {
-    "human": {"academic": 24., "news": 12.},
-    "ai": {"academic": 26., "news": 14.},
+    "museum_a": {"exhibits": 24., "visitor_info": 12.},
+    "museum_b": {"exhibits": 26., "visitor_info": 14.},
 }
 DESIGNS = {
     "unmatched": {
-        "human": {"academic": 2, "news": 8},
-        "ai": {"academic": 8, "news": 2},
+        "museum_a": {"exhibits": 2, "visitor_info": 8},
+        "museum_b": {"exhibits": 8, "visitor_info": 2},
     },
     "matched": {
-        "human": {"academic": 5, "news": 5},
-        "ai": {"academic": 5, "news": 5},
+        "museum_a": {"exhibits": 5, "visitor_info": 5},
+        "museum_b": {"exhibits": 5, "visitor_info": 5},
     },
 }
 
@@ -32,9 +32,9 @@ def weighted_mean(source: str, counts: dict[str, int]) -> float:
 def comparison(design: str) -> dict[str, float]:
     if design not in DESIGNS:
         raise ValueError("Unknown design")
-    human = weighted_mean("human", DESIGNS[design]["human"])
-    ai = weighted_mean("ai", DESIGNS[design]["ai"])
-    return {"human": human, "ai": ai, "difference": ai - human}
+    museum_a = weighted_mean("museum_a", DESIGNS[design]["museum_a"])
+    museum_b = weighted_mean("museum_b", DESIGNS[design]["museum_b"])
+    return {"museum_a": museum_a, "museum_b": museum_b, "difference": museum_b - museum_a}
 
 if __name__ == "__main__":
     for name in DESIGNS:

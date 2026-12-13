@@ -31,7 +31,7 @@ function fixture() {
   const unmatched=new Node({dataset:{clDesign:"unmatched"},classes:["is-active"]});
   const matched=new Node({dataset:{clDesign:"matched"}});
   const fields={};
-  for(const s of ["counts","human","ai","diff","explain"]) {
+  for(const s of ["counts","museum-a","museum-b","diff","explain"]) {
     fields["[data-cl-design-"+s+"]"]=new Node();
   }
   const container=new Node();
@@ -51,15 +51,15 @@ vm.runInNewContext(fs.readFileSync(filename,"utf8"),{window:win,document:doc},{f
 function check(field,value) {
   assert.equal(current.fields["[data-cl-design-"+field+"]"].textContent,value);
 }
-check("human","14.4");
-check("ai","23.6");
+check("museum-a","14.4");
+check("museum-b","23.6");
 check("diff","+9.2");
 assert.equal(current.unmatched.attributes["aria-pressed"],"true");
 assert.equal(current.matched.attributes["aria-pressed"],"false");
 
 current.matched.click();
-check("human","18.0");
-check("ai","20.0");
+check("museum-a","18.0");
+check("museum-b","20.0");
 check("diff","+2.0");
 assert.equal(current.matched.classList.contains("is-active"),true);
 assert.equal(current.unmatched.classList.contains("is-active"),false);

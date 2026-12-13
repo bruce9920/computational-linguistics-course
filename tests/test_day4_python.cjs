@@ -16,7 +16,7 @@ for (const [name, source] of Object.entries(examples)) {
     assert.match(result.stdout, /词次： 7/);
   }
   if (name === "challenge") assert.match(result.stdout, /生命词频： 0/);
-  if (name === "normalize") assert.match(result.stdout, /规范化后的 AI： 2/);
+  if (name === "normalize") assert.match(result.stdout, /规范化后的 ID： 2/);
   if (name === "extract") assert.match(result.stdout, /研究生命起源/);
 }
 console.log("Day 04 Python examples passed");

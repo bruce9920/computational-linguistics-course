@@ -22,7 +22,7 @@
 
 **语料库（corpus）** 是为了明确目标系统收集、组织和记录的语言材料集合，可以是文字、转写语音或其他语言数据。语料往往含文体、作者、来源、时间、采集和标注等元数据。
 
-例如研究“大语言模型生成语言是否比人类写作更加同质化”，如果人工文本全部来自小说，模型文本全部是论文摘要，即使有统计显著的差异，也无法判断差异来自**文本来源**还是**写作任务**。
+例如比较两家图书馆在通知中使用“请”的频率。甲馆样本全是闭馆公告，乙馆样本全是活动邀请。图书馆和通知类型同时变化，即使观察到频率差异，也难以判断各自的影响。
 
 ![从语言研究问题到语料分析的流程](assets/images/day3-pipeline.svg)
 
@@ -30,11 +30,11 @@
 
 ## 二、目标总体、抽样框与样本
 
-| 概念 | 含义 | 研究型摘要示例 |
+| 概念 | 含义 | 图书馆公告示例 |
 |---|---|---|
-| 目标总体 | 希望将结论推广至的对象 | 某时期中文科研摘要 |
-| 抽样框 | 实际有机会被抽中的材料 | 可检索的若干期刊数据库 |
-| 样本 | 实际进入分析的材料 | 采集的 300 篇摘要 |
+| 目标总体 | 希望将结论推广至的对象 | 某市公共图书馆一年内发布的公告 |
+| 抽样框 | 实际有机会被抽中的材料 | 可检索的图书馆官网公告档案 |
+| 样本 | 实际进入分析的材料 | 按月份和公告类型抽取的 300 条公告 |
 
 即使在数据库里随机抽样，也不能自动代表**数据库之外**的材料。抽样框的覆盖偏差无法仅靠增大样本量解决。
 
@@ -214,12 +214,12 @@ python src/corpus/corpus_lab.py
     <p class="cl-explanation" hidden>若目标是泛化到未见作者，必须将同一作者的数据作为一个分组。</p>
   </section>
   <section class="cl-question" data-correct="C">
-    <h4>5. 比较人机摘要，哪种设计最有助于排除写作任务的混杂？</h4>
-    <button type="button" data-option="A">A. 人类写小说，模型写摘要</button>
-    <button type="button" data-option="B">B. 只增加模型的样本量</button>
-    <button type="button" data-option="C">C. 同一原文基础上采集人类与模型摘要，并控制生成与评价条件</button>
-    <button type="button" data-option="D">D. 只对比模型推理速度</button>
-    <p class="cl-explanation" hidden>同源配对可以控制主题与原文条件，仍需说明人类编辑、模型版本、提示词等剩余混杂因素。</p>
+    <h4>5. 比较两家图书馆的闭馆通知，哪种抽样方式更能控制闭馆原因？</h4>
+    <button type="button" data-option="A">A. 甲馆只取节假日闭馆，乙馆只取设备维修闭馆</button>
+    <button type="button" data-option="B">B. 只增加乙馆通知数量</button>
+    <button type="button" data-option="C">C. 按同一节假日配对抽取两馆的闭馆通知</button>
+    <button type="button" data-option="D">D. 比较两个网站的加载时间</button>
+    <p class="cl-explanation" hidden>以同一节假日配对，可以控制闭馆原因和日期。还可以记录发布渠道与通知模板。</p>
   </section>
   <div class="cl-quiz-actions"><button type="button" class="cl-primary" data-cl-check>检查答案</button><button type="button" class="cl-button" data-cl-reset>重新作答</button></div>
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 5</p>
@@ -227,9 +227,9 @@ python src/corpus/corpus_lab.py
 
 ## 八、课后研究题
 
-设计一个“中文研究型摘要的人机对照语料库”，用 150–250 字写出：研究问题、目标总体、抽样框、分析单位、配对规则、元数据、混杂控制和数据划分方式。
+设计一个“两家图书馆的闭馆通知语料库”，用 150–250 字写出：研究问题、目标总体、抽样框、分析单位、配对规则、元数据、混杂控制和数据划分方式。
 
-**一个关键追问**：即使人类摘要与模型摘要都基于同一原文，它们的编辑过程是否一定可比？如果不一定，你将怎样记录和处理？
+**一个关键追问**：如果某家图书馆只存档官网通知，另一家同时保留公众号通知，你会怎样记录渠道并处理重复发布？
 
 ## 推荐阅读
 

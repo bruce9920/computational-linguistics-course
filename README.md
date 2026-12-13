@@ -50,7 +50,7 @@
 | [02 统计计算语言学](docs/modules/module-02.md) | 5–9 | 概率论、信息论、N-gram、平滑、HMM/CRF | 第五讲已发布 |
 | [03 语言学核心问题的计算分析](docs/modules/module-03.md) | 10–13 | 形态、句法、语义、语用与篇章 | 规划中 |
 | [04 机器学习与神经网络 NLP](docs/modules/module-04.md) | 14–18 | 分类、词向量、RNN、Attention、Transformer | 规划中 |
-| [05 大语言模型与前沿研究](docs/modules/module-05.md) | 19–21 | BERT/GPT、生成机制、语言差异研究 | 规划中 |
+| [05 大语言模型与前沿研究](docs/modules/module-05.md) | 19–21 | BERT/GPT、生成机制、生成结果评价 | 规划中 |
 | [06 学术论文阅读与独立研究](docs/modules/module-06.md) | 22–24 | 论文阅读、研究复现、独立项目 | 规划中 |
 
 ## 学习方式

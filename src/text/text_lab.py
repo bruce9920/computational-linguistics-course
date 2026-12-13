@@ -3,7 +3,7 @@ import re
 import unicodedata
 from collections import Counter
 
-SAMPLE = "ＡＩ研究生命起源，AI研究生命。"
+SAMPLE = "ＩＤ：研究生命起源，ID：研究生命。"
 WORDS = ("研究", "生命", "起源")
 # 保留连续 ASCII 字母、连续 ASCII 数字与基本汉字区的连续片段。
 CHUNKS = re.compile(r"[A-Za-z]+|[0-9]+|[\u4e00-\u9fff]+")

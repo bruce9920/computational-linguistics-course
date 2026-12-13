@@ -28,11 +28,11 @@
 
 三个关键词：
 
-- **自然语言**：人类自然形成和使用的语言，例如汉语、英语。
+- **自然语言**：社群在日常交流中形成和使用的语言，例如汉语、英语。
 - **计算表示**：将语言现象转化为计算机可以处理的数据结构或形式系统。
 - **计算模型**：利用数学、统计学和算法描述语言现象，并对语言进行分析或预测。
 
-计算语言学不只是让计算机翻译、聊天或生成文章。它还可以研究语言是否具有统计规律、不同语言的句法结构有哪些共性、词义如何通过上下文体现，以及人类语言与机器生成语言有哪些系统性差异。
+计算语言学不只是让计算机翻译、聊天或生成文章。它还可以研究语言是否具有统计规律、不同语言的句法结构有哪些共性、词义如何通过上下文体现，以及不同地区的人怎样称呼同一事物。
 
 ## 2. 计算语言学与 NLP
 
@@ -119,14 +119,14 @@
 
 ### 课堂实验：体裁混杂如何改变“总体差异”？
 
-假设研究人类与 AI 文本的平均句长。下面的数值**全部为人工构造的教学数字**，不是实测结果。
+假设你想比较甲、乙两座博物馆官网的平均句长。每篇材料先计算句长均值，再按篇加权合并。下面的数值**全部为人工构造的教学数字**，不是实测结果。
 
-| 文体 | 人类平均句长 | AI 平均句长 | 文体内差异 |
+| 文体 | 甲馆平均句长 | 乙馆平均句长 | 文体内差异 |
 |---|---:|---:|---:|
-| 学术 | 24 字 | 26 字 | +2 字 |
-| 新闻 | 12 字 | 14 字 | +2 字 |
+| 展览介绍 | 24 字 | 26 字 | +2 字 |
+| 参观须知 | 12 字 | 14 字 | +2 字 |
 
-两个文体内部都只差 2 字。但如果 AI 样本大多来自学术文本，而人类样本大多来自新闻，即使两个文体内部的均值不变，合并后的比较也会发生变化。
+两种体裁内部，乙馆都只比甲馆多 2 字。如果乙馆的样本以展览介绍为主，甲馆的样本以参观须知为主，合并后的差值会扩大。
 
 <div class="cl-widget" data-cl-widget="day1-design">
   <div class="cl-widget-heading">控制体裁分布前后，平均句长差异会如何变化？</div>
@@ -134,13 +134,13 @@
     <button type="button" class="cl-button is-active" aria-pressed="true" data-cl-design="unmatched">体裁不匹配</button>
     <button type="button" class="cl-button" aria-pressed="false" data-cl-design="matched">体裁匹配</button>
   </div>
-  <p class="cl-feedback" data-cl-design-counts aria-live="polite">人类：2 篇学术 + 8 篇新闻；AI：8 篇学术 + 2 篇新闻。</p>
+  <p class="cl-feedback" data-cl-design-counts aria-live="polite">甲馆：2 篇展览介绍 + 8 篇参观须知。乙馆：8 篇展览介绍 + 2 篇参观须知。</p>
   <div class="cl-agreement-results">
-    <div><small>人类平均句长</small><strong data-cl-design-human>14.4</strong></div>
-    <div><small>AI 平均句长</small><strong data-cl-design-ai>23.6</strong></div>
+    <div><small>甲馆平均句长</small><strong data-cl-design-museum-a>14.4</strong></div>
+    <div><small>乙馆平均句长</small><strong data-cl-design-museum-b>23.6</strong></div>
     <div><small>合并后差值</small><strong data-cl-design-diff>+9.2</strong></div>
   </div>
-  <p data-cl-design-explain>总体差异大于文体内差异，是因为两组体裁分布不同。不能把 +9.2 字简单归因于 AI。</p>
+  <p data-cl-design-explain>两馆样本的体裁比例不同，合并后的差值扩大到了 9.2 字。</p>
 </div>
 
 **关键区分：** 一个指标可以用来描述观察差异，却不能单独证明差异的成因。研究者必须考虑体裁、题材、长度、来源及写作条件等潜在混杂因素。
@@ -169,12 +169,12 @@
     <p class="cl-explanation" hidden>不同切分会形成不同句法结构，最终还需要结合语义和上下文判断解释。</p>
   </section>
   <section class="cl-question" data-correct="C">
-    <h4>第三题：比较 AI 与人类写作的同质化程度，哪种研究设计更合理？</h4>
+    <h4>第三题：比较两馆官网文案中的礼貌表达，哪种研究设计更合理？</h4>
     <button type="button" data-option="A">A. 随便收集文章，只比较长度</button>
-    <button type="button" data-option="B">B. 让一个模型生成十篇文章，凭感觉判断</button>
-    <button type="button" data-option="C">C. 控制写作任务和生成条件，建立可比较语料并统计语言特征</button>
-    <button type="button" data-option="D">D. 只比较两个模型的生成速度</button>
-    <p class="cl-explanation" hidden>需要控制任务和生成条件，并将“同质化”操作化为可测量的语言特征。</p>
+    <button type="button" data-option="B">B. 只挑各馆首页一条最醒目的文案</button>
+    <button type="button" data-option="C">C. 按相同体裁和时期抽样，再按统一规则统计礼貌表达</button>
+    <button type="button" data-option="D">D. 只比较两个网站的加载速度</button>
+    <p class="cl-explanation" hidden>体裁和时期相近的文案更便于比较。可以先定义“请”“欢迎”等表达的计数规则。</p>
   </section>
   <div class="cl-quiz-actions"><button type="button" class="cl-primary" data-cl-check>检查答案</button><button type="button" class="cl-button" data-cl-reset>重新作答</button></div>
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 3</p>
@@ -190,11 +190,11 @@ python src/linguistics/ambiguity_demo.py
 
 ## 8. 研究型思考
 
-假设你想研究“大语言模型生成的中文与人类自然写作究竟有哪些差异”：
+假设你想研究“校园公告与社区公告怎样提醒读者采取行动”：
 
 1. 可以从哪些语言学层次进行比较？（词汇、句法、语义、语篇等）
 2. 这些差异可以如何转化为可测量的指标？
-3. 如何设计实验，避免把写作主题不同造成的差异误认为模型与人类的差异？
+3. 如果校园公告多是活动报名，社区公告多是停水提醒，你会怎样抽样，让两类公告的主题更可比？
 
 建议尝试写出一个研究问题、一条可检验假设和至少三个候选指标。
 
