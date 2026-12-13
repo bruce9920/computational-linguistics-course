@@ -1,46 +1,68 @@
 # 第二讲：语言的形式化表示
 
-> Day 02 · 35–45 分钟 · 理论与计算实践
+<div class="cl-lesson-hero">
+  <div class="cl-eyebrow">DAY 02 · MODULE 01</div>
+  <h2>把语言转化为可计算的结构</h2>
+  <p>形式语法、乔姆斯基层级、有限状态自动机、CFG、递归与分布式表示。</p>
+  <div class="cl-meta"><span>35–45 分钟</span><span>理论 · 交互 · Python 实践</span><span>先修：Day 01</span></div>
+</div>
 
-[上一讲](01-introduction.md) · [课程大纲](course-outline.md)
+## 本节学习目标
 
-## 学习目标
+学完以后，你应该能够：
 
-理解形式语法、乔姆斯基层级、有限状态自动机、上下文无关文法、递归与结构歧义；区分符号表示和分布式表示，并实现微型语法生成器。
+1. 解释形式语法四元组及产生式推导。
+2. 区分正则语言与上下文无关语言的表达能力。
+3. 说明有限状态自动机的状态、转移与接受条件。
+4. 理解 CFG 的递归和结构歧义。
+5. 区分符号表示、one-hot 与分布式表示。
 
-## 1. 什么是形式化？
+## 1. 什么是语言的形式化？
 
-形式化（Formalization）是以明确定义的符号、规则和数学结构描述研究对象及其规律。它不仅是把文字变成数字，还要求决定哪些语言属性需要保留。
+**形式化（Formalization）** 是以明确定义的符号、规则和数学结构描述研究对象及其规律。它不仅是把文字转换为数字，还要求研究者决定哪些语言属性需要保留、哪些属性暂时忽略。
 
-例如，汉语主谓宾句可以用以下简化规则描述：
+例如，汉语主谓宾句可以用一组简化产生式描述：
 
-    S → NP VP
-    VP → V NP
-    NP → N
-    N → 学生 | 论文
-    V → 阅读
+```text
+S  → NP VP
+VP → V NP
+NP → N
+N  → 学生 | 论文
+V  → 阅读
+```
 
 S 表示句子，NP 表示名词短语，VP 表示动词短语，N 表示名词，V 表示动词。
 
-    S
-    ├── NP
-    │   └── N: 学生
-    └── VP
-        ├── V: 阅读
-        └── NP
-            └── N: 论文
+![学生阅读论文的短语结构示意](assets/images/day2-phrase-structure.svg)
 
-短语结构树既记录线性顺序，也记录层级组织关系。选择这种表示本身包含语言学理论假设。
+形式化选择本身包含理论假设：我们决定用哪些单位和关系来描述语言。
 
 ## 2. 形式语法与乔姆斯基层级
 
-形式语法表示为四元组 G = (N, Σ, P, S)：非终结符集合、终结符集合、产生式集合和起始符号。
+形式语法可以表示为四元组：
+
+[
+G=(N,\Sigma,P,S)
+]
+
+其中：
+
+- (N)：非终结符集合，如 S、NP、VP。
+- (\Sigma)：终结符集合，如“学生”“阅读”“论文”。
+- (P)：产生式规则集合。
+- (S)：起始符号。
 
 推导示例：
 
-    S ⇒ NP VP ⇒ N VP ⇒ 学生 VP
-      ⇒ 学生 V NP ⇒ 学生 阅读 NP
-      ⇒ 学生 阅读 N ⇒ 学生 阅读 论文
+```text
+S ⇒ NP VP ⇒ N VP ⇒ 学生 VP
+  ⇒ 学生 V NP ⇒ 学生 阅读 NP
+  ⇒ 学生 阅读 N ⇒ 学生 阅读 论文
+```
+
+### 乔姆斯基层级
+
+![乔姆斯基层级及其对应的计算模型](assets/images/day2-chomsky-hierarchy.svg)
 
 | 类型 | 语言类 | 对应计算模型 |
 |---|---|---|
@@ -49,55 +71,104 @@ S 表示句子，NP 表示名词短语，VP 表示动词短语，N 表示名词�
 | Type 2 | 上下文无关语言 | 下推自动机 |
 | Type 3 | 正则语言 | 有限状态自动机 |
 
-包含关系：正则语言 ⊊ 上下文无关语言 ⊊ 上下文有关语言 ⊊ 递归可枚举语言。
+包含关系：
 
-这是对形式语言表达能力的分类，不是自然语言复杂程度的分类。
+[
+\text{Regular}\subsetneq\text{Context-Free}\subsetneq\text{Context-Sensitive}\subsetneq\text{Recursively Enumerable}
+]
 
-## 3. 有限状态自动机（FSA）
+这是对**形式语言表达能力**的分类，不是自然语言复杂程度的分类。
 
-有限状态自动机表示为 M = (Q, Σ, δ, q₀, F)，其中 Q 为状态集合，Σ 为输入字母表，δ 为转移函数，q₀ 为初始状态，F 为接受状态集合。
+## 3. 有限状态自动机（Finite-State Automaton）
 
-以英语规则复数的极简词表为例：
+有限状态自动机（FSA）可以表示为：
 
-    → q₀ ── cat / dog / book ──→ ((q₁)) ── s ──→ ((q₂))
+[
+M=(Q,\Sigma,\delta,q_0,F)
+]
 
-双括号表示接受状态。为便于展示，词干被视为单次输入；标准字符级自动机可将词干转移展开为多个状态。未定义的转移进入拒绝状态。
+其中 (Q) 为状态集合，(\Sigma) 为输入字母表，(\delta) 为状态转移函数，(q_0) 为初始状态，(F) 为接受状态集合。
 
-该模型接受 cat、cats、dog、dogs、book、books，不接受 dogss。它不是完整英语形态分析器。有限状态方法可用于词法分析、形态分析、词典匹配与分词。
+下面是一个识别有限词干集合及其可选复数后缀的简化自动机。为便于展示，整个词干（cat、dog、book）被视为一个词汇输入符号；它不是字符级英语形态分析器。
 
-有限状态自动机能够处理任意长的输入，但无法保存无上界的匹配计数。例如语言 L = {aⁿbⁿ | n ≥ 1} 不是正则语言。证明思路：若自动机只有 k 个状态，读取 a 的过程中必然存在两个不同长度的非空前缀到达同一状态；接上相同数量的 b 后，自动机不能区分匹配与不匹配的字符串。
+![词干加可选后缀 s 的有限状态自动机](assets/images/day2-fsa.svg)
+
+### 互动实验：一步步运行自动机
+
+输入 cat、cats、dog、dogs 或一个错误字符串，观察状态如何变化。
+
+<div class="cl-widget" data-cl-widget="fsa">
+  <label class="cl-field-label" for="cl-fsa-input">输入一个字符串</label>
+  <input id="cl-fsa-input" class="cl-input" data-cl-fsa-input value="cats" spellcheck="false" autocomplete="off">
+  <div class="cl-button-row"><button type="button" class="cl-primary" data-cl-fsa-step>执行下一步</button><button type="button" class="cl-button" data-cl-fsa-reset>重置</button></div>
+  <div class="cl-state-track"><span data-cl-state="q0" class="is-current">q₀ 初始</span><span data-cl-state="q1">q₁ 词干已识别</span><span data-cl-state="q2">q₂ 后缀已读取</span></div>
+  <p class="cl-feedback" data-cl-fsa-feedback aria-live="polite">当前状态：q₀。等待读取词干。</p>
+  <p class="cl-muted">尝试输入 <code>cat</code>、<code>cats</code>、<code>dogss</code>，比较接受与拒绝的过程。</p>
+</div>
+
+有限状态自动机可以处理任意长输入，但不能保存无上界的匹配计数。例如：
+
+[
+L=\{a^nb^n\mid n\geq 1\}
+]
+
+包含 ab、aabb、aaabbb 等字符串。有限状态自动机无法识别这个完整语言，因为它无法记录任意大的 a 数量并在后面逐一匹配 b。该结论可以由抽引引理（Pumping Lemma）严格证明。
+
+有限状态方法在计算语言学中常用于词法分析、形态分析、词典匹配和部分分词任务。
 
 ## 4. 上下文无关文法（CFG）
 
-CFG 的每条产生式左边只有一个非终结符。例如：
+上下文无关文法（Context-Free Grammar）的每条产生式左边只有一个非终结符。例如：
 
-    NP → NP 的 NP
-    NP → N
+[
+NP\rightarrow NP\ 的\ NP
+]
 
-从“我的书”到“我的朋友的老师的书”，右侧再次出现 NP，可以生成任意有限深度的嵌套结构。这是递归的一种形式，但并非所有递归语言都超出正则语言的表达能力。
+[
+NP\rightarrow N
+]
+
+由于右侧再次出现 NP，可以反复展开，生成任意有限深度的所属结构。这是递归（Recursion）的一种形式。
 
 ### 结构歧义
 
-“漂亮的老师的女儿”存在两种分析：
+“漂亮的老师的女儿”可以有两种结构：
 
-- [[漂亮的老师] 的 女儿]：老师漂亮。
-- [漂亮的 [老师的女儿]]：女儿漂亮。
+![漂亮的老师的女儿的两种句法层级分析](assets/images/day2-syntax-ambiguity.svg)
 
-线性词序相同，结构不同，意义也可能不同。单纯 CFG 不一定能决定哪种分析在具体语境下更合理。概率上下文无关文法（PCFG）为产生式赋予概率，可以对候选分析进行排序。
+- ([[漂亮的老师]的女儿])：漂亮修饰老师。
+- ([漂亮的[老师的女儿]])：漂亮修饰女儿。
 
-CFG 能描述大量短语结构，但并非所有自然语言依存关系都适合用简单 CFG 描述。
+线性词序相同，层级结构不同，解释也不同。这说明自然语言不是单纯的线性序列，还具有层级组织关系。
+
+CFG 能描述大量短语结构，但单纯 CFG 不一定能判断哪种分析在具体语境中更合理。概率上下文无关文法（PCFG）为产生式赋予概率，可以对候选分析进行排序。
 
 ## 5. 从符号表示到向量表示
+
+![符号表示、one-hot 与分布式表示的示意比较](assets/images/day2-representations.svg)
 
 | 表示 | 示例 | 特点 |
 |---|---|---|
 | 符号表示 | 苹果 / Noun | 显式类别与规则 |
 | One-hot | [0, 0, 1, 0, 0, 0] | 编码词汇身份，不直接反映语义相似性 |
-| 分布式表示 | [0.82, -0.31, 0.46, 0.15, -0.72, 0.63] | 多维共同编码统计特征（示意值） |
+| 分布式表示 | 多维实数向量 | 多维共同编码从数据中学习的统计特征 |
 
-分布假说认为，分布环境相近的词往往具有相近的语言属性。分布式表示通常由数据学习，单个维度不一定可以直接解释。现代神经语言模型使用向量表示，但生成合语法句子并不足以证明内部采用了显式 CFG 规则。外部行为与内部机制不是一一对应的。
+分布假说（Distributional Hypothesis）认为，分布环境相近的词往往具有相近的语言属性。分布式表示通常由数据学习，单个维度不一定可以直接解释。
 
-## 6. 编程实践：微型 CFG
+现代神经语言模型使用向量表示，但生成合语法句子并不足以证明模型内部采用了显式 CFG 规则。外部行为与内部机制不是一一对应的。
+
+## 6. 编程实践：微型 CFG 生成器
+
+下面的程序使用产生式规则递归展开非终结符。它是一个教学用玩具文法，不是完整的汉语生成器。
+
+<div class="cl-widget" data-cl-widget="cfg">
+  <div class="cl-widget-heading">运行微型语法生成器</div>
+  <p class="cl-muted">点击按钮，按照当前文法随机生成 5 个句子。</p>
+  <div class="cl-button-row"><button type="button" class="cl-primary" data-cl-cfg-generate>生成句子</button><button type="button" class="cl-button" data-cl-cfg-clear>清空</button></div>
+  <ol class="cl-generated-list" data-cl-cfg-output aria-live="polite"><li>点击“生成句子”开始实验。</li></ol>
+</div>
+
+完整 Python 实现：
 
 ```python
 import random
@@ -110,40 +181,91 @@ grammar = {
     "V": [["阅读"], ["研究"]],
     "ADJ": [["优秀的"], ["年轻的"]]
 }
+
 rng = random.Random(42)
 
 def generate(symbol):
     if symbol not in grammar:
         return symbol
-    return "".join(generate(s) for s in rng.choice(grammar[symbol]))
+    production = rng.choice(grammar[symbol])
+    return "".join(generate(s) for s in production)
 
 for _ in range(10):
     print(generate("S"))
 ```
 
-观察“论文阅读学生”一类输出。它满足该微型文法，却通常不符合语义选择限制。应区分合语法性（grammaticality）、可接受性（acceptability）与语义合理性（semantic plausibility）；符合玩具文法并不自动意味着符合真实汉语语法。
+观察“论文阅读学生”一类输出。它符合当前玩具文法，却通常不符合语义选择限制。需要区分：
 
-进一步练习：将名词拆分为施事和受事类别；比较修改前后的生成结果。
+- **合语法性（Grammaticality）**：是否符合某套语法规则。
+- **可接受性（Acceptability）**：语言使用者是否认为表达自然。
+- **语义合理性（Semantic Plausibility）**：句子的意义是否符合语义关系和常识。
 
-[实践 Notebook](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-formal-grammar.ipynb)
+符合玩具文法并不自动意味着符合真实汉语语法。
 
-## 7. 课堂测验
+[打开完整 Jupyter Notebook](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-formal-grammar.ipynb)
 
-1. 为什么递归产生式可以生成任意深度的所属结构？
-2. 为什么有限状态自动机不能识别完整的 aⁿbⁿ 语言？
-3. 同一句话在 CFG 下存在两棵合法分析树意味着什么？
-4. 分布式表示相比 one-hot 的重要优势是什么？
-5. 模型能生成合语法句子，是否足以证明内部使用 CFG？
+## 7. 互动测验
 
-[完整习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/02-formalization.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/02-formalization.md)
+<div class="cl-quiz" data-cl-quiz>
+  <section class="cl-question" data-correct="B">
+    <h4>1. 为什么递归产生式可以生成任意深度的所属结构？</h4>
+    <button type="button" data-option="A">A. N 包含所有可能词汇</button>
+    <button type="button" data-option="B">B. 产生式右侧再次出现 NP，可以反复展开</button>
+    <button type="button" data-option="C">C. 有限状态自动机具有无限记忆</button>
+    <button type="button" data-option="D">D. 每次推导都会增加新的规则</button>
+    <p class="cl-explanation" hidden>右侧再次出现 NP，因此可以反复应用产生式，生成任意有限深度的嵌套结构。</p>
+  </section>
+  <section class="cl-question" data-correct="C">
+    <h4>2. 有限状态自动机不能识别完整的 aⁿbⁿ 语言，原因是？</h4>
+    <button type="button" data-option="A">A. 不能读取重复字符</button>
+    <button type="button" data-option="B">B. 不能读取长字符串</button>
+    <button type="button" data-option="C">C. 无法记录无上界的匹配计数</button>
+    <button type="button" data-option="D">D. 不允许循环</button>
+    <p class="cl-explanation" hidden>有限状态自动机可以通过循环读取任意长字符串，但无法保存无上界的计数并逐一匹配。</p>
+  </section>
+  <section class="cl-question" data-correct="D">
+    <h4>3. 同一句话在 CFG 下有两棵合法分析树意味着什么？</h4>
+    <button type="button" data-option="A">A. 文法一定设计错误</button>
+    <button type="button" data-option="B">B. 句子一定不合语法</button>
+    <button type="button" data-option="C">C. 计算机无法分析这个句子</button>
+    <button type="button" data-option="D">D. 该句子在此文法下存在结构歧义</button>
+    <p class="cl-explanation" hidden>同一字符串存在不同合法结构，需要语境、概率或语义信息帮助消歧。</p>
+  </section>
+  <section class="cl-question" data-correct="B">
+    <h4>4. 分布式表示相对于 one-hot 的重要优势是什么？</h4>
+    <button type="button" data-option="A">A. 保证每个维度都有明确语言学意义</button>
+    <button type="button" data-option="B">B. 能通过学习形成反映词语统计关联的向量空间</button>
+    <button type="button" data-option="C">C. 能彻底消除语言歧义</button>
+    <button type="button" data-option="D">D. 不再需要训练语料</button>
+    <p class="cl-explanation" hidden>分布式表示能够编码从数据中学习的关联，但不保证每个维度都可解释，也不能自动消除歧义。</p>
+  </section>
+  <section class="cl-question" data-correct="C">
+    <h4>5. 模型能生成合语法句子，足以证明内部采用 CFG 吗？</h4>
+    <button type="button" data-option="A">A. 足以证明，输出正确意味着机制相同</button>
+    <button type="button" data-option="B">B. 足以证明，只要样本足够大</button>
+    <button type="button" data-option="C">C. 不足以证明，不同机制可能产生相似行为</button>
+    <button type="button" data-option="D">D. 不足以证明，因为神经网络不可能学习句法</button>
+    <p class="cl-explanation" hidden>外部行为与内部机制不是一一对应的，需要受控实验、表征分析或因果干预等证据。</p>
+  </section>
+  <div class="cl-quiz-actions"><button type="button" class="cl-primary" data-cl-check>检查答案</button><button type="button" class="cl-button" data-cl-reset>重新作答</button></div>
+  <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 5</p>
+</div>
 
 ## 8. 研究型思考
 
-比较“老师批改了论文”“老师批改了学生写的论文”“老师批改了昨天来访的学生写的论文”。若模型准确率随嵌套深度增加而下降，能否证明它没有掌握递归？如何控制句长、词汇频率、语义合理性、依存距离、任务提示等混杂因素？这些示例仅用于展示结构差异，不是已经控制变量的实验材料。
+比较：
 
-## 9. 推荐阅读
+- 老师批改了论文。
+- 老师批改了学生写的论文。
+- 老师批改了昨天来访的学生写的论文。
+
+若模型准确率随嵌套深度增加而下降，能否证明它没有掌握递归？如何控制句长、词汇频率、语义合理性、依存距离和任务提示等混杂因素？
+
+这些示例仅用于展示结构差异，不是已经控制变量的实验材料。
+
+## 推荐阅读
 
 - Jurafsky & Martin, [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/)，正则表达式与句法分析相关章节。
-- Chomsky, N. (1956). Three Models for the Description of Language.
+- Chomsky, N. (1956). *Three Models for the Description of Language*.
 
-下一讲：语料库语言学与语言数据的构建。
+[下一讲：语料库语言学与语言数据的构建](course-outline.md)
