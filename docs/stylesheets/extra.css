@@ -1,0 +1,44 @@
+:root {
+  --cl-ink: #17233b;
+  --cl-muted: #65738a;
+  --cl-line: rgba(100, 116, 139, .18);
+}
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f7f8fb;
+  --md-default-fg-color: #18243a;
+  --md-primary-fg-color: #263b63;
+  --md-accent-fg-color: #159b91;
+}
+.md-main__inner { max-width: 1180px; }
+.md-content { max-width: 900px; }
+.md-typeset { font-size: .76rem; line-height: 1.85; }
+.md-typeset h1 { font-weight: 760; letter-spacing: -.035em; color: var(--cl-ink); }
+.md-typeset h2 { margin-top: 2.2em; font-weight: 700; letter-spacing: -.02em; }
+.md-typeset table:not([class]) { border: 1px solid var(--cl-line); border-radius: 12px; overflow: hidden; font-size: .72rem; }
+.md-typeset table:not([class]) th { background: rgba(38, 59, 99, .06); }
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li { border-radius: 14px; border: 1px solid var(--cl-line); box-shadow: 0 5px 22px rgba(30, 45, 75, .045); }
+.cl-hero {
+  padding: clamp(1.5rem, 5vw, 3.4rem);
+  margin: .5rem 0 2.5rem;
+  border-radius: 22px;
+  color: #f7f9ff;
+  background: linear-gradient(125deg, #172945 0%, #263f68 58%, #287d80 100%);
+  box-shadow: 0 18px 48px rgba(29, 49, 82, .18);
+}
+.cl-hero h1 { color: #fff !important; font-size: clamp(2rem, 5vw, 3.3rem) !important; line-height: 1.2; margin: .55rem 0 1rem !important; }
+.cl-hero p { color: rgba(247,249,255,.86); font-size: .92rem; max-width: 690px; }
+.cl-hero .md-button { margin: .6rem .4rem .3rem 0; border-color: rgba(255,255,255,.55); color: white; }
+.cl-hero .md-button--primary { background: #fff; color: #20395f; border-color: #fff; }
+.cl-eyebrow { color: #9fe5d9; font-size: .66rem; font-weight: 800; letter-spacing: .16em; }
+.cl-hero-meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.cl-hero-meta span { padding: .32rem .72rem; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; font-size: .68rem; }
+.cl-flow { display: grid; grid-template-columns: repeat(4,1fr); gap: .7rem; margin: 1.2rem 0 2rem; }
+.cl-flow div { padding: 1rem; border: 1px solid var(--cl-line); border-radius: 12px; background: var(--md-default-bg-color); }
+.cl-flow strong, .cl-flow span { display: block; }
+.cl-flow strong { color: var(--md-primary-fg-color); font-size: .78rem; }
+.cl-flow span { margin-top: .35rem; color: var(--cl-muted); font-size: .68rem; line-height: 1.55; }
+@media (max-width: 700px) {
+  .cl-flow { grid-template-columns: repeat(2,1fr); }
+  .md-typeset { font-size: .72rem; }
+}
