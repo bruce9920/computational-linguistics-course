@@ -63,6 +63,7 @@ nav:
   - 首页: index.md
   - 课程体系:
       - 24 周课程大纲: course-outline.md
+      - 课程路线图: course-roadmap.md
       - 模块一：基础与形式化: modules/module-01.md
       - 模块二：统计计算: modules/module-02.md
       - 模块三：语言学计算分析: modules/module-03.md
