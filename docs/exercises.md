@@ -17,6 +17,8 @@
 
 - Day 06：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/06-information-theory.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/06-information-theory.md)
 
+- Day 07：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/07-ngram-language-model.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/07-ngram-language-model.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

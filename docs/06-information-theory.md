@@ -138,4 +138,4 @@ print(f"困惑度：{2 ** loss:.4f}")
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 3</p>
 </div>
 
-[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/06-information-theory.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/06-information-theory.md) · [上一讲](05-probability.md)
+[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/06-information-theory.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/06-information-theory.md) · [上一讲](05-probability.md) · [下一讲](07-ngram-language-model.md)

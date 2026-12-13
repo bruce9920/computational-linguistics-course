@@ -86,6 +86,7 @@ nav:
       - 第四讲：文本计算基础: 04-text-computing.md
       - 第五讲：概率论基础: 05-probability.md
       - 第六讲：信息论: 06-information-theory.md
+      - 第七讲：统计语言模型: 07-ngram-language-model.md
   - 学习与实践:
       - 学习指南: learning-guide.md
       - 代码实践: notebooks.md

@@ -46,7 +46,7 @@ jobs:
           from pathlib import Path
           import re
 
-          for lesson in ("02-formalization", "03-corpus-design", "05-probability", "06-information-theory"):
+          for lesson in ("02-formalization", "03-corpus-design", "05-probability", "06-information-theory", "07-ngram-language-model"):
               page = Path("site", lesson, "index.html").read_text()
               formulas = re.findall(r'<(?:span|div) class="arithmatex">', page)
               rendered = re.findall(r'<(?:span|div) class="arithmatex"><math\b', page)

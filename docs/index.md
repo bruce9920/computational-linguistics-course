@@ -34,7 +34,7 @@
 
     从第一讲开始，逐步积累系统讲义。
 
-    [第一讲：什么是计算语言学？](01-introduction.md) · [第二讲：语言的形式化表示](02-formalization.md) · [第三讲：语料库与语言数据](03-corpus-design.md) · [第四讲：文本计算基础](04-text-computing.md) · [第五讲：概率论基础](05-probability.md) · [第六讲：信息论](06-information-theory.md)
+    [第一讲：什么是计算语言学？](01-introduction.md) · [第二讲：语言的形式化表示](02-formalization.md) · [第三讲：语料库与语言数据](03-corpus-design.md) · [第四讲：文本计算基础](04-text-computing.md) · [第五讲：概率论基础](05-probability.md) · [第六讲：信息论](06-information-theory.md) · [第七讲：统计语言模型](07-ngram-language-model.md)
 
 -   **代码实践**
 
