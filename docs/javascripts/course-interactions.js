@@ -411,6 +411,43 @@
     render();
   }
 
+  function initTextLab(root) {
+    if (root.dataset.clReady) return;
+    root.dataset.clReady = "1";
+    const input = $(root, "[data-text-input]");
+    const normalize = $(root, "[data-text-normalize]");
+    const graduate = $(root, "[data-text-graduate]");
+    function render() {
+      const text = normalize.checked ? input.value.normalize("NFKC") : input.value;
+      const chunks = text.match(/[A-Za-z]+|[0-9]+|[\u4e00-\u9fff]+/g) || [];
+      const words = ["研究", "生命", "起源"];
+      if (graduate.checked) words.unshift("研究生");
+      const tokens = [];
+      for (const chunk of chunks) {
+        if (/^[A-Za-z0-9]/.test(chunk)) {
+          tokens.push(chunk);
+          continue;
+        }
+        let start = 0;
+        while (start < chunk.length) {
+          const word = words.find(w => chunk.startsWith(w, start)) || chunk[start];
+          tokens.push(word);
+          start += word.length;
+        }
+      }
+      const counts = new Map();
+      for (const token of tokens) counts.set(token, (counts.get(token) || 0) + 1);
+      $(root, "[data-text-clean]").textContent = text || "（空）";
+      $(root, "[data-text-tokens]").textContent = tokens.join(" / ") || "没有匹配到片段";
+      $(root, "[data-text-counts]").textContent = tokens.length + " 个词次，" + counts.size +
+        " 种词形。" + Array.from(counts, ([word, count]) => word + " × " + count).join("，");
+    }
+    input.addEventListener("input", render);
+    normalize.addEventListener("change", render);
+    graduate.addEventListener("change", render);
+    render();
+  }
+
   function init() {
     document.querySelectorAll('[data-cl-widget="ambiguity"]').forEach(initAmbiguity);
     document.querySelectorAll('[data-cl-widget="fsa"]').forEach(initFsa);
@@ -421,6 +458,7 @@
     document.querySelectorAll('[data-cl-widget="day1-design"]').forEach(initDay1Design);
     document.querySelectorAll('[data-cl-widget="day2-recursion"]').forEach(initDay2Recursion);
     document.querySelectorAll('[data-cl-widget="day3-draw"]').forEach(initDay3Draw);
+    document.querySelectorAll('[data-cl-widget="text-lab"]').forEach(initTextLab);
   }
 
   if (window.document$ && typeof window.document$.subscribe === "function") {

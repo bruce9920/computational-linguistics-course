@@ -11,6 +11,8 @@
 
 - Day 03：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/03-corpus-design.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/03-corpus-design.md)
 
+- Day 04：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/04-text-computing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/04-text-computing.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

@@ -34,7 +34,7 @@
 | 你想做什么 | 入口 |
 |---|---|
 | 最新课程 | [第二讲：语言的形式化表示](docs/02-formalization.md) |
-| 最新课程 | [第三讲：语料库与语言数据](docs/03-corpus-design.md) |
+| 最新课程 | [第四讲：文本计算基础](docs/04-text-computing.md) |
 | 第一次学习 | [第一课：什么是计算语言学？](docs/01-introduction.md) |
 | 查看完整安排 | [24 周课程大纲](docs/course-outline.md) |
 | 了解每周怎么学 | [学习指南](docs/learning-guide.md) |

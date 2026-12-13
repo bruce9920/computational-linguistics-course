@@ -23,10 +23,10 @@
 
 - [Day 03：语料抽样与标注一致性](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/03-corpus-lab.ipynb)
 
+- [Day 04：文本规范化、正则与分词](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/04-text-computing.ipynb)
+
 ## 计划中的实践
 
-- 文本清洗、Unicode 与正则表达式
-- 中文分词与词频统计
 - N-gram 语言模型与困惑度
 - HMM / Viterbi 序列标注
 - 文本分类与模型评价

@@ -237,4 +237,4 @@ python src/corpus/corpus_lab.py
 - Cohen, J. (1960). *A Coefficient of Agreement for Nominal Scales*. Educational and Psychological Measurement, 20(1), 37–46.
 - [Universal Dependencies Annotation Guidelines](https://universaldependencies.org/guidelines.html)。
 
-[上一课](02-formalization.md) · [24 周课程大纲](course-outline.md)
+[上一课](02-formalization.md) · [下一课](04-text-computing.md) · [24 周课程大纲](course-outline.md)
