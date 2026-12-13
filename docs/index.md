@@ -1,17 +1,88 @@
-# 计算语言学课程
+# 计算语言学：理论、方法与研究实践
 
-欢迎来到计算语言学系统课程。
+<div class="cl-hero" markdown>
 
-本课程从自然语言现象出发，学习如何将语言学问题转化为可计算、可分析、可检验的形式。课程既关注 NLP 技术，也强调计算模型能否帮助我们解释语言现象。
+<div class="cl-eyebrow">A 24-WEEK OPEN LEARNING COURSE</div>
 
-## 从这里开始
+# 从语言现象出发，理解计算模型
 
-- [第一章：什么是计算语言学？](01-introduction.md)
-- [课程路线图](course-roadmap.md)
+一套面向中文学习者的计算语言学课程。连接语言学理论、统计建模、神经网络方法与大语言模型研究。
 
-## 学习原则
+[从第一课开始](01-introduction.md){ .md-button .md-button--primary }
+[浏览 24 周课程大纲](course-outline.md){ .md-button }
 
-1. 先明确语言学问题，再选择计算方法。
-2. 区分“完成一个 NLP 任务”和“解释一种语言现象”。
-3. 关注数据、变量、评价方法与实验可复现性。
-4. 不把模型指标直接等同于语言学结论。
+<div class="cl-hero-meta">
+<span>24 周系统学习</span><span>6 个课程模块</span><span>理论 · 编程 · 科研</span>
+</div>
+</div>
+
+## 课程导航
+
+<div class="grid cards" markdown>
+
+-   :material-book-open-page-variant: **课程大纲**
+
+    ---
+
+    按周查看 24 周课程安排、核心知识与学习顺序。
+
+    [查看课程大纲](course-outline.md)
+
+-   :material-school-outline: **正式课程**
+
+    ---
+
+    从第一讲开始，逐步积累系统讲义。
+
+    [第一讲：什么是计算语言学？](01-introduction.md)
+
+-   :material-code-braces: **代码实践**
+
+    ---
+
+    用 Python 与 Jupyter Notebook 将方法落实为可运行的实验。
+
+    [进入代码实践](notebooks.md)
+
+-   :material-pencil-ruler: **练习与项目**
+
+    ---
+
+    通过课后练习、算法实现和综合项目检验学习成果。
+
+    [查看练习](exercises.md) · [查看项目](projects.md)
+
+</div>
+
+## 六大课程模块
+
+| 模块 | 周次 | 核心主题 |
+|---|---:|---|
+| [01 基础与语言形式化](modules/module-01.md) | 1–4 | 学科导论、形式语法、语料标注、文本计算 |
+| [02 统计计算语言学](modules/module-02.md) | 5–9 | 概率论、信息论、N-gram、平滑、HMM/CRF |
+| [03 语言学核心问题的计算分析](modules/module-03.md) | 10–13 | 形态、句法、语义、语用与篇章 |
+| [04 机器学习与神经网络 NLP](modules/module-04.md) | 14–18 | 分类、词向量、RNN、Attention、Transformer |
+| [05 大语言模型与前沿研究](modules/module-05.md) | 19–21 | BERT/GPT、生成机制、语言差异研究 |
+| [06 学术论文阅读与独立研究](modules/module-06.md) | 22–24 | 论文阅读、研究复现、独立项目 |
+
+## 学习路径
+
+<div class="cl-flow">
+  <div><strong>01 · 理论理解</strong><span>掌握概念、形式系统与语言学问题</span></div>
+  <div><strong>02 · 方法推导</strong><span>理解概率、算法与模型的工作原理</span></div>
+  <div><strong>03 · 编程实践</strong><span>使用 Python 实现算法、处理语料</span></div>
+  <div><strong>04 · 研究应用</strong><span>设计实验、分析结果并解释语言现象</span></div>
+</div>
+
+## 课程建设进度
+
+目前已整理第一讲讲义与完整 24 周课程安排。其余课程、代码实验和习题将随着学习逐步补充。课程规划不等于已完成内容，具体状态以各模块页面为准。
+
+!!! tip "建议的学习节奏"
+    每周原则上安排四次学习：理论课、深入课、实践课和巩固课。详见[学习指南](learning-guide.md)。
+
+## 项目说明
+
+本课程是一个持续更新的个人学习项目，欢迎通过 GitHub Issues 提出勘误、补充建议或讨论。
+
+[GitHub 仓库](https://github.com/bruce9920/computational-linguistics-course) · [项目说明](about.md)
