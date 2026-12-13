@@ -178,4 +178,4 @@ print(f"CRF 最优路径条件概率：{crf_weight / partition:.6f}")
 
 [本地 Python 脚本](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/probability/sequence_labeling_lab.py) · [课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/09-sequence-labeling.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/09-sequence-labeling.md)
 
-[延伸阅读 · Lafferty 等人的 CRF 论文](https://www.cs.columbia.edu/~jebara/6772/papers/crf.pdf) · [上一讲](08-language-model-smoothing.md) · [返回模块](modules/module-02.md)
+[延伸阅读 · Lafferty 等人的 CRF 论文](https://www.cs.columbia.edu/~jebara/6772/papers/crf.pdf) · [上一讲](08-language-model-smoothing.md) · [返回模块](modules/module-02.md) · [下一讲](10-morphology.md)

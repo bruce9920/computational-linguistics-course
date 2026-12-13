@@ -23,6 +23,14 @@
 
 - Day 09：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/09-sequence-labeling.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/09-sequence-labeling.md)
 
+- Day 10：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/10-morphology.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/10-morphology.md)
+
+- Day 11：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/11-computational-syntax.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/11-computational-syntax.md)
+
+- Day 12：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/12-computational-semantics.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/12-computational-semantics.md)
+
+- Day 13：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/13-pragmatics-discourse.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/13-pragmatics-discourse.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

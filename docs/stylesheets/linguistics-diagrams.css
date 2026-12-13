@@ -1,0 +1,26 @@
+.md-typeset .cl-linguistics-figure { max-width: none; margin: 1rem 0 1.5rem; }
+.cl-linguistics-diagram {
+  padding: 1rem; border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .65rem; background: var(--md-default-bg-color);
+}
+.cl-linguistics-flow, .md-typeset ul.cl-linguistics-tree {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .75rem;
+}
+.cl-linguistics-flow > div {
+  display: grid; gap: .2rem; padding: .6rem .75rem; border-inline-start: .2rem solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color); border-radius: .2rem;
+}
+.cl-linguistics-flow span { overflow-wrap: anywhere; }
+.md-typeset .cl-linguistics-tree, .md-typeset .cl-linguistics-tree ul {
+  list-style: none; margin: 0; padding: 0;
+}
+.md-typeset .cl-linguistics-tree li { list-style: none; margin: .3rem 0; min-width: 0; }
+.cl-linguistics-tree li > span {
+  display: inline-block; padding: .15rem .45rem; border-radius: .25rem;
+  background: var(--md-code-bg-color); overflow-wrap: anywhere;
+}
+.md-typeset .cl-linguistics-tree li > ul {
+  margin-inline-start: .55rem; padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--md-accent-fg-color);
+}
