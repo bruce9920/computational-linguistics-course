@@ -117,3 +117,19 @@
 .cl-code-editor { min-height: 15rem; margin: .65rem 0; resize: vertical; background: var(--md-code-bg-color); color: var(--md-code-fg-color); }
 .cl-code-output { min-height: 5rem; background: var(--md-code-bg-color); color: var(--md-code-fg-color); }
 .cl-code-editor:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }
+
+.cl-recursion-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .75rem 1rem;
+}
+.cl-recursion-field .cl-field-label { margin: 0 0 .25rem; }
+.cl-recursion-field select.cl-input {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  line-height: 1.4;
+  color-scheme: light;
+}
+[data-md-color-scheme="slate"] .cl-recursion-field select { color-scheme: dark; }

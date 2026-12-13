@@ -137,19 +137,23 @@ $$
 
 <div class="cl-widget" data-cl-widget="day2-recursion">
   <div class="cl-widget-heading">NP 递归与结构歧义互动实验</div>
-  <div class="cl-button-row">
-    <label for="cl-recursion-count" class="cl-field-label">名词数量</label>
-    <select id="cl-recursion-count" class="cl-input cl-compact-select" data-cl-recursion-count>
-      <option value="2">2 个</option>
-      <option value="3" selected>3 个</option>
-      <option value="4">4 个</option>
-      <option value="5">5 个</option>
-    </select>
-    <label for="cl-recursion-branch" class="cl-field-label">结合方向</label>
-    <select id="cl-recursion-branch" class="cl-input cl-compact-select" data-cl-recursion-branch>
-      <option value="left">左结合</option>
-      <option value="right">右结合</option>
-    </select>
+  <div class="cl-recursion-controls">
+    <div class="cl-recursion-field">
+      <label for="cl-recursion-count" class="cl-field-label">名词数量</label>
+      <select id="cl-recursion-count" class="cl-input" data-cl-recursion-count>
+        <option value="2">2 个</option>
+        <option value="3" selected>3 个</option>
+        <option value="4">4 个</option>
+        <option value="5">5 个</option>
+      </select>
+    </div>
+    <div class="cl-recursion-field">
+      <label for="cl-recursion-branch" class="cl-field-label">结合方向</label>
+      <select id="cl-recursion-branch" class="cl-input" data-cl-recursion-branch>
+        <option value="left">左结合</option>
+        <option value="right">右结合</option>
+      </select>
+    </div>
   </div>
   <div class="cl-result" aria-live="polite">
     <div class="cl-result-label">表面词序</div>
