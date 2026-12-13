@@ -281,6 +281,136 @@
     render();
   }
 
+
+  function initDay1Design(root) {
+    if (root.dataset.clReady) return;
+    root.dataset.clReady = "1";
+    const scenarios = {
+      unmatched: {human: [2, 8], ai: [8, 2]},
+      matched: {human: [5, 5], ai: [5, 5]}
+    };
+    const means = {human: [24, 12], ai: [26, 14]};
+    const buttons = $(root, "[data-cl-design]");
+    const counts = $(root, "[data-cl-design-counts]");
+    const humanOutput = $(root, "[data-cl-design-human]");
+    const aiOutput = $(root, "[data-cl-design-ai]");
+    const diffOutput = $(root, "[data-cl-design-diff]");
+    const explanation = $(root, "[data-cl-design-explain]");
+    function weighted(group, weights) {
+      return weights.reduce((sum, count, index) =>
+        sum + count * means[group][index], 0) /
+        weights.reduce((sum, count) => sum + count, 0);
+    }
+    function render(mode) {
+      const scenario = scenarios[mode];
+      if (!scenario) return;
+      buttons.forEach(b => {
+        const selected = b.dataset.clDesign === mode;
+        b.classList.toggle("is-active", selected);
+        b.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+      const h = weighted("human", scenario.human);
+      const a = weighted("ai", scenario.ai);
+      counts.textContent = "人类：" + scenario.human[0] + " 篇学术 + " +
+        scenario.human[1] + " 篇新闻；AI：" + scenario.ai[0] +
+        " 篇学术 + " + scenario.ai[1] + " 篇新闻。";
+      humanOutput.textContent = h.toFixed(1);
+      aiOutput.textContent = a.toFixed(1);
+      diffOutput.textContent = "+" + (a-h).toFixed(1);
+      explanation.textContent = mode === "unmatched" ?
+        "总差异被不一致的文体构成放大；仅凭 +9.2 字不能判断作者类型效应。" :
+        "匹配体裁比例之后，合并差值等于各体裁内部的 +2 字。仍需考虑其他混杂因素。";
+    }
+    buttons.forEach(b => b.addEventListener("click", () => render(b.dataset.clDesign)));
+    render("unmatched");
+  }
+
+  function initDay2Recursion(root) {
+    if (root.dataset.clReady) return;
+    root.dataset.clReady = "1";
+    const allWords = ["老师", "学生", "论文", "书籍", "观点"];
+    const count = $(root, "[data-cl-recursion-count]");
+    const association = $(root, "[data-cl-recursion-branch]");
+    const surface = $(root, "[data-cl-recursion-surface]");
+    const bracket = $(root, "[data-cl-recursion-group]");
+    const detail = $(root, "[data-cl-recursion-steps]");
+    function render() {
+      const n = Number(count.value);
+      if (!Number.isInteger(n) || n < 2 || n > 5) return;
+      const words = allWords.slice(0, n);
+      let result;
+      if (association.value === "left") {
+        result = words.slice(1).reduce((current, word) =>
+          "[" + current + " 的 " + word + "]", words[0]);
+      } else {
+        result = words.slice(0, -1).reverse().reduce((current, word) =>
+          "[" + word + " 的 " + current + "]", words[n-1]);
+      }
+      surface.textContent = words.join("的");
+      bracket.textContent = result;
+      detail.textContent = "使用 " + (n-1) +
+        " 次 NP → NP 的 NP，" + n + " 次 NP → N，以及 " +
+        n + " 次 N → 具体名词。";
+    }
+    count.addEventListener("change", render);
+    association.addEventListener("change", render);
+    render();
+  }
+
+  function initDay3Draw(root) {
+    if (root.dataset.clReady) return;
+    root.dataset.clReady = "1";
+    const corpus = {
+      "新闻": ["N01", "N02", "N03", "N04"],
+      "学术": ["A01", "A02", "A03", "A04"],
+      "社交": ["S01", "S02", "S03", "S04"]
+    };
+    const countInput = $(root, "[data-cl-draw-count]");
+    const seedInput = $(root, "[data-cl-draw-seed]");
+    const result = $(root, "[data-cl-draw-results]");
+    function seededRandom(seed) {
+      let state = seed >>> 0;
+      return function () {
+        state = (state + 0x6D2B79F5) | 0;
+        let t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function render() {
+      const raw = seedInput.value.trim();
+      const n = Number(countInput.value);
+      if (!/^\d+$/.test(raw) || Number(raw) > 999999 ||
+          !Number.isInteger(n) || n < 1 || n > 4) {
+        result.textContent = "请输入 0–999999 之间的整数随机种子，并选择 1–4 篇。";
+        return;
+      }
+      const rng = seededRandom(Number(raw));
+      const fragments = [];
+      Object.entries(corpus).forEach(([genre, ids]) => {
+        const sample = ids.slice();
+        for (let i = sample.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i+1));
+          [sample[i], sample[j]] = [sample[j], sample[i]];
+        }
+        const item = document.createElement("p");
+        const title = document.createElement("strong");
+        title.textContent = genre + "（" + n + " 篇）：";
+        item.append(title, document.createTextNode(sample.slice(0,n).join(" · ")));
+        fragments.push(item);
+      });
+      const summary = document.createElement("p");
+      summary.className = "cl-muted";
+      summary.textContent = "已抽取 " + (n*3) +
+        " / 12 篇。相同参数在本浏览器脚本中产生相同结果。";
+      result.replaceChildren(...fragments, summary);
+    }
+    $(root, "[data-cl-draw-run]").addEventListener("click", render);
+    countInput.addEventListener("change", render);
+    render();
+  }
+
   function init() {
     document.querySelectorAll('[data-cl-widget="ambiguity"]').forEach(initAmbiguity);
     document.querySelectorAll('[data-cl-widget="fsa"]').forEach(initFsa);
@@ -288,6 +418,9 @@
     document.querySelectorAll("[data-cl-quiz]").forEach(initQuiz);
     document.querySelectorAll('[data-cl-widget="day3-sampling"]').forEach(initDay3Sampling);
     document.querySelectorAll('[data-cl-widget="day3-agreement"]').forEach(initDay3Agreement);
+    document.querySelectorAll('[data-cl-widget="day1-design"]').forEach(initDay1Design);
+    document.querySelectorAll('[data-cl-widget="day2-recursion"]').forEach(initDay2Recursion);
+    document.querySelectorAll('[data-cl-widget="day3-draw"]').forEach(initDay3Draw);
   }
 
   if (window.document$ && typeof window.document$.subscribe === "function") {

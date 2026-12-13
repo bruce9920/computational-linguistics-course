@@ -121,7 +121,7 @@ $$
 上下文无关文法（Context-Free Grammar）的每条产生式左边只有一个非终结符。例如：
 
 $$
-NP\rightarrow NP\ 的\ NP
+NP\rightarrow NP\ \text{的}\ NP
 $$
 
 $$
@@ -129,6 +129,40 @@ NP\rightarrow N
 $$
 
 这里的 `NP → NP 的 NP` 属于递归产生式，但它本身还不足以生成完整的所属短语：文法必须同时有可终止的 `NP → N`，并在终结符集合中提供名词词项。两条规则配合，才可以反复展开并最终停止，生成任意有限深度的所属结构。这是递归（Recursion）的一种形式。
+
+
+### 动手推导：递归如何生成不同的层级结构？
+
+使用三条规则：NP → NP 的 NP；NP → N；N → 老师、学生、论文、书籍、观点。相同的词串可能对应不同的**句法分组**。
+
+<div class="cl-widget" data-cl-widget="day2-recursion">
+  <div class="cl-widget-heading">NP 递归与结构歧义互动实验</div>
+  <div class="cl-button-row">
+    <label for="cl-recursion-count" class="cl-field-label">名词数量</label>
+    <select id="cl-recursion-count" class="cl-input cl-compact-select" data-cl-recursion-count>
+      <option value="2">2 个</option>
+      <option value="3" selected>3 个</option>
+      <option value="4">4 个</option>
+      <option value="5">5 个</option>
+    </select>
+    <label for="cl-recursion-branch" class="cl-field-label">结合方向</label>
+    <select id="cl-recursion-branch" class="cl-input cl-compact-select" data-cl-recursion-branch>
+      <option value="left">左结合</option>
+      <option value="right">右结合</option>
+    </select>
+  </div>
+  <div class="cl-result" aria-live="polite">
+    <div class="cl-result-label">表面词序</div>
+    <div class="cl-result-title" data-cl-recursion-surface>老师的学生的论文</div>
+    <div class="cl-result-label">层级分组（方括号为结构标记）</div>
+    <pre class="cl-derivation-output" data-cl-recursion-group>[[老师 的 学生] 的 论文]</pre>
+    <p data-cl-recursion-steps>使用 2 次递归产生式、3 次 NP → N 和 3 次词汇替换。</p>
+  </div>
+</div>
+
+改变结合方向，不会改变表面字词顺序，却会改变生成树的结构。这是短语结构语法区别于纯字符串匹配的关键。
+
+[配套 Python：生成两种递归结构](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/grammar/recursive_np.py) · [递归 Notebook](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-recursive-np.ipynb)
 
 ### 结构歧义
 

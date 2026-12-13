@@ -116,6 +116,37 @@
 
 一个研究不能仅仅停留在“模型准确率达到 95%”。还要解释结果是否支持原假设、模型是否捕捉到有意义的语言规律，以及哪些因素可能影响实验结论。
 
+
+### 课堂实验：体裁混杂如何改变“总体差异”？
+
+假设研究人类与 AI 文本的平均句长。下面的数值**全部为人工构造的教学数字**，不是实测结果。
+
+| 文体 | 人类平均句长 | AI 平均句长 | 文体内差异 |
+|---|---:|---:|---:|
+| 学术 | 24 字 | 26 字 | +2 字 |
+| 新闻 | 12 字 | 14 字 | +2 字 |
+
+两个文体内部都只差 2 字。但如果 AI 样本大多来自学术文本，而人类样本大多来自新闻，即使两个文体内部的均值不变，合并后的比较也会发生变化。
+
+<div class="cl-widget" data-cl-widget="day1-design">
+  <div class="cl-widget-heading">控制体裁分布前后，平均句长差异会如何变化？</div>
+  <div class="cl-button-row">
+    <button type="button" class="cl-button is-active" data-cl-design="unmatched">体裁不匹配</button>
+    <button type="button" class="cl-button" data-cl-design="matched">体裁匹配</button>
+  </div>
+  <p class="cl-feedback" data-cl-design-counts aria-live="polite">人类：2 篇学术 + 8 篇新闻；AI：8 篇学术 + 2 篇新闻。</p>
+  <div class="cl-agreement-results">
+    <div><small>人类平均句长</small><strong data-cl-design-human>14.4</strong></div>
+    <div><small>AI 平均句长</small><strong data-cl-design-ai>23.6</strong></div>
+    <div><small>合并后差值</small><strong data-cl-design-diff>+9.2</strong></div>
+  </div>
+  <p data-cl-design-explain>总体差异大于文体内差异，是因为两组体裁分布不同。不能把 +9.2 字简单归因于 AI。</p>
+</div>
+
+**关键区分：** 一个指标可以用来描述观察差异，却不能单独证明差异的成因。研究者必须考虑体裁、题材、长度、来源及写作条件等潜在混杂因素。
+
+[Python 复现：体裁不平衡与加权均值](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/genre_confounding.py)
+
 ## 6. 互动测验
 
 请选择每题答案，再点击“检查答案”。提交后会显示得分和解析。

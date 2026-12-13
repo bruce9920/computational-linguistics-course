@@ -157,6 +157,27 @@ python src/corpus/corpus_lab.py
 
 程序会检查字段和重复 ID、固定随机种子实施**每体裁 2 条**的等额分层抽样、计算 κ、按 source_id 拆分数据，并验证组别没有交叉。
 
+
+### 可复现实验：从真正的演示 CSV 抽取文档 ID
+
+前面的条形图是固定体裁比例示意，不涉及真正的随机抽取。这里使用仓库中 12 条**人工编写的教学文档**，在每个体裁中不放回抽取。调整数量和种子后，观察入选文档的变化。
+
+<div class="cl-widget" data-cl-widget="day3-draw">
+  <div class="cl-widget-heading">分层随机抽样模拟器</div>
+  <div class="cl-button-row">
+    <label class="cl-field-label" for="cl-draw-count">每层抽取</label>
+    <select class="cl-input cl-compact-select" id="cl-draw-count" data-cl-draw-count>
+      <option value="1">1 篇</option><option value="2" selected>2 篇</option>
+      <option value="3">3 篇</option><option value="4">4 篇</option>
+    </select>
+    <label class="cl-field-label" for="cl-draw-seed">随机种子</label>
+    <input class="cl-input cl-compact-select" id="cl-draw-seed" type="number" min="0" max="999999" step="1" value="2026" data-cl-draw-seed>
+    <button type="button" class="cl-primary" data-cl-draw-run>重新抽样</button>
+  </div>
+  <div class="cl-result" data-cl-draw-results aria-live="polite">点击“重新抽样”查看各层文档。</div>
+  <p class="cl-muted">这里的 JavaScript 和 Python 使用不同随机数算法，**即使种子相同，也不保证抽中相同的文档 ID**。固定种子在同一演示程序中可重现结果。</p>
+</div>
+
 ## 七、课堂测验
 
 <div class="cl-quiz" data-cl-quiz>

@@ -103,3 +103,18 @@
 ## 许可与引用
 
 课程原创讲义与代码按仓库 [MIT License](LICENSE) 发布。第三方图片、语料、论文和教材内容仍遵循其原有版权与许可；引用时请注明来源。
+
+
+## 已发布课程的本地验证
+
+在仓库根目录使用 Python 3.10+：
+
+~~~bash
+python -m unittest discover -s tests -v
+python src/linguistics/genre_confounding.py
+python src/grammar/recursive_np.py
+python src/corpus/corpus_lab.py
+~~~
+
+站点的图示保存在 docs/assets/images/，课堂交互使用原生 JavaScript，浏览器上不需要 Python 服务。Python 实验和网页交互分别实现相同的教学思想，但两种语言的伪随机数序列并不要求完全一致。
+

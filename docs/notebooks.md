@@ -18,6 +18,8 @@
 - [Day 01：中文歧义与词语切分（Python）](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/ambiguity_demo.py)
 
 - [Day 02：微型 CFG 生成器](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-formal-grammar.ipynb)
+- [Day 02：NP 递归结构与歧义](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-recursive-np.ipynb)
+- [Day 01：写作体裁混杂的加权均值实验](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/genre_confounding.py)
 
 - [Day 03：语料抽样与标注一致性](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/03-corpus-lab.ipynb)
 
