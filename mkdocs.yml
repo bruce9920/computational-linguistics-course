@@ -79,6 +79,7 @@ nav:
   - 正式课程:
       - 第一讲：什么是计算语言学？: 01-introduction.md
       - 第二讲：语言的形式化表示: 02-formalization.md
+      - 第三讲：语料库与语言数据: 03-corpus-design.md
   - 学习与实践:
       - 学习指南: learning-guide.md
       - 代码实践: notebooks.md

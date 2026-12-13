@@ -268,4 +268,4 @@ for _ in range(10):
 - Jurafsky & Martin, [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/)，正则表达式与句法分析相关章节。
 - Chomsky, N. (1956). *Three Models for the Description of Language*.
 
-[下一讲：语料库语言学与语言数据的构建](course-outline.md)
+[下一讲：语料库语言学与语言数据的构建](03-corpus-design.md)

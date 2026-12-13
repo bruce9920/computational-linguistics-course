@@ -19,6 +19,8 @@
 
 - [Day 02：微型 CFG 生成器](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-formal-grammar.ipynb)
 
+- [Day 03：语料抽样与标注一致性](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/03-corpus-lab.ipynb)
+
 ## 计划中的实践
 
 - 文本清洗、Unicode 与正则表达式

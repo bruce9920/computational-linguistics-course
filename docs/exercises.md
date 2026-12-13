@@ -9,6 +9,8 @@
 
 - Day 02：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/02-formalization.md) · [答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/02-formalization.md)
 
+- Day 03：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/03-corpus-design.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/03-corpus-design.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

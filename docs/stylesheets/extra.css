@@ -67,3 +67,16 @@
 .cl-generated-list { padding-left:1.5rem; }
 .cl-generated-list li { padding:.35rem .2rem; font-weight:650; }
 @media(max-width:700px) { .cl-flow {grid-template-columns:repeat(2,1fr)} .md-typeset {font-size:.72rem} .cl-widget,.cl-quiz {padding:.9rem} }
+
+.cl-sampling-bars { display:grid; gap:.7rem; margin:1rem 0; }
+.cl-sampling-item span { display:block; font-size:.76rem; font-weight:650; margin-bottom:.32rem; }
+.cl-sampling-rail { height:16px; border-radius:8px; background:rgba(100,116,139,.17); overflow:hidden; }
+.cl-sampling-fill { height:100%; border-radius:8px; transition:width .2s ease; }
+.cl-agreement-table { overflow-x:auto; }
+.cl-label-table { width:100%; border-collapse:collapse; font-size:.73rem; }
+.cl-label-table th,.cl-label-table td { padding:.45rem .5rem; text-align:left; border-bottom:1px solid var(--cl-line); }
+.cl-label-table .cl-button { padding:.35rem .6rem; min-width:4rem; }
+.cl-agreement-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:1rem 0; }
+.cl-agreement-results div { background:rgba(100,116,139,.1); border-radius:10px; padding:.7rem; }
+.cl-agreement-results small { display:block; font-size:.68rem; }
+.cl-agreement-results strong { font-size:1.3rem; display:block; font-variant-numeric:tabular-nums; }

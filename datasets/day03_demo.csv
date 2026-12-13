@@ -1,0 +1,13 @@
+doc_id,source_id,genre,text,annotator_a,annotator_b
+N01,news_a,news,城市公交新增晚间班次,POS,POS
+N02,news_a,news,科研团队公布调查结果,POS,POS
+N03,news_b,news,部分道路因施工暂时封闭,NEG,NEG
+N04,news_b,news,图书馆延长周末开放时间,POS,POS
+A01,academic_a,academic,本文提出语料抽样的新方案,POS,POS
+A02,academic_a,academic,实验结果支持初始假设,POS,POS
+A03,academic_b,academic,模型对低频结构表现不稳定,NEG,NEG
+A04,academic_b,academic,研究仍面临标注标准不一致问题,NEG,POS
+S01,social_a,social,今天的分享会很有收获,POS,POS
+S02,social_a,social,新版本使用起来有点卡顿,NEG,NEG
+S03,social_b,social,这个功能终于上线了,POS,NEG
+S04,social_b,social,等了很久还是没有收到回复,NEG,NEG
