@@ -18,4 +18,4 @@
 
 理解自注意力计算，分析模型如何利用上下文信息。
 
-更多项目记录见 [projects/](../projects/README.md)。
+[打开项目记录目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/projects)
