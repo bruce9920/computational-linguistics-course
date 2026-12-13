@@ -2,8 +2,8 @@
 
 练习将与每周课程对应，兼顾概念理解、形式化分析、算法推导、编程实践和研究设计。
 
-- [练习目录](../exercises/README.md)
-- [参考答案目录](../solutions/README.md)
+- [打开练习目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/exercises)
+- [打开参考答案目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/solutions)
 
 ## 练习类型
 
