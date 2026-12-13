@@ -411,32 +411,89 @@
     render();
   }
 
+  const scriptUrl = document.currentScript && document.currentScript.src;
+
   function initTextLab(root) {
     if (root.dataset.clReady) return;
     root.dataset.clReady = "1";
     const editor = $(root, "[data-text-code]");
     const output = $(root, "[data-text-output]");
-    const presets = {
-      normalize: 'raw = "ＡＩ研究生命起源，AI研究生命。"\nprint(raw)\nclean = normalize(raw)\nprint(clean)',
-      extract: 'raw = "ＡＩ研究生命起源，AI研究生命。"\nclean = normalize(raw)\nparts = extract(clean)\nprint(parts)',
-      segment: 'raw = "ＡＩ研究生命起源，AI研究生命。"\nclean = normalize(raw)\nparts = extract(clean)\nwords = ["研究", "生命", "起源"]\ntokens = segment(parts, words)\nprint(tokens)\nprint(count(tokens, "生命"))',
-      challenge: 'raw = "ＡＩ研究生命起源，AI研究生命。"\nclean = normalize(raw)\nparts = extract(clean)\nwords = ["研究", "生命", "起源", "研究生"]\ntokens = segment(parts, words)\nprint(tokens)\nprint(count(tokens, "生命"))'
-    };
+    const runButton = $(root, "[data-text-run]");
+    let worker = null;
+    let loadingTimer = null;
+    let executionTimer = null;
+    let ready = false;
+    let pendingRun = false;
+
+    function stopWorker() {
+      clearTimeout(loadingTimer);
+      clearTimeout(executionTimer);
+      if (worker) worker.terminate();
+      worker = null;
+      ready = false;
+      pendingRun = false;
+      runButton.disabled = false;
+    }
+
+    function startWorker() {
+      worker = new Worker(new URL("python-worker.js", scriptUrl).href);
+      loadingTimer = setTimeout(() => {
+        stopWorker();
+        output.textContent = "Python 环境加载超时。请检查网络并重试。";
+      }, 60000);
+      worker.onerror = () => {
+        stopWorker();
+        output.textContent = "Python 环境加载失败。请检查网络并重试。";
+      };
+      worker.onmessage = event => {
+        const data = event.data;
+        if (data.type === "ready") {
+          clearTimeout(loadingTimer);
+          ready = true;
+          runButton.disabled = false;
+          output.textContent = "Python 已就绪。";
+          if (pendingRun) { pendingRun = false; runCode(); }
+        } else if (data.type === "error") {
+          stopWorker();
+          output.textContent = data.message;
+        } else if (data.type === "result") {
+          clearTimeout(executionTimer);
+          runButton.disabled = false;
+          output.textContent = data.message;
+        }
+      };
+    }
+
     $$(root, "[data-text-preset]").forEach(button => button.addEventListener("click", () => {
-      editor.value = presets[button.dataset.textPreset];
-      output.textContent = "代码已载入。点击“编译并运行”。";
+      editor.value = window.Day4Examples[button.dataset.textPreset];
+      output.textContent = "代码已载入。点击“运行 Python”。";
     }));
-    $(root, "[data-text-run]").addEventListener("click", () => {
-      try {
-        const program = window.TextMiniCompiler.compile(editor.value);
-        const result = window.TextMiniCompiler.execute(program);
-        output.textContent = "编译成功，共 " + program.length + " 条指令。\n" +
-          (result.output.length ? result.output.join("\n") : "运行完成；请添加 print(...) 查看结果。");
-      } catch (error) {
-        output.textContent = error.message;
+    function runCode() {
+      if (!window.Worker) {
+        output.textContent = "当前浏览器不支持 Web Worker，请使用本地 Python 或 Notebook。";
+        return;
       }
-    });
-    editor.value = presets.segment;
+      if (editor.value.length > 15000) {
+        output.textContent = "代码最多 15000 个字符。";
+        return;
+      }
+      if (!worker) startWorker();
+      if (!ready) {
+        output.textContent = "首次正在加载 Python 环境，加载后会自动运行…";
+        pendingRun = true;
+        runButton.disabled = true;
+        return;
+      }
+      runButton.disabled = true;
+      output.textContent = "正在编译并运行 Python…";
+      worker.postMessage({type: "run", source: editor.value});
+      executionTimer = setTimeout(() => {
+        stopWorker();
+        output.textContent = "代码运行超过 10 秒，已停止。检查是否存在无限循环。";
+      }, 10000);
+    }
+    runButton.addEventListener("click", runCode);
+    editor.value = window.Day4Examples.segment;
   }
 
   function init() {

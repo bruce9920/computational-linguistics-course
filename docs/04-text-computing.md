@@ -6,7 +6,7 @@
 
 ## 先试运行：代码怎样走到结果
 
-点击“分词与计数”，再点“编译并运行”。第一行把文本存入变量 `raw`。后面四行依次产生 `clean`、`parts`、`words` 和 `tokens`。`print` 把中间值送到输出区。你可以直接编辑代码、再运行。
+点击“③ 分词与计数”，再点“运行 Python”。第一行导入正则模块。随后代码把文本存入 `raw`，依次产生 `clean`、`parts`、`words` 和 `tokens`。`print` 把中间值送到输出区。你可以直接编辑代码、再运行。
 
 <div class="cl-widget cl-code-lab" data-cl-widget="text-lab">
   <div class="cl-widget-heading">本课代码实验器</div>
@@ -16,21 +16,21 @@
     <button type="button" class="cl-button" data-text-preset="segment">③ 分词与计数</button>
     <button type="button" class="cl-button" data-text-preset="challenge">④ 换词典</button>
   </div>
-  <label for="day4-editor">编辑本课示例代码</label>
+  <label for="day4-editor">编辑 Python 代码</label>
   <textarea id="day4-editor" class="cl-code-editor" data-text-code spellcheck="false" aria-describedby="day4-syntax"></textarea>
-  <p id="day4-syntax" class="cl-muted">支持赋值、字符串、字符串列表、嵌套函数调用和 print。函数有 normalize、extract、segment、count、length。每行一条指令，注释单独占一行。</p>
-  <button type="button" class="cl-primary" data-text-run>编译并运行</button>
+  <p id="day4-syntax" class="cl-muted">运行真实 Python，支持本课使用的 import、函数、循环和标准库。首次运行需联网下载 Python 环境，稍候会提示就绪。代码在浏览器中运行，运行超过 10 秒会停止。</p>
+  <button type="button" class="cl-primary" data-text-run>运行 Python</button>
   <p><strong>输出与错误位置</strong></p>
-  <pre class="cl-code-output" data-text-output aria-live="polite">点击“编译并运行”查看结果。</pre>
+  <pre class="cl-code-output" data-text-output aria-live="polite">点击“运行 Python”查看结果。</pre>
 </div>
 
-实验器会先把你输入的这一小部分 Python 风格代码解析成指令，再按顺序运行，并指出出错行。它只实现上面列出的语法与函数。例如 `import`、`for` 和任意 Python 库调用需要在本地 Python 或 Notebook 中运行。[完整 Python 示例](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/text/text_lab.py)与下文对应。
+网页会用 Pyodide 加载 Python，再用 Python 的 `compile` 检查语法并执行。语法错误和运行错误会显示 Python 的报错信息。它运行在浏览器的独立工作线程里，首次加载需要联网。需要处理本地文件时，可使用仓库中的 Python 脚本。[完整 Python 示例](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/text/text_lab.py)与下文对应。
 
 ## 第一步：分清字符、码点和字节
 
 看示例开头的 `ＡＩ` 和后半句 `AI`。全角 Ａ 对应 Unicode 码点 U+FF21，半角 A 对应 U+0041。UTF-8 则是存储这些字符时的编码方式。正确解码后，两种写法仍是不同字符，因此直接搜索半角 `AI` 只命中后半句。
 
-点击实验器的“① 看字符变化”。`normalize(raw)` 在本课使用 Unicode 的 NFKC 兼容规范化，它把全角 `ＡＩ` 变成 `AI`。比较两行输出，然后试把 `raw` 中的 `ＡＩ` 改成 `①`，观察其变成 `1`。这说明规则也可能抹去研究者关心的书写差别。
+点击实验器的“① 看字符变化”。`unicodedata.normalize("NFKC", raw)` 使用 Unicode 的 NFKC 兼容规范化，它把全角 `ＡＩ` 变成 `AI`。比较两行输出，然后试把 `raw` 中的 `ＡＩ` 改成 `①`，观察其变成 `1`。这说明规则也可能抹去研究者关心的书写差别。
 
 对应的完整 Python 写法如下，输出依次是 1 和 2。
 
@@ -47,7 +47,7 @@ print(clean.count("AI"))
 
 ## 第二步：用正则找到候选片段
 
-点击“② 看正则匹配”。输出 `["AI", "研究生命起源", "AI", "研究生命"]`。这里 `extract(clean)` 对应下面的 Python 正则。
+点击“② 看正则匹配”。输出 `["AI", "研究生命起源", "AI", "研究生命"]`。这里的 `re.findall(pattern, clean)` 运行下面的 Python 正则。
 
 ```python
 import re
@@ -68,7 +68,7 @@ print(parts)
 
 ## 第三步：在汉字片段内部切词
 
-点击“③ 分词与计数”。`segment(parts, words)` 从每个汉字片段的左边开始，取当前位置能匹配的最长词典词。若没有匹配，保留一个汉字。ASCII 字母和数字片段直接保留。
+点击“③ 分词与计数”。示例中定义的 `segment(parts, words)` 从每个汉字片段的左边开始，取当前位置能匹配的最长词典词。若没有匹配，保留一个汉字。ASCII 字母和数字片段直接保留。
 
 | 当前剩余文本 | 可匹配词 | 取走 | 剩余 |
 |---|---|---|---|
@@ -78,7 +78,7 @@ print(parts)
 
 第一句分成 `研究 / 生命 / 起源`，第二句分成 `研究 / 生命`。`AI` 各保留一段。最终输出有 7 个词次、4 种词形，其中“生命”出现两次。**词次**是所有位置的数量，**词形数**是去重后的不同字符串数。
 
-在实验器末尾加一行 `print(length(tokens))`，检查词次数量。再加 `print(count(tokens, "AI"))`。本例是一篇文本，因此虽然 `AI` 有 2 个词次，含有它的文档只有 1 篇。
+在实验器末尾加一行 `print(len(tokens))`，检查词次数量。再加 `print(Counter(tokens)["AI"])`。本例是一篇文本，因此虽然 `AI` 有 2 个词次，含有它的文档只有 1 篇。
 
 ## 第四步：换词典，解释为何统计会变
 
@@ -94,7 +94,7 @@ print(parts)
 python src/text/text_lab.py
 ```
 
-也可以使用[分步 Notebook](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/04-text-computing.ipynb)。网页实验器用于修改这一组示例；Python 脚本包含相同的规范化、片段提取和最长匹配逻辑。修改 `WORDS` 后重新运行，把输出与网页实验器核对。想处理自己的语料，先保存原文，再明确记录文本规范化和切词词典。
+也可以使用[分步 Notebook](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/04-text-computing.ipynb)。网页运行的就是真实 Python。Python 脚本包含相同的规范化、片段提取和最长匹配逻辑。修改 `WORDS` 后重新运行，把输出与网页实验器核对。想处理自己的语料，先保存原文，再明确记录文本规范化和切词词典。
 
 ## 当堂检查
 
