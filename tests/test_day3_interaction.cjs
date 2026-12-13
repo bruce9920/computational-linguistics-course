@@ -362,7 +362,7 @@ const markdown = fs.readFileSync(path.join(rootDir, "docs/03-corpus-design.md"),
 for (const widget of ["day3-sampling","day3-agreement","day3-draw"]) {
   assert.match(markdown, new RegExp('data-cl-widget="' + widget + '"'));
 }
-assert.match(markdown, /data-cl-draw-seed[^>]*min="0"[^>]*max="999999"[^>]*step="1"/);
+assert.match(markdown, /min="0" max="999999" step="1" value="2026" data-cl-draw-seed/);
 assert.equal((markdown.match(/class="cl-question"/g) || []).length, 5);
 assert.match(markdown, /data-cl-check/);
 assert.match(markdown, /data-cl-reset/);
