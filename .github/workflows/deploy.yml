@@ -34,6 +34,8 @@ jobs:
         run: node --check docs/javascripts/course-interactions.js
       - name: Test Day 01 browser interaction behavior
         run: node tests/test_day1_interaction.cjs
+      - name: Test Day 03 browser interaction behavior
+        run: node tests/test_day3_interaction.cjs
       - name: Test Day 04 Python examples
         run: node tests/test_day4_python.cjs
       - name: Build site

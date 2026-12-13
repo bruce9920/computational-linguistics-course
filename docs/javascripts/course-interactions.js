@@ -261,11 +261,23 @@
           const td=document.createElement("td");
           const btn=document.createElement("button");
           btn.type="button"; btn.className="cl-button";
-          btn.textContent=list[i];
-          btn.setAttribute("aria-label","切换第"+(i+1)+"条标注者"+(j===0?"A":"B")+"的标签");
+          function updateButtonState() {
+            const label = list[i];
+            const nextLabel = label === "POS" ? "NEG" : "POS";
+            btn.textContent = label;
+            // POS is the pressed state of this two-state toggle button.
+            btn.setAttribute("aria-pressed", label === "POS" ? "true" : "false");
+            btn.setAttribute(
+              "aria-label",
+              "第" + (i+1) + "条，标注者 " + (j===0?"A":"B") +
+              "，当前标签 " + label + "；点击切换为 " + nextLabel
+            );
+          }
+          updateButtonState();
           btn.addEventListener("click",()=>{
             list[i]=list[i]==="POS"?"NEG":"POS";
-            btn.textContent=list[i]; recompute();
+            updateButtonState();
+            recompute();
           });
           td.appendChild(btn); row.appendChild(td);
         });
@@ -381,8 +393,11 @@
     function render() {
       const raw = seedInput.value.trim();
       const n = Number(countInput.value);
-      if (!/^\d+$/.test(raw) || Number(raw) > 999999 ||
-          !Number.isInteger(n) || n < 1 || n > 4) {
+      const validSeed = /^\d+$/.test(raw) && Number(raw) <= 999999;
+      const validCount = Number.isInteger(n) && n >= 1 && n <= 4;
+      seedInput.setAttribute("aria-invalid", validSeed ? "false" : "true");
+      countInput.setAttribute("aria-invalid", validCount ? "false" : "true");
+      if (!validSeed || !validCount) {
         result.textContent = "请输入 0–999999 之间的整数随机种子，并选择 1–4 篇。";
         return;
       }
@@ -407,7 +422,9 @@
       result.replaceChildren(...fragments, summary);
     }
     $(root, "[data-cl-draw-run]").addEventListener("click", render);
+    // Keep both inputs consistent: changing either parameter refreshes the sample.
     countInput.addEventListener("change", render);
+    seedInput.addEventListener("change", render);
     render();
   }
 
