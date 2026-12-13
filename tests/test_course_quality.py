@@ -61,7 +61,8 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn(r"\ 的\ NP",lesson)
         config=(ROOT/"mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("pymdownx.arithmatex",config)
-        self.assertIn("mathjax-config.js",config)
+        self.assertIn("hooks/render_math.py", config)
+        self.assertNotIn("mathjax@", config)
 
     def test_published_notebooks_have_valid_code(self):
         for notebook in sorted((ROOT/"notebooks").glob("*.ipynb")):

@@ -38,6 +38,18 @@ jobs:
         run: node tests/test_day4_python.cjs
       - name: Build site
         run: mkdocs build --strict
+      - name: Verify published HTML contains pre-rendered equations
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          for lesson in ("02-formalization", "03-corpus-design", "05-probability"):
+              page = Path("site", lesson, "index.html").read_text()
+              formulas = re.findall(r'<(?:span|div) class="arithmatex">', page)
+              rendered = re.findall(r'<(?:span|div) class="arithmatex"><math\b', page)
+              assert formulas and len(formulas) == len(rendered), lesson
+          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:

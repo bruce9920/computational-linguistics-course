@@ -39,6 +39,9 @@ theme:
 plugins:
   - search
 
+hooks:
+  - hooks/render_math.py
+
 markdown_extensions:
   - admonition
   - attr_list
@@ -64,8 +67,6 @@ extra_css:
 extra_javascript:
   - javascripts/day4-examples.js
   - javascripts/course-interactions.js
-  - javascripts/mathjax-config.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
   - 首页: index.md
