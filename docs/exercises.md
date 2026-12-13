@@ -13,6 +13,8 @@
 
 - Day 04：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/04-text-computing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/04-text-computing.md)
 
+- Day 05：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/05-probability.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/05-probability.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

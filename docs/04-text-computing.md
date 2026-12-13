@@ -118,4 +118,4 @@ python src/text/text_lab.py
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 3</p>
 </div>
 
-[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/04-text-computing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/04-text-computing.md) · [上一课](03-corpus-design.md)
+[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/04-text-computing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/04-text-computing.md) · [上一课](03-corpus-design.md) · [下一讲](05-probability.md)

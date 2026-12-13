@@ -34,7 +34,7 @@
 | 你想做什么 | 入口 |
 |---|---|
 | 最新课程 | [第二讲：语言的形式化表示](docs/02-formalization.md) |
-| 最新课程 | [第四讲：文本计算基础](docs/04-text-computing.md) |
+| 最新课程 | [第五讲：概率论基础](docs/05-probability.md) |
 | 第一次学习 | [第一课：什么是计算语言学？](docs/01-introduction.md) |
 | 查看完整安排 | [24 周课程大纲](docs/course-outline.md) |
 | 了解每周怎么学 | [学习指南](docs/learning-guide.md) |
@@ -47,7 +47,7 @@
 | 模块 | 周次 | 内容 | 当前状态 |
 |---|---:|---|---|
 | [01 计算语言学基础与语言形式化](docs/modules/module-01.md) | 1–4 | 学科导论、形式语法、语料标注、文本计算 | **进行中** |
-| [02 统计计算语言学](docs/modules/module-02.md) | 5–9 | 概率论、信息论、N-gram、平滑、HMM/CRF | 规划中 |
+| [02 统计计算语言学](docs/modules/module-02.md) | 5–9 | 概率论、信息论、N-gram、平滑、HMM/CRF | 第五讲已发布 |
 | [03 语言学核心问题的计算分析](docs/modules/module-03.md) | 10–13 | 形态、句法、语义、语用与篇章 | 规划中 |
 | [04 机器学习与神经网络 NLP](docs/modules/module-04.md) | 14–18 | 分类、词向量、RNN、Attention、Transformer | 规划中 |
 | [05 大语言模型与前沿研究](docs/modules/module-05.md) | 19–21 | BERT/GPT、生成机制、语言差异研究 | 规划中 |

@@ -493,7 +493,7 @@
       }, 10000);
     }
     runButton.addEventListener("click", runCode);
-    editor.value = window.Day4Examples.segment;
+    if (!editor.defaultValue.trim()) editor.value = window.Day4Examples.segment;
   }
 
   function init() {
