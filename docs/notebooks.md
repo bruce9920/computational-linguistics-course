@@ -2,9 +2,7 @@
 
 代码实践以 Jupyter Notebook 为主，与课程周次对应。每份 Notebook 应尽量做到可以独立运行、过程可检查、结果可解释。
 
-## 代码实践目录
-
-- [Notebooks 文件夹](../notebooks/README.md)
+[打开 Notebooks 代码目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/notebooks)
 
 ## Notebook 编写规范
 
