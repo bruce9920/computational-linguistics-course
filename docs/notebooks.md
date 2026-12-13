@@ -13,6 +13,10 @@
 5. 展示输出后解释结果，不只贴运行截图。
 6. 记录随机种子、依赖版本和评价指标，保证实验可复现。
 
+## 已提供的实践
+
+- [Day 02：微型 CFG 生成器](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/02-formal-grammar.ipynb)
+
 ## 计划中的实践
 
 - 文本清洗、Unicode 与正则表达式

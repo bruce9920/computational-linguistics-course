@@ -62,7 +62,7 @@
 
 这里还需要区分一个容易混淆的概念。
 
-计算语言学研究的是人类自然语言；计算机语言学（Computer Language / Programming Language 相关研究）涉及程序语言、形式语言和编程语言。
+计算语言学研究的是人类自然语言；编程语言研究则涉及程序语言、形式语言和编译原理。需要注意，中文术语“计算机语言学”有时也被用作计算语言学的别称，不宜将其固定等同于编程语言研究。
 
 例如：
 
@@ -207,3 +207,5 @@ D. 只比较两个模型的文本生成速度
 Jurafsky & Martin, *Speech and Language Processing*，建议先阅读第 1 章 Introduction。
 
 https://web.stanford.edu/~jurafsky/slp3/
+
+[下一讲：语言的形式化表示](02-formalization.md)

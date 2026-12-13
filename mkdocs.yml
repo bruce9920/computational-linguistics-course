@@ -72,6 +72,7 @@ nav:
       - 模块六：论文与独立研究: modules/module-06.md
   - 正式课程:
       - 第一讲：什么是计算语言学？: 01-introduction.md
+      - 第二讲：语言的形式化表示: 02-formalization.md
   - 学习与实践:
       - 学习指南: learning-guide.md
       - 代码实践: notebooks.md

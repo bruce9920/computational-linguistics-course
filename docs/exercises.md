@@ -5,6 +5,10 @@
 - [打开练习目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/exercises)
 - [打开参考答案目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/solutions)
 
+## 已提供的练习
+
+- Day 02：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/02-formalization.md) · [答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/02-formalization.md)
+
 ## 练习类型
 
 | 类型 | 目标 |
