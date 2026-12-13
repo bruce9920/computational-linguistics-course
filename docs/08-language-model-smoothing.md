@@ -143,3 +143,7 @@ for label, score in [("频率估计", mle), ("加法平滑", add_k), ("线性插
 [本地 Python 脚本](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/probability/smoothing_lab.py) · [课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/08-language-model-smoothing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/08-language-model-smoothing.md)
 
 [延伸阅读 · Jurafsky 与 Martin 的 N-gram 章节](https://web.stanford.edu/~jurafsky/slp3/old_dec21/3.pdf) · [上一讲](07-ngram-language-model.md) · [下一讲](09-sequence-labeling.md)
+
+## 课后综合项目
+
+完成[校园通知上的语言模型比较](ngram-project.md)，在同一测试集上比较 Unigram 和 Bigram，并解释逐词预测差异。

@@ -99,5 +99,6 @@ nav:
       - 代码实践: notebooks.md
       - 课后练习: exercises.md
       - 综合项目: projects.md
+      - 校园通知语言模型项目: ngram-project.md
   - 关于:
       - 项目说明: about.md
