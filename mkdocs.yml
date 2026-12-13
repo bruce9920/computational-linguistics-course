@@ -1,0 +1,20 @@
+site_name: 计算语言学课程
+site_description: 从语言学理论到计算建模的中文系统课程
+site_url: ""
+repo_url: https://github.com/bruce9920/computational-linguistics-course
+repo_name: bruce9920/computational-linguistics-course
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+nav:
+  - 首页: index.md
+  - 课程路线图: course-roadmap.md
+  - 第一章: 01-introduction.md
+  - 代码实践: ../notebooks/README.md
