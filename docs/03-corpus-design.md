@@ -50,6 +50,8 @@
 
 教学设定：抽样框里有新闻 12 篇、学术 6 篇、社交 6 篇，每次抽样 12 篇。以下只是用于展示比例的确定性示例，**不是实际随机采样结果**。
 
+<span id="sampling-demo"></span>
+
 <div class="cl-widget" data-cl-widget="day3-sampling">
   <div class="cl-widget-heading">比较三种抽样构成</div>
   <label for="day3-sample-mode" class="cl-field-label">选择抽样策略</label>

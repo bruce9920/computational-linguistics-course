@@ -45,4 +45,4 @@
 | 14–18 | [混淆矩阵](classification-project.md)和一条带原文的误判 | 能把错例放进正确的格子，说明是误报还是漏报吗？ |
 | 19–24 | 一张[同题配对表](21-llm-language-research.md)和一个失败案例 | 能指出哪条证据会让你改判吗？ |
 
-[继续做练习](exercises.md) · [选择代码实验](notebooks.md) · [查看综合项目](projects.md)
+[继续做练习](exercises.md) · [按操作方式找实验](notebooks.md) · [查看综合项目](projects.md)

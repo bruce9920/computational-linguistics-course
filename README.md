@@ -14,7 +14,7 @@
 | 会 Python，想练文本分类 | [第 14 讲 · 分类](https://bruce9920.github.io/computational-linguistics-course/14-text-classification/) → [校园通知项目](https://bruce9920.github.io/computational-linguistics-course/classification-project/) | 120 条自拟通知上的三种方法、混淆矩阵和误判原文 |
 | 想评价大模型回答 | [第 21 讲 · 答案与引用](https://bruce9920.github.io/computational-linguistics-course/21-llm-language-research/) → [证据核查](https://bruce9920.github.io/computational-linguistics-course/evidence-checker/) → [第 24 讲 · 独立研究](https://bruce9920.github.io/computational-linguistics-course/24-independent-research/) | 一份区分“答对了”和“引对了”的评价方案 |
 
-[学习指南](https://bruce9920.github.io/computational-linguistics-course/learning-guide/) · [代码实践与 Notebooks](https://bruce9920.github.io/computational-linguistics-course/notebooks/) · [课后练习与答案](https://bruce9920.github.io/computational-linguistics-course/exercises/) · [综合项目](https://bruce9920.github.io/computational-linguistics-course/projects/)
+[学习指南](https://bruce9920.github.io/computational-linguistics-course/learning-guide/) · [实验、代码与 Notebooks](https://bruce9920.github.io/computational-linguistics-course/notebooks/) · [课后练习与答案](https://bruce9920.github.io/computational-linguistics-course/exercises/) · [综合项目](https://bruce9920.github.io/computational-linguistics-course/projects/)
 
 ## 可以直接运行的实验
 
