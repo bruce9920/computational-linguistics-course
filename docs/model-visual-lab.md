@@ -132,4 +132,4 @@
 
 延伸阅读：[Kim（2014）§2 与图 1](https://aclanthology.org/D14-1181.pdf#page=2) 展示如何在词向量上滑动多种宽度的核，再对各自的特征图取最大值。本页用手设的两位指示向量和两枚核来手算，并未复现论文训练。
 
-[返回难点选读](deep-dives.md) · [拆解五个梯度](neural-training-bridge.md) · [继续看循环网络](16-neural-language-models.md)
+[返回难点选读](deep-dives.md) · [下一张图：不让模型偷看“周六”](attention-visual-lab.md) · [拆解五个梯度](neural-training-bridge.md) · [继续看循环网络](16-neural-language-models.md)
