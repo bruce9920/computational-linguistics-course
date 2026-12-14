@@ -39,6 +39,8 @@ jobs:
         run: node tests/test_day3_interaction.cjs
       - name: Test Day 04 Python examples
         run: node tests/test_day4_python.cjs
+      - name: Check interactive MLP and text CNN
+        run: node tests/test_model_visual_lab.cjs
       - name: Build site
         run: mkdocs build --strict
       - name: Verify published HTML contains pre-rendered equations
