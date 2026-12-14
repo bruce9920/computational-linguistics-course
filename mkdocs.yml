@@ -66,9 +66,11 @@ extra_css:
   - stylesheets/recursion-controls.css
   - stylesheets/desktop-ui.css
   - stylesheets/linguistics-diagrams.css
+  - stylesheets/model-visual-lab.css
 extra_javascript:
   - javascripts/day4-examples.js
   - javascripts/course-interactions.js
+  - javascripts/model-visual-lab.js
 
 nav:
   - 首页: index.md
@@ -110,6 +112,7 @@ nav:
   - 学习与实践:
       - 学习指南: learning-guide.md
       - 难点选读: deep-dives.md
+      - 动手看神经网络与文本 CNN: model-visual-lab.md
       - 统计：样本比例与标准误: statistics-bridge.md
       - 训练：从预测到梯度: neural-training-bridge.md
       - 注意力：从矩阵到生成: attention-bridge.md

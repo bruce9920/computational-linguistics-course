@@ -24,7 +24,7 @@
 
 <figure class="cl-linguistics-figure"><div class="cl-linguistics-diagram" role="img" aria-label="从训练通知及标签估计参数，再为每条新通知选择得分较高的类别"><div class="cl-linguistics-flow"><div><strong>训练</strong><span>按类别统计特征</span></div><div><strong>预测</strong><span>新通知 → 两个分数</span></div><div><strong>评价</strong><span>核对漏报和误报</span></div></div></div><figcaption>先分数据，再拟合参数。评价时才把预测与参考标签配对。</figcaption></figure>
 
-**选读。** 把这两个二值特征送入神经网络，[更新五个参数后能区分“不暂停”吗](neural-training-bridge.md#features)？
+**选读。** 把这两个二值特征送入神经网络，[更新五个参数后能区分“不暂停”吗](neural-training-bridge.md#features)？也可以[在图里切换训练句，观察两句各自的损失](model-visual-lab.md#mlp)。
 
 ## 二、训练一个伯努利朴素贝叶斯分类器
 
