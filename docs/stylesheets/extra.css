@@ -116,6 +116,8 @@
 }
 .cl-code-editor { min-height: 15rem; margin: .65rem 0; resize: vertical; background: var(--md-code-bg-color); color: var(--md-code-fg-color); }
 .cl-code-output { min-height: 5rem; background: var(--md-code-bg-color); color: var(--md-code-fg-color); }
+/* Keep the editor label below the sticky header when following an experiment link. */
+.cl-code-editor:target { scroll-margin-top: 5rem; }
 .cl-code-editor:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }
 
 /* Short first visit: keep the experiment in view even on a narrow display. */

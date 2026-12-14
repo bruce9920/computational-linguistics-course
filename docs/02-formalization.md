@@ -135,6 +135,8 @@ $$
 
 使用三条规则：NP → NP 的 NP；NP → N；N → 老师、学生、论文、书籍、观点。相同的词串可能对应不同的**句法分组**。
 
+<span id="np-recursion"></span>
+
 <div class="cl-widget" data-cl-widget="day2-recursion">
   <div class="cl-widget-heading">NP 递归与结构歧义互动实验</div>
   <div class="cl-recursion-controls">

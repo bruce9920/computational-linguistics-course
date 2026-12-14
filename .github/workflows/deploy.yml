@@ -49,6 +49,8 @@ jobs:
         run: python tools/check_rendered_math.py
       - name: Verify new lab editors and downloadable sources
         run: python tools/check_built_labs.py
+      - name: Verify experiment index links and legacy anchors
+        run: python tools/check_practice_index.py
       - name: Upload site artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
