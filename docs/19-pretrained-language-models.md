@@ -84,6 +84,8 @@ evaluate("CLM", causal)
   <pre class="cl-code-output" data-text-output aria-live="polite">首次运行需要联网加载 Python 环境。</pre>
 </div>
 
+**拓展实验：** [选做：在同一套小模型里比较双向掩码和因果预测](masked-generation.md)。
+
 ## 五、独立研究：如何只改变右文
 
 为“小林 / 去 / □”写三对材料。每对保留同一前缀，改变后文提示的地点；例如“办 / 贷款”与“上 / 课”。挑选两个均能切成单个词元的地点候选。若分成的词元数不同，先换材料，避免一次填空与多次预测混在一起。

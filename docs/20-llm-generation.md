@@ -119,6 +119,8 @@ for pair, score in paths.items():
   <pre class="cl-code-output" data-text-output aria-live="polite">首次运行需要联网加载 Python 环境。</pre>
 </div>
 
+**拓展实验：** [选做：重新分词、逐词元生成，直到遇到结束标记](masked-generation.md)。
+
 ## 五、独立研究：设计一个能推翻自己猜想的改动
 
 固定第一步不变，只修改“开放”一行的三个条件概率，保持它们非负且和为 1。

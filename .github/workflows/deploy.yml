@@ -43,6 +43,8 @@ jobs:
         run: mkdocs build --strict
       - name: Verify published HTML contains pre-rendered equations
         run: python tools/check_rendered_math.py
+      - name: Verify new lab editors and downloadable sources
+        run: python tools/check_built_labs.py
       - name: Upload site artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
