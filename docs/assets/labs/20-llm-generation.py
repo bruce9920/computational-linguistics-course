@@ -43,6 +43,9 @@ for first, row in second.items():
 assert isclose(sum(paths.values()), 1)
 a = max(base, key=base.get)
 greedy = (a, endings[second[a].index(max(second[a]))])
-best = max(paths, key=paths.get)
-for label, pair in [("逐步贪心", greedy), ("两步最优", best)]:
+for label, pair in [("指定路径", ("开放", "。")), ("逐步贪心", greedy)]:
     print(label, "".join(pair), round(paths[pair], 4))
+best_score = max(paths.values())
+for pair, score in paths.items():
+    if isclose(score, best_score, rel_tol=1e-12):
+        print("两步最优", "".join(pair), round(score, 4))
