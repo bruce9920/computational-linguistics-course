@@ -1,6 +1,6 @@
 # 代码实践
 
-代码实践以 Jupyter Notebook 为主，与课程周次对应。每份 Notebook 应尽量做到可以独立运行、过程可检查、结果可解释。
+想先试一段代码？打开[第四讲的文本实验器](04-text-computing.md)，点“③ 分词与计数”，再点“运行 Python”。首次运行要联网加载环境。网页实验与下方列出的 Jupyter Notebook 是两种不同的练习方式。
 
 [打开 Notebooks 代码目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/notebooks)
 
@@ -41,8 +41,13 @@
 - [第二十三讲：经典研究复现](23-replication.md)
 - [第二十四讲：独立研究项目](24-independent-research.md)
 
+## 可选的网页实验与项目
+
+- **统计与分类**：[N-gram 与困惑度](ngram-project.md) · [校园通知分类](classification-project.md)
+- **神经网络**：[训练 Skip-gram](skipgram-training.md) · [训练 RNN 与 LSTM](recurrent-training.md) · [双头 Transformer 前向计算](transformer-forward.md)
+- **生成与核查**：[掩码预测与逐词生成](masked-generation.md) · [限定材料的证据核查](evidence-checker.md)
+- **论文与研究**：[重实现 BPE](bpe-reimplementation.md) · [逐组留一敏感性实验](group-sensitivity.md)
+
 ## 计划中的实践
 
-- N-gram 语言模型与困惑度
-- HMM / Viterbi 的拓展 Notebook
-- 中文文本分类和 Transformer 的拓展 Notebook
+HMM / Viterbi、中文文本分类和 Transformer 的拓展 Notebook 尚未发布。上面的网页实验可以直接运行。
