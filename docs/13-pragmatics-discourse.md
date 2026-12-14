@@ -95,4 +95,4 @@ $$
 
 [本地 Python 脚本](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/discourse_lab.py) · [课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/13-pragmatics-discourse.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/13-pragmatics-discourse.md)
 
-[上一讲](12-computational-semantics.md) · [返回模块](modules/module-03.md)
+[上一讲](12-computational-semantics.md) · [下一讲](14-text-classification.md) · [返回模块](modules/module-03.md)

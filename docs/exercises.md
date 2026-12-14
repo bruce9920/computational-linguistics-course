@@ -31,6 +31,22 @@
 
 - Day 13：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/13-pragmatics-discourse.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/13-pragmatics-discourse.md)
 
+### 第 14–24 讲
+
+后 11 讲的当堂题、参考答案与研究延伸随讲义提供。先完成题目，再展开答案。
+
+- [第十四讲：机器学习与文本分类](14-text-classification.md)
+- [第十五讲：词向量](15-word-embeddings.md)
+- [第十六讲：神经网络语言模型](16-neural-language-models.md)
+- [第十七讲：Attention 机制](17-attention.md)
+- [第十八讲：Transformer](18-transformer.md)
+- [第十九讲：预训练语言模型](19-pretrained-language-models.md)
+- [第二十讲：大语言模型生成机制](20-llm-generation.md)
+- [第二十一讲：大模型语言研究](21-llm-language-research.md)
+- [第二十二讲：计算语言学论文阅读](22-paper-reading.md)
+- [第二十三讲：经典研究复现](23-replication.md)
+- [第二十四讲：独立研究项目](24-independent-research.md)
+
 ## 练习类型
 
 | 类型 | 目标 |

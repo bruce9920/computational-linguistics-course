@@ -25,9 +25,24 @@
 
 - [Day 04：文本规范化、正则与分词](https://github.com/bruce9920/computational-linguistics-course/blob/main/notebooks/04-text-computing.ipynb)
 
+## 第 14–24 讲随堂实验
+
+实验入口和离线运行方式见各讲。课程里的小数据实验无需 GPU 或付费 API。
+
+- [第十四讲：机器学习与文本分类](14-text-classification.md)
+- [第十五讲：词向量](15-word-embeddings.md)
+- [第十六讲：神经网络语言模型](16-neural-language-models.md)
+- [第十七讲：Attention 机制](17-attention.md)
+- [第十八讲：Transformer](18-transformer.md)
+- [第十九讲：预训练语言模型](19-pretrained-language-models.md)
+- [第二十讲：大语言模型生成机制](20-llm-generation.md)
+- [第二十一讲：大模型语言研究](21-llm-language-research.md)
+- [第二十二讲：计算语言学论文阅读](22-paper-reading.md)
+- [第二十三讲：经典研究复现](23-replication.md)
+- [第二十四讲：独立研究项目](24-independent-research.md)
+
 ## 计划中的实践
 
 - N-gram 语言模型与困惑度
-- HMM / Viterbi 序列标注
-- 文本分类与模型评价
-- 词向量与 Transformer 注意力分析
+- HMM / Viterbi 的拓展 Notebook
+- 中文文本分类和 Transformer 的拓展 Notebook

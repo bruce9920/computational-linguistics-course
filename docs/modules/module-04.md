@@ -4,11 +4,11 @@
 
 | 周次 | 主题 | 核心知识 | 进度 |
 |---:|---|---|---|
-| 14 | 机器学习与文本分类 | 特征工程、分类器、评价指标 | 规划中 |
-| 15 | 词向量 | Word2Vec、CBOW、Skip-gram | 规划中 |
-| 16 | 神经网络语言模型 | RNN、LSTM、序列建模 | 规划中 |
-| 17 | Attention 机制 | 注意力机制及其计算原理 | 规划中 |
-| 18 | Transformer | Encoder、Decoder、自注意力 | 规划中 |
+| 14 | [机器学习与文本分类](../14-text-classification.md) | 特征工程、分类器、评价指标 | **讲义与练习已整理** |
+| 15 | [词向量](../15-word-embeddings.md) | Word2Vec、CBOW、Skip-gram | **讲义与练习已整理** |
+| 16 | [神经网络语言模型](../16-neural-language-models.md) | RNN、LSTM、序列建模 | **讲义与练习已整理** |
+| 17 | [Attention 机制](../17-attention.md) | 注意力机制及其计算原理 | **讲义与练习已整理** |
+| 18 | [Transformer](../18-transformer.md) | Encoder、Decoder、自注意力 | **讲义与练习已整理** |
 
 ## 本模块学习目标
 
