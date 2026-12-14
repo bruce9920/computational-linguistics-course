@@ -12,10 +12,14 @@
 
 ## 03 中文文本分类系统
 
-完成语料构建、特征提取、模型训练和效果评价。
+完成语料构建、特征提取、模型训练和效果评价。可从[第 14 讲的基线实验](14-text-classification.md)起步。
 
 ## 04 Transformer 机制分析
 
-理解自注意力计算，分析模型如何利用上下文信息。
+理解自注意力计算，分析模型如何利用上下文信息。可从[第 17 讲](17-attention.md)和[第 18 讲](18-transformer.md)起步。
+
+## 课程收官：独立研究
+
+按[第 22 讲的证据阅读](22-paper-reading.md)、[第 23 讲的计算核对](23-replication.md)和[第 24 讲的研究项目](24-independent-research.md)依次完成阅读卡、实验记录与小型研究报告。
 
 [打开项目记录目录](https://github.com/bruce9920/computational-linguistics-course/tree/main/projects)
