@@ -109,6 +109,10 @@ nav:
       - 第二十四讲：独立研究项目: 24-independent-research.md
   - 学习与实践:
       - 学习指南: learning-guide.md
+      - 难点选读: deep-dives.md
+      - 统计：样本比例与标准误: statistics-bridge.md
+      - 训练：从预测到梯度: neural-training-bridge.md
+      - 注意力：从矩阵到生成: attention-bridge.md
       - 代码实践: notebooks.md
       - 课后练习: exercises.md
       - 综合项目: projects.md

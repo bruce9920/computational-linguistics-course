@@ -24,6 +24,8 @@
 
 <figure class="cl-linguistics-figure"><div class="cl-linguistics-diagram" role="img" aria-label="从训练通知及标签估计参数，再为每条新通知选择得分较高的类别"><div class="cl-linguistics-flow"><div><strong>训练</strong><span>按类别统计特征</span></div><div><strong>预测</strong><span>新通知 → 两个分数</span></div><div><strong>评价</strong><span>核对漏报和误报</span></div></div></div><figcaption>先分数据，再拟合参数。评价时才把预测与参考标签配对。</figcaption></figure>
 
+**选读。** 把这两个二值特征送入神经网络，[更新五个参数后能区分“不暂停”吗](neural-training-bridge.md#features)？
+
 ## 二、训练一个伯努利朴素贝叶斯分类器
 
 回到[第五讲的贝叶斯公式](05-probability.md)。要比较同一条通知属于哪个类别，分母相同，只需比较类别先验乘以该类下观察到当前特征的概率。**朴素**指模型假定：给定类别后，各特征条件独立。现实中“临时”和“暂停”常结伴出现，这只是为便于估计而作的假设。
