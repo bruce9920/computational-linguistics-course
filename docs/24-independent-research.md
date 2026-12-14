@@ -43,6 +43,8 @@ $$
 
 先手算两张混淆矩阵，再运行程序核对。输出中的“修正”指 A 错而 B 对，“新增错误”指 A 对而 B 错。特别检查第 06 句里“并非”否定的是什么。
 
+表中的“待定”在程序里写作 `None`，只计入排除条数，不参与评分。其余标签只能是整数 `0` 或 `1`。试着在 `rows` 末尾加一条 `("报名入口今日开放。", None),`，再把 `None` 换成字符串 `"1"`。前者应显示“评分条数 8 排除条数 1”，后者应报错并指出第 9 条标签有误。
+
 <div class="cl-widget cl-code-lab" data-cl-widget="text-lab">
 <label for="day24-editor">试验材料：逐句比较两条规则的得失</label>
 <textarea id="day24-editor" class="cl-code-editor" data-text-code spellcheck="false">
@@ -57,7 +59,13 @@ rows = [
     ("下午场报名自愿，现场也可参加。", 0),
 ]
 exceptions = ("无需报名", "免报名")
-items = [(text, gold) for text, gold in rows if gold in (0, 1)]
+items = []
+for i, (text, gold) in enumerate(rows, 1):
+    if gold is None:
+        continue
+    if type(gold) is not int or gold not in (0, 1):
+        raise ValueError(f"第 {i} 条标签为 {gold!r}，只接受整数 0、1 或待定值 None")
+    items.append((text, gold))
 print("评分条数", len(items), "排除条数", len(rows) - len(items))
 if not items:
     raise ValueError("没有可评分的 0、1 标签")
@@ -89,6 +97,8 @@ for (text, gold), x, z in zip(items, a, b):
     A 的 TP、FP、FN、TN 分别为 3、3、1、1；B 为 2、1、2、3。B 修正 02、04，错掉 06，准确率从 4/8 升至 5/8。正类 F1 却从 6/10 降至 4/7，约下降 0.029。两条规则都漏掉用“登记”表达报名的 03，也都误报了 08。若事先把 F1 定为主指标，就应如实报告主指标没有提高。
 
 把“报名自愿”加入例外词表会怎样？改之前写下预期受影响的编号。改后这八句已经参与规则设计，只能当开发材料使用。想知道修改有没有用，需要另取测试集。
+
+**延伸实验：** [删掉一组通知，结论会变吗？](group-sensitivity.md) 冻结两条规则，逐组核对配对分歧和正类 F1 差值。
 
 ## 四、独立设计：下一批材料由你决定（14 分钟）
 

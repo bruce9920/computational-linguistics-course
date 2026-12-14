@@ -126,13 +126,16 @@ for text, gold in dev:
     guesses.append(guess)
     print(text, x, "预测/参考", guess, gold)
 
+def ratio(num, den):
+    return round(num / den, 4) if den else "未定义"
+
 def report(label, pred):
     pairs = [(gold, y) for (_, gold), y in zip(dev, pred)]
     tp, fp, fn, tn = [pairs.count(k) for k in [(1,1), (0,1), (1,0), (0,0)]]
-    denom = 2*tp + fp + fn
-    f1 = round(2*tp / denom, 4) if denom else "未定义"
     print(label, "TP/FP/FN/TN", tp, fp, fn, tn,
-          "准确率", round((tp+tn)/len(dev), 4), "正类 F1", f1)
+          "准确率", ratio(tp + tn, len(dev)),
+          "正类精确率", ratio(tp, tp + fp), "正类召回率", ratio(tp, tp + fn),
+          "正类 F1", ratio(2 * tp, 2 * tp + fp + fn))
 
 report("多数类", [max(prior, key=prior.get)] * len(dev))
 report("贝叶斯", guesses)
@@ -153,6 +156,8 @@ report("贝叶斯", guesses)
 3. 分别列出否定句、替代表达（如“停运”）和一般句的样本数、误推与漏推。若误推减少、漏推却增加，原假设的哪一部分没有得到支持？
 
 **交付物**：标签规范、分组依据、两张混淆矩阵和两条带原文的误差分析。今天的数字只能说明这组教学样例发生了什么。下一讲要解决另一个问题：“停运”和“暂停”没有共享一个完整词，怎样让模型从它们的使用环境中学到联系？
+
+**继续动手：** [校园通知分类项目](classification-project.md)把材料扩展到 120 条自拟通知。先按事件和模板分组，再让多数类、朴素贝叶斯和逻辑回归在同一批通知上做判断。留意“暂停”和“不暂停”各自落在哪一格。
 
 ## 当堂检查
 

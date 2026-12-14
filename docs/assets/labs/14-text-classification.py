@@ -37,13 +37,16 @@ for text, gold in dev:
     guesses.append(guess)
     print(text, x, "预测/参考", guess, gold)
 
+def ratio(num, den):
+    return round(num / den, 4) if den else "未定义"
+
 def report(label, pred):
     pairs = [(gold, y) for (_, gold), y in zip(dev, pred)]
     tp, fp, fn, tn = [pairs.count(k) for k in [(1,1), (0,1), (1,0), (0,0)]]
-    denom = 2*tp + fp + fn
-    f1 = round(2*tp / denom, 4) if denom else "未定义"
     print(label, "TP/FP/FN/TN", tp, fp, fn, tn,
-          "准确率", round((tp+tn)/len(dev), 4), "正类 F1", f1)
+          "准确率", ratio(tp + tn, len(dev)),
+          "正类精确率", ratio(tp, tp + fp), "正类召回率", ratio(tp, tp + fn),
+          "正类 F1", ratio(2 * tp, 2 * tp + fp + fn))
 
 report("多数类", [max(prior, key=prior.get)] * len(dev))
 report("贝叶斯", guesses)

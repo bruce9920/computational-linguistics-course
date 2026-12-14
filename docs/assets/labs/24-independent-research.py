@@ -9,7 +9,13 @@ rows = [
     ("下午场报名自愿，现场也可参加。", 0),
 ]
 exceptions = ("无需报名", "免报名")
-items = [(text, gold) for text, gold in rows if gold in (0, 1)]
+items = []
+for i, (text, gold) in enumerate(rows, 1):
+    if gold is None:
+        continue
+    if type(gold) is not int or gold not in (0, 1):
+        raise ValueError(f"第 {i} 条标签为 {gold!r}，只接受整数 0、1 或待定值 None")
+    items.append((text, gold))
 print("评分条数", len(items), "排除条数", len(rows) - len(items))
 if not items:
     raise ValueError("没有可评分的 0、1 标签")

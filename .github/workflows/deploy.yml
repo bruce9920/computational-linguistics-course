@@ -4,15 +4,16 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'pages-production' || format('pages-check-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
@@ -41,28 +42,18 @@ jobs:
       - name: Build site
         run: mkdocs build --strict
       - name: Verify published HTML contains pre-rendered equations
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import re
-
-          for source in Path("docs").rglob("*.md"):
-              for line_number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
-                  if line == "$":
-                      raise SystemExit(f"{source}:{line_number}: use $ on its own line for display math")
-
-          for lesson in ("02-formalization", "03-corpus-design", "05-probability", "06-information-theory", "07-ngram-language-model", "08-language-model-smoothing", "09-sequence-labeling", "10-morphology", "11-computational-syntax", "12-computational-semantics", "13-pragmatics-discourse", "ngram-project"):
-              page = Path("site", lesson, "index.html").read_text()
-              formulas = re.findall(r'<(?:span|div) class="arithmatex">', page)
-              rendered = re.findall(r'<(?:span|div) class="arithmatex"><math\b', page)
-              assert formulas and len(formulas) == len(rendered), lesson
-          PY
+        run: python tools/check_rendered_math.py
       - name: Upload site artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

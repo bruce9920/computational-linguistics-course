@@ -102,7 +102,7 @@ evaluate("CLM", causal)
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 2</p>
 </div>
 
-**读原文。** 对照 [Devlin 等，BERT，§3.1](https://aclanthology.org/N19-1423.pdf) 与 [Radford 等，Generative Pre-Training，§2.1](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)，分别标出输入、预测目标和允许利用的上下文。原文使用对数似然时，留意最大化似然与最小化负对数似然的方向。
+**读原文。** 对照 [Devlin 等，BERT，§3.1](https://aclanthology.org/N19-1423.pdf) 与 [Radford 等，Generative Pre-Training，§3.1 式 (1)](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)，分别标出输入、预测目标和允许利用的上下文。原文使用对数似然时，留意最大化似然与最小化负对数似然的方向。
 
 [上一讲](18-transformer.md) · [返回模块](modules/module-05.md) · [下一讲](20-llm-generation.md)
 

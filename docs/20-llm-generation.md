@@ -108,9 +108,12 @@ for first, row in second.items():
 assert isclose(sum(paths.values()), 1)
 a = max(base, key=base.get)
 greedy = (a, endings[second[a].index(max(second[a]))])
-best = max(paths, key=paths.get)
-for label, pair in [("逐步贪心", greedy), ("两步最优", best)]:
+for label, pair in [("指定路径", ("开放", "。")), ("逐步贪心", greedy)]:
     print(label, "".join(pair), round(paths[pair], 4))
+best_score = max(paths.values())
+for pair, score in paths.items():
+    if isclose(score, best_score, rel_tol=1e-12):
+        print("两步最优", "".join(pair), round(score, 4))
 </textarea>
   <button type="button" class="cl-primary" data-text-run>运行 Python</button>
   <pre class="cl-code-output" data-text-output aria-live="polite">首次运行需要联网加载 Python 环境。</pre>
@@ -118,10 +121,17 @@ for label, pair in [("逐步贪心", greedy), ("两步最优", best)]:
 
 ## 五、独立研究：设计一个能推翻自己猜想的改动
 
-固定第一步不变，只允许更改“开放”这一行。把接“。”的概率提高到多少，逐步贪心才能**严格胜过**原先的最优路径？写出一组和为 1 的新条件概率，再运行验证。保留修改前后的整张表，不只报告赢的那一次。
+固定第一步不变，只修改“开放”一行的三个条件概率，保持它们非负且和为 1。
+
+1. 要让**指定路径**“开放 → 。”的两步概率严格超过“闭馆 → 。”的两步概率，接“。”的条件概率要满足什么条件？写一组使两条路径打平的数，再写一组使前者胜出的数。
+2. 如果只要求**逐步贪心选出的路径**严格超过“闭馆 → 。”，接“。”也必须满足同一个条件吗？试着构造反例。
+
+先写预测，再运行验证。保留修改前后的表格，分别记录指定路径、贪心路径和两步最优路径。
 
 ??? note "阈值、并列和结论边界"
-    要求 0.6 乘以新概率大于 0.27，所以该概率必须大于 0.45。可以改成 0.50、0.30、0.20，此时“开放。”得到 0.30。恰好为 0.45 时两条路径同分，程序只返回其中一条。这个实验说明贪心有时会错过联合概率最大的路径，却不能说明哪条开放通知符合事实。要查实际安排，需对照同一日期适用的公告。
+    设接“。”的条件概率为 $q$。指定路径胜出当且仅当 $0.6q>0.27$，即 $q>0.45$。按表中列序，改为 `[0.45, 0.35, 0.20]` 时，“开放。”与“闭馆。”同为 0.27；改为 `[0.50, 0.30, 0.20]` 时，“开放。”得到 0.30。程序用 `isclose` 容许微小的浮点误差，列出并列最优路径。
+
+    贪心第一步仍选“开放”，第二步却未必选句号。改为 `[0.40, 0.50, 0.10]` 时，“开放。”只有 0.24，贪心选出的是“开放至”，得分 $0.6\times0.50=0.30$。因此，贪心路径胜过“闭馆 → 。”的充要条件是这一行的**最大值**大于 0.45。要判断哪条通知符合事实，还得查同一日期适用的公告。
 
 ## 当堂检查
 

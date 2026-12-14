@@ -111,5 +111,9 @@ nav:
       - 课后练习: exercises.md
       - 综合项目: projects.md
       - 校园通知语言模型项目: ngram-project.md
+      - 校园通知分类：分组检验与误差分析: classification-project.md
+      - 双头 Transformer 前向实验: transformer-forward.md
+      - 经典 BPE 算法重实现: bpe-reimplementation.md
+      - 逐组留一敏感性实验: group-sensitivity.md
   - 关于:
       - 项目说明: about.md
