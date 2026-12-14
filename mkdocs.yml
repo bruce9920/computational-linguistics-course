@@ -37,7 +37,10 @@ theme:
     - toc.follow
 
 plugins:
-  - search
+  - search:
+      jieba_dict_user: config/search-terms.txt
+      # Keep exact technical names; standard English stemming can hide Transformer.
+      pipeline: []
 
 hooks:
   - hooks/render_math.py
@@ -73,6 +76,7 @@ extra_javascript:
   - javascripts/course-interactions.js
   - javascripts/model-visual-lab.js
   - javascripts/attention-visual-lab.js
+  - javascripts/search-input.js
 
 nav:
   - 首页: index.md

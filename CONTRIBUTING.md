@@ -17,3 +17,5 @@ python -m mkdocs build --strict
 ~~~
 
 如果改了课堂互动，再用浏览器检查键盘操作和手机窄屏布局。请只提交有权分享的文字、数据和图像。
+
+如果某个术语在正文出现却搜不到，可以调整 `config/search-terms.txt`（每行一个词）并运行 `node tests/test_built_search.cjs` 检查构建结果。建议附上搜索词和预期命中的页面，不用为整句加词。
