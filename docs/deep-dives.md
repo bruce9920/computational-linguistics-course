@@ -18,6 +18,8 @@
 
 ## 从矩阵到生成
 
+**交互图解。** [在注意力热图里遮住“周六”](attention-visual-lab.md)，试试只清零内容，下一词还会不会影响当前行。
+
 - 为什么查询要乘键的转置？[把点积摆回行和列](attention-bridge.md#multiply)。
 - 遮挡、层归一化和词表概率各自沿哪一维算？看[可见位置](attention-bridge.md#mask)和[三个不同的归一化范围](attention-bridge.md#axes)。
 - 模型给某个词 0.3，实际抽到它的概率为什么能是 0？[从分数跟到采样分布](attention-bridge.md#decoding)。
