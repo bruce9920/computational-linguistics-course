@@ -45,6 +45,12 @@ def check():
             refs = [urlsplit(unquote(s)) for s in re.findall(r'href="(https://[^"]+)"', section)]
             if not any(ref.hostname in REF_DOMAINS and ref.fragment.startswith("page=") for ref in refs):
                 raise SystemExit(f"{slug}#{anchor}: no located primary PDF")
+            originals = {
+                ref._replace(fragment="").geturl()
+                for ref in refs if ref.hostname in REF_DOMAINS and ref.fragment.startswith("page=")
+            }
+            if not originals.intersection(index.hrefs):
+                raise SystemExit(f"{slug}#{anchor}: no direct PDF link from the paper library index")
             if "<details" not in section or "<summary>" not in section:
                 raise SystemExit(f"{slug}#{anchor}: missing the expandable worked answer")
             total += 1
