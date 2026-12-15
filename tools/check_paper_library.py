@@ -19,9 +19,12 @@ REF_DOMAINS = {
 
 def check():
     docs = SITE / "paper-library/index.html"
-    index = Page(docs)
-    for anchor in ("first-reading", "paths", "record"):
-        if index.ids[anchor] != 1:
+    readers = Page(docs)
+    index = Page(SITE / "paper-guides/index.html")
+    if "../paper-guides/" not in readers.hrefs or "../paper-library/" not in index.hrefs:
+        raise SystemExit("Paper reading index and previous guides must link to each other")
+    for anchor in ("first-reading", "paths", "record", "reading-formats", "_2", "_3", "_4", "_5"):
+        if index.ids[anchor] != 1 or readers.ids[anchor] != 1:
             raise SystemExit(f"Paper library: missing or duplicate entry anchor {anchor}")
     for entry in ["index.html", "learning-guide/index.html", "22-paper-reading/index.html"]:
         lead = Page(SITE / entry)

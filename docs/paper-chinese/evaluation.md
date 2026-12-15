@@ -34,6 +34,8 @@ search:
 
 ## Min 等（2023）｜只说得对，不等于说得全 { #factscore }
 
+[逐段对读 FActScore：英文原文、中文译文和论文原图表](../paper-parallel/factscore.md)
+
 [跟同篇原文读作者的论证](../paper-analysis/evaluation.md#factscore) · [读摘要与 §§1–3 的中文节译](factscore-translation.md)
 
 **原文定位：** [Min 等原文 §3.1：定义](https://aclanthology.org/2023.emnlp-main.741.pdf#page=3) · [表 1：回答率与事实支持率](https://aclanthology.org/2023.emnlp-main.741.pdf#page=4)

@@ -5,6 +5,8 @@ search:
 
 # FActScore：细粒度、逐断言评价长文本生成的事实精确率
 
+[读 FActScore 中英对照版：同段译文、原图表和讲解](../paper-parallel/factscore.md)
+
 **中文核心节译：摘要与 §§1–3；非官方译本，不是全文。**
 
 **原作**：Sewon Min、Kalpesh Krishna、Xinxi Lyu、Mike Lewis、Wen-tau Yih、Pang Wei Koh、Mohit Iyyer、Luke Zettlemoyer、Hannaneh Hajishirzi，*FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation*，EMNLP 2023，12076–12100，[ACL 书目及 DOI](https://aclanthology.org/2023.emnlp-main.741/)，[正式发表版 PDF](https://aclanthology.org/2023.emnlp-main.741.pdf)。原文 © 2023 Association for Computational Linguistics。[ACL 版权政策](https://aclanthology.org/faq/copyright/)规定，2016 年及之后的 ACL 材料采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
