@@ -39,7 +39,7 @@ def check():
     aliases = {"_1", "notebook", "_2", "1424", "_3", "_4"}
     starts = {"interactive", "browser-python", "downloads", "python-04-09", "python-10-13"}
     diagrams = {
-        "start-here": {"compare"},
+        "01-introduction": {"genre-experiment"},
         "02-formalization": {"np-recursion"},
         "03-corpus-design": {"sampling-demo"},
         "model-visual-lab": {"mlp", "cnn"},

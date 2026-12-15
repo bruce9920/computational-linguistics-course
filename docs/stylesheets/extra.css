@@ -150,12 +150,5 @@
 .md-typeset .grid.cards.cl-home-paths > ul {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
 }
-.cl-start-quiz .is-correct .cl-repair,
-.cl-start-quiz .is-wrong .cl-pass { display: none; }
-
 /* Without the theme script the long site title can extend past the viewport. */
 .no-js .md-header__title { overflow: hidden; }
-.no-js #compare ~ [data-cl-widget="day1-design"] .cl-design-switch,
-.no-js .cl-start-quiz .cl-quiz-actions,
-.no-js .cl-start-quiz [data-cl-feedback] { display: none; }
-.no-js .cl-start-quiz [data-option] { cursor: text; border: none; }

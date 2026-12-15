@@ -6,13 +6,13 @@
 - [在网页改一行 Python](#browser-python) · 第一次运行要联网加载 Python 环境。
 - [下载 Notebook 或源码](#downloads) · 下载后在自己的 Jupyter 或 Python 环境运行。
 
-第一次做实验？从[第 1 讲：给两个博物馆换一组样本](start-here.md#predict)开始。想第一次改代码？用[第 4 讲：改词典、重数词频](04-text-computing.md#day4-editor)。
+第一次做实验？从[第 1 讲：体裁混杂课堂实验](01-introduction.md#genre-experiment)开始。想第一次改代码？用[第 4 讲：改词典、重数词频](04-text-computing.md#day4-editor)。
 
 ## 直接操作图解 { #interactive }
 
 选一项做一次对照，记下“我只改了什么”和“哪个结果变了”。这些图解需要浏览器启用 JavaScript，不用加载 Python。
 
-- **数据与语法**：[体裁混杂](start-here.md#compare)，比较匹配前后的平均句长差；[短语的两棵树](02-formalization.md#np-recursion)，换一种括号顺序，看看字串不变时结构怎样变；[分层抽样](03-corpus-design.md#sampling-demo)，固定样本量，换抽样方案，比较各层入样构成。
+- **数据与语法**：[体裁混杂](01-introduction.md#genre-experiment)，比较匹配前后的平均句长差；[短语的两棵树](02-formalization.md#np-recursion)，换一种括号顺序，看看字串不变时结构怎样变；[分层抽样](03-corpus-design.md#sampling-demo)，固定样本量，换抽样方案，比较各层入样构成。
 - **神经网络**：[MLP 的一次训练](model-visual-lab.md#mlp)，学习率改为 0，查看梯度和实际改变量；[CNN 的滑动窗口](model-visual-lab.md#cnn)，对照“不暂停”和“不再暂停”哪一窗失去激活。
 - **生成前的注意力**：[因果掩码热图](attention-visual-lab.md#map)，比较屏蔽“周六”和只清零它的值，查看分母和读出的第一坐标。
 
