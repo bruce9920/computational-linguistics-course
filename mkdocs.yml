@@ -135,5 +135,11 @@ nav:
       - 双头 Transformer 前向实验: transformer-forward.md
       - 经典 BPE 算法重实现: bpe-reimplementation.md
       - 逐组留一敏感性实验: group-sensitivity.md
+  - 论文导读:
+      - 从这里开始: paper-library.md
+      - 概率与计数: papers/statistics.md
+      - 中文切分与句法标注: papers/chinese-data.md
+      - 词向量、注意力与预训练: papers/neural.md
+      - 翻译与生成评价: papers/evaluation.md
   - 关于:
       - 项目说明: about.md
