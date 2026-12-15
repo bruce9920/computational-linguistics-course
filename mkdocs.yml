@@ -71,6 +71,7 @@ extra_css:
   - stylesheets/linguistics-diagrams.css
   - stylesheets/model-visual-lab.css
   - stylesheets/attention-visual-lab.css
+  - stylesheets/paper-parallel.css
 extra_javascript:
   - javascripts/day4-examples.js
   - javascripts/course-interactions.js
@@ -136,6 +137,10 @@ nav:
       - 经典 BPE 算法重实现: bpe-reimplementation.md
       - 逐组留一敏感性实验: group-sensitivity.md
   - 论文导读:
+      - 中英逐段对读:
+          - 对读课目录: paper-parallel/index.md
+          - BERT 对读课: paper-parallel/bert.md
+          - FActScore 对读课: paper-parallel/factscore.md
       - 从这里开始: paper-library.md
       - 概率与计数: papers/statistics.md
       - 中文切分与句法标注: papers/chinese-data.md

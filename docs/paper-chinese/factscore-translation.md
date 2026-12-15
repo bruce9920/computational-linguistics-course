@@ -11,7 +11,7 @@ search:
 
 **译者与改动**：计算语言学课程项目。翻译摘要至 §3.4，保留原节号、文内引用和关键结果；未收入 §4 起的自动估计方法、大规模评估及后文、脚注全文、参考文献表和附录，未转载原图表，亦未逐项转载表中的人物样例。术语与公式按课程排版统一。本文译稿按 CC BY 4.0 提供，不适用仓库代码的 MIT 许可。
 
-[先看 FActScore 中文图解](evaluation.md#factscore) · [返回中文图解目录](index.md)
+[切换 FActScore 英文原文与中文对读](../paper-parallel/factscore.md) · [先看 FActScore 中文图解](evaluation.md#factscore) · [返回中文图解目录](index.md)
 
 ## 摘要 { #abstract }
 

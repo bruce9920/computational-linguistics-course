@@ -1,0 +1,44 @@
+/* Each row is one source segment and its matching translation. */
+.cl-parallel-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .7rem;
+  margin: .7rem 0 1.05rem;
+  scroll-margin-top: 4rem;
+}
+.cl-parallel-pane {
+  min-width: 0;
+  padding: .7rem .85rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+.cl-parallel-pane[lang="zh-CN"] {
+  background: var(--md-code-bg-color);
+}
+.md-typeset .cl-parallel-pane p {
+  margin: .35em 0 .55em;
+  line-height: 1.65;
+}
+.md-typeset .cl-parallel-pane .cl-parallel-label {
+  margin: 0 0 .45em;
+  font-weight: 700;
+}
+.cl-parallel-pane[lang="en"] p:not(.cl-parallel-label) {
+  hyphens: auto;
+}
+.cl-parallel-page figcaption {
+  text-align: start;
+  font-style: normal;
+}
+.cl-parallel-page img {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+}
+@media screen and (max-width: 60em) {
+  .cl-parallel-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .3rem;
+  }
+}
