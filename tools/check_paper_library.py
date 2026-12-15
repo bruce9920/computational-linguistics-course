@@ -20,6 +20,9 @@ REF_DOMAINS = {
 def check():
     docs = SITE / "paper-library/index.html"
     index = Page(docs)
+    for anchor in ("first-reading", "paths", "record"):
+        if index.ids[anchor] != 1:
+            raise SystemExit(f"Paper library: missing or duplicate entry anchor {anchor}")
     for entry in ["index.html", "learning-guide/index.html", "22-paper-reading/index.html"]:
         lead = Page(SITE / entry)
         url = "paper-library/" if entry == "index.html" else "../paper-library/"
@@ -51,8 +54,8 @@ def check():
             }
             if not originals.intersection(index.hrefs):
                 raise SystemExit(f"{slug}#{anchor}: no direct PDF link from the paper library index")
-            if "<details" not in section or "<summary>" not in section:
-                raise SystemExit(f"{slug}#{anchor}: missing the expandable worked answer")
+            if section.count("<details") < 2 or "迁移题核对" not in section:
+                raise SystemExit(f"{slug}#{anchor}: missing the optional depth or worked transfer answer")
             total += 1
         if "../../paper-library/" not in page.hrefs:
             raise SystemExit(f"{slug}: missing way back to the reading index")
