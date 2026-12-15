@@ -5,6 +5,8 @@ search:
 
 # BERT：面向语言理解的深度双向 Transformer 预训练
 
+[读 BERT 中英对照版：同段译文、原图表和讲解](../paper-parallel/bert.md)
+
 **中文译稿：摘要与主文 §§1–6；非官方译本，不是全文。**
 
 **原作**：Jacob Devlin、Ming-Wei Chang、Kenton Lee、Kristina Toutanova，*BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*，NAACL-HLT 2019，4171–4186，[ACL 书目及 DOI](https://aclanthology.org/N19-1423/)，[正式发表版 PDF](https://aclanthology.org/N19-1423.pdf)。原文 © 2019 Association for Computational Linguistics。[ACL 版权政策](https://aclanthology.org/faq/copyright/)规定，2016 年及之后的 ACL 材料采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。

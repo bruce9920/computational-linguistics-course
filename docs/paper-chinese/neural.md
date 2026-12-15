@@ -80,6 +80,8 @@ search:
 
 ## Devlin 等（2019）｜选中计分，不等于肉眼看见掩码 { #bert }
 
+[逐段对读 BERT：英文原文、中文译文和论文原图表](../paper-parallel/bert.md)
+
 [跟同篇原文读作者的论证](../paper-analysis/neural.md#bert)
 
 **原文定位：** [Devlin 等原文 §3.1：预训练任务](https://aclanthology.org/N19-1423.pdf#page=4) · [原文表 5：消融](https://aclanthology.org/N19-1423.pdf#page=8) · [本课程主文节译](bert-translation.md)

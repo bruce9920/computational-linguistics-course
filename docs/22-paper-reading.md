@@ -2,7 +2,7 @@
 
 **建议 40 分钟。** 有人读完一篇论文，把结论写成“子词模型更擅长翻译生词”。你在表里却发现，换了子词模型，有一列分数反而低了。应该改笔记，还是质疑论文？这一讲从这个问题开始，最后交一张能让同伴找到原始证据的阅读卡。
 
-这是一堂读论文的方法课。想换一篇练习，去[论文导读专题](paper-library.md)，每篇都标出可直接核对的原文位置。
+这是一堂读论文的方法课。想换一篇练习，去[经典论文精读](paper-library.md)，每篇都标出可直接核对的原文位置。
 
 ## 一、第一遍：把“生词”拆成两个问题（6 分钟）
 
@@ -95,6 +95,6 @@ for direction, (base, new) in rows.items():
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 2</p>
 </div>
 
-[上一讲](21-llm-language-research.md) · [返回模块](modules/module-06.md) · [选一篇原典](paper-library.md#paths) · [下一讲：经典研究复现](23-replication.md)
+[上一讲](21-llm-language-research.md) · [返回模块](modules/module-06.md) · [选一篇原典](paper-library.md) · [下一讲：经典研究复现](23-replication.md)
 
 **离线实验：** [Python 源码](assets/labs/22-paper-reading.py)。下载后用本地 Python 3 运行，无需第三方库。

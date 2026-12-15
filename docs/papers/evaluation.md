@@ -46,6 +46,8 @@
 
 ## 11｜Min 等（2023）：有两件事说对了，应怎样给一句话打分？ { #factscore }
 
+[逐段对读 FActScore：英文原文、中文译文和论文原图表](../paper-parallel/factscore.md)
+
 [跟原文读研究问题与证据](../paper-analysis/evaluation.md#factscore) · [看中文图解](../paper-chinese/evaluation.md#factscore)
 
 公告写“周六九时开放，地点在综合楼，须预约”。回答写“周六九时开放，地点在综合楼，免费”。一句话里既有对的，也有公告没说的。整段记“错误”会抹去两个正确部分；整段记“正确”又会放过无依据的“免费”。

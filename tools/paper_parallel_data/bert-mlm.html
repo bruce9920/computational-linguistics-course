@@ -1,0 +1,30 @@
+<aside class="paper-lesson paper-mlm" id="mlm-80-10-10" aria-labelledby="mlm-question">
+  <div class="lesson-label">课程讲解 <span>·</span> 对应 §3.1 第 4 段</div>
+  <h3 id="mlm-question">只有 16 个位置显示 [MASK]，为什么 20 个都计损失？</h3>
+  <p>原文的两组数字回答的是两件事：<strong>15% 决定谁要参加考试；80/10/10 决定被选中的位置向模型显示什么。</strong> 假设这次选中 20 个位置，比例刚好按图分配：</p>
+  <figure class="flow" aria-label="选中 20 个词元位置，分成 16 个掩码、2 个随机替换、2 个原样保留，三路都以原词元为目标，共 20 个位置计损失">
+    <div class="flow-start"><span>先从序列里随机抽约 15%</span><strong>这次选中 20 个位置</strong></div>
+    <div class="flow-arrow" aria-hidden="true">↓</div>
+    <div class="flow-many">
+      <div><strong>16 个</strong><span>换成 [MASK]</span></div>
+      <div><strong>2 个</strong><span>换成随机词</span></div>
+      <div><strong>2 个</strong><span>保留原词</span></div>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">↓</div>
+    <div class="flow-end"><strong>20 个都预测改动前的原词，都计损失</strong></div>
+    <figcaption>课程示意图。20 个是为讲清比例而设的例子，不是论文批量，也不是每次抽样都恰好按比例分配。</figcaption>
+  </figure>
+  <ol class="trace" aria-label="逐句对照原文">
+  <li><strong>先读“选来预测”的那句。</strong> 原文先定 15% 的 WordPiece 位置为目标，再说明“如果某个位置被选中”如何改变<strong>输入</strong>。所以 80%、10%、10% 的分母是已选中的位置，不是整段文本。两层相乘，整条序列中实际换成 <code>[MASK]</code> 的比例约为 12%。</li>
+  <li><strong>再读三种替换之后的那句话。</strong> 作者用该位置最后一层的表示 <i>T<sub>i</sub></i> 预测<strong>替换前</strong>的词元，计算交叉熵；损失不以输入上出现 <code>[MASK]</code> 为条件。<a href="https://aclanthology.org/N19-1423.pdf#page=12">附录 A.1</a> 的原例是 <span lang="en">my dog is hairy</span>。选中第四个词元时，输入末尾可显示 <code>[MASK]</code>、<span lang="en">apple</span> 或原词 <span lang="en">hairy</span>；三路的正确标签都是 <span lang="en">hairy</span>。</li>
+  <li><strong>回看开头的设计动机。</strong> 微调时没有 <code>[MASK]</code>。作者混入随机替换和原词保留，是为了缓解两阶段输入不同，不等于已经证明 80/10/10 是唯一正确的比例。这个判断要去读表 8。</li>
+</ol>
+<div class="paper-evidence" id="table-8">
+  <h4>作者怎样检验？表 8 里混合方案并非每项都更高</h4>
+  <p>从<a href="https://aclanthology.org/N19-1423.pdf#page=16">附录 C.2 表 8</a>抽出两个设置和两列结果。左列比例只针对<strong>已选中的位置</strong>；右边两列均来自开发集，但任务与使用模型的方式不同。</p>
+  <div class="paper-small-table" tabindex="0" role="region" aria-label="附录表 8 的两行对照"><table class="paper-data"><thead><tr><th scope="col">替换方式</th><th scope="col">MNLI<br>微调</th><th scope="col">NER<br>固定特征</th></tr></thead><tbody><tr><th scope="row">80/10/10 混合</th><td>84.2</td><td>94.9</td></tr><tr><th scope="row">100% 换 [MASK]</th><td>84.3</td><td>94.0</td></tr></tbody></table></div>
+  <p>全换成 <code>[MASK]</code>，在 MNLI 微调上反而高 0.1，在 NER 固定特征上却低 0.9。作者的判断是：微调时不同替换方案的差异不大，但固定特征做 NER 时，全用掩码的问题比较明显。不能从这里推出“80/10/10 对任何任务都最好”。</p>
+</div>
+<!-- original:table-8 --><details><summary>试一下：原样保留的位置，怎么知道它计不计分？</summary><p>看它是否属于先选出的约 15% 目标位置，不能只看屏幕上是否出现 <code>[MASK]</code>。</p></details>
+  <p class="source-note"><a href="https://aclanthology.org/N19-1423.pdf#page=4">对照原文 §3.1（PDF 第 4 页）</a></p>
+</aside>

@@ -62,7 +62,7 @@ hide:
 
 ## 课程导航
 
-[论文导读 · 从原文复算一条证据](paper-library.md) · [实验与代码实践](notebooks.md) · [练习与参考答案](exercises.md) · [综合项目](projects.md) · [学习指南](learning-guide.md)
+[经典论文精读 · 从原文复算一条证据](paper-library.md) · [实验与代码实践](notebooks.md) · [练习与参考答案](exercises.md) · [综合项目](projects.md) · [学习指南](learning-guide.md)
 
 ## 项目说明
 

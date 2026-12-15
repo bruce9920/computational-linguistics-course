@@ -12,7 +12,7 @@
 | 会 Python，想练文本分类 | [第 14 讲 · 分类](https://bruce9920.github.io/computational-linguistics-course/14-text-classification/) → [校园通知项目](https://bruce9920.github.io/computational-linguistics-course/classification-project/) | 120 条自拟通知上的三种方法、混淆矩阵和误判原文 |
 | 想评价大模型回答 | [第 21 讲 · 答案与引用](https://bruce9920.github.io/computational-linguistics-course/21-llm-language-research/) → [证据核查](https://bruce9920.github.io/computational-linguistics-course/evidence-checker/) → [第 24 讲 · 独立研究](https://bruce9920.github.io/computational-linguistics-course/24-independent-research/) | 一份区分“答对了”和“引对了”的评价方案 |
 
-[学习指南](https://bruce9920.github.io/computational-linguistics-course/learning-guide/) · [论文导读](https://bruce9920.github.io/computational-linguistics-course/paper-library/) · [实验、代码与 Notebooks](https://bruce9920.github.io/computational-linguistics-course/notebooks/) · [课后练习与答案](https://bruce9920.github.io/computational-linguistics-course/exercises/) · [综合项目](https://bruce9920.github.io/computational-linguistics-course/projects/)
+[学习指南](https://bruce9920.github.io/computational-linguistics-course/learning-guide/) · [经典论文精读](https://bruce9920.github.io/computational-linguistics-course/paper-library/) · [实验、代码与 Notebooks](https://bruce9920.github.io/computational-linguistics-course/notebooks/) · [课后练习与答案](https://bruce9920.github.io/computational-linguistics-course/exercises/) · [综合项目](https://bruce9920.github.io/computational-linguistics-course/projects/)
 
 ## 可以直接运行的实验
 
@@ -56,4 +56,4 @@ python -m mkdocs serve
 - Aaron Steven White, [Introduction to Computational Linguistics](https://github.com/aaronstevenwhite/intro-to-cl)
 - fastai, [A Code-First Introduction to NLP](https://github.com/fastai/course-nlp)
 
-原创讲义与代码按 [MIT License](LICENSE) 发布。第三方论文与译稿遵循页面注明的许可；[BERT 主文中文译稿](docs/paper-chinese/bert-translation.md)与 [FActScore 中文核心节译](docs/paper-chinese/factscore-translation.md)按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，不适用仓库根 MIT 许可。第三方图片、语料和教材仍遵循其原有许可。
+原创讲义与代码按 [MIT License](LICENSE) 发布。第三方论文与译稿遵循页面注明的许可；[BERT](https://bruce9920.github.io/computational-linguistics-course/paper-parallel/bert/) 与 [FActScore](https://bruce9920.github.io/computational-linguistics-course/paper-parallel/factscore/) 页内的原文、原图表及非官方译稿按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，不适用仓库根 MIT 许可。第三方图片、语料和教材仍遵循其原有许可。

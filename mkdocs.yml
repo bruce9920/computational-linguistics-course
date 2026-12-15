@@ -44,6 +44,7 @@ plugins:
 hooks:
   - hooks/render_math.py
   - hooks/embed_lab.py
+  - hooks/paper_reader.py
 
 markdown_extensions:
   - admonition
@@ -70,6 +71,7 @@ extra_css:
   - stylesheets/linguistics-diagrams.css
   - stylesheets/model-visual-lab.css
   - stylesheets/attention-visual-lab.css
+  - stylesheets/paper-reader.css
 extra_javascript:
   - javascripts/day4-examples.js
   - javascripts/course-interactions.js
@@ -133,25 +135,17 @@ nav:
       - 双头 Transformer 前向实验: transformer-forward.md
       - 经典 BPE 算法重实现: bpe-reimplementation.md
       - 逐组留一敏感性实验: group-sensitivity.md
-  - 论文导读:
-      - 从这里开始: paper-library.md
-      - 概率与计数: papers/statistics.md
-      - 中文切分与句法标注: papers/chinese-data.md
-      - 词向量、注意力与预训练: papers/neural.md
-      - 翻译与生成评价: papers/evaluation.md
-      - 原文精读:
-          - 精读目录: paper-analysis/index.md
-          - 概率与计数: paper-analysis/statistics.md
-          - 中文切分与句法标注: paper-analysis/chinese-data.md
-          - 词向量、注意力与预训练: paper-analysis/neural.md
-          - 翻译与生成评价: paper-analysis/evaluation.md
-      - 中文图解:
-          - 图解目录: paper-chinese/index.md
-          - BERT 主文中文译稿: paper-chinese/bert-translation.md
-          - FActScore 中文核心节译: paper-chinese/factscore-translation.md
-          - 概率与计数: paper-chinese/statistics.md
-          - 中文切分与句法标注: paper-chinese/chinese-data.md
-          - 词向量、注意力与预训练: paper-chinese/neural.md
-          - 翻译与生成评价: paper-chinese/evaluation.md
+  - 经典论文精读:
+      - 论文索引: paper-library.md
+      - BERT: paper-parallel/bert.md
+      - FActScore: paper-parallel/factscore.md
   - 关于:
       - 项目说明: about.md
+
+# Legacy tutorials retain direct links, search and the original URL fragments,
+# without a second topic or format tree in the paper reader navigation.
+not_in_nav: |
+  paper-guides.md
+  papers/*
+  paper-analysis/*
+  paper-chinese/*
