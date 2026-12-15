@@ -4,7 +4,7 @@
 
 ## 1｜Shannon（1948）：一个结果的意外与一套分布的熵 { #shannon }
 
-**读原文：** Claude E. Shannon, *A Mathematical Theory of Communication*，[第一部分 §3](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=7) 看英文近似例，[§6 定理 2](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=11) 看熵的条件与公式。
+**读原文：** Claude E. Shannon, *A Mathematical Theory of Communication*，[第一部分 §3](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=7) 看英文近似例，[§6 的三个条件](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=10)和[定理 2](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=11)交代熵的条件与公式。
 
 **问题与原理。** 一组可能结果还没揭晓时，平均有多少不确定性？按底 2 计，概率为 $p$ 的结果出现时带来 $-\log_2p$ 比特；对所有可能结果按概率取平均，得到分布的熵 $H=-\sum_i p_i\log_2p_i$。结果本身的意外程度与整个分布的平均不确定性不是同一个数。
 
@@ -13,7 +13,7 @@
 **课堂练习 · 手算。** 两袋签都只有“开馆”和“闭馆”。甲各半，乙按 $3/4,1/4$。分别算两袋的平均熵，再算乙抽到“闭馆”这一次带来的信息量。哪一个值最大？
 
 ??? note "核对两个分母"
-    甲的熵为 1 bit，乙为 $-0.75\log_2(0.75)-0.25\log_2(0.25)\approx0.811$ bit。乙抽到“闭馆”一次是 2 bit，大于两袋的平均熵。把每次的结果概率先取对数，再按概率平均。
+    甲的熵为 1 bit，乙为 $-0.75\log_2(0.75)-0.25\log_2(0.25)\approx0.811$ bit。乙抽到“闭馆”一次是 2 bit，大于两袋的平均熵。先对每种结果的概率取负对数，得到它的信息量，再按概率加权平均。
 
 **继续做：** [第 6 讲：熵、交叉熵和困惑度](../06-information-theory.md#day6-editor)。
 
@@ -21,7 +21,7 @@
 
 **读原文：** Kenneth W. Church、Patrick Hanks, *Word Association Norms, Mutual Information, and Lexicography*，[§4 和表 1](https://aclanthology.org/J90-1003.pdf#page=2)、[表 2](https://aclanthology.org/J90-1003.pdf#page=3)。
 
-**问题与原理。** 仅按共现频数排序，常见词容易排前。作者把观察到的共现概率与两词独立时的乘积比较，取 $\log_2[P(x,y)/(P(x)P(y))]$。这是对某一词对的关联值，今常称点互信息（PMI），不是对所有词对加权平均得到的互信息。原文的共现计数结合有向窗口，窗口大小是分析选择。
+**问题与原理。** 仅按共现频数排序，常见词容易排前。作者把观察到的共现概率与两词独立时的乘积比较，取 $\log_2[P(x,y)/(P(x)P(y))]$。若三个概率来自同一套有序位置对，这个对数比就是该词对的点互信息（PMI），不是对所有词对加权平均得到的互信息。原文用有向多词窗口计数，称这个指标为关联比（association ratio）；窗口内可有多个命中，因此其计数与归一化不等同于标准的相邻词对 PMI。
 
 **原文证据与边界。** 看表 2 的复数 *doctors* 和 *nurses*：两种次序的频数分别为 99 和 10。不能把这理解成任意两词的边缘频数都随顺序变；是窗口共同事件有方向。稀有词对只共现一次也可能得高分，因此先看支持频数和语料体裁，不把高 PMI 直接读成固定搭配或语义相近。
 
@@ -34,7 +34,7 @@
 
 ## 3｜Brown 等（1992）：把词先归类，再做预测 { #brown }
 
-**读原文：** Peter F. Brown 等，*Class-Based n-gram Models of Natural Language*，[§3 类别模型](https://aclanthology.org/J92-4003.pdf#page=4)，[表 4 后的困惑度比较](https://aclanthology.org/J92-4003.pdf#page=10)。
+**读原文：** Peter F. Brown 等，*Class-Based n-gram Models of Natural Language*，[§3 类别模型的概率分解](https://aclanthology.org/J92-4003.pdf#page=5)，[表 4 后的困惑度比较](https://aclanthology.org/J92-4003.pdf#page=10)。
 
 **问题与原理。** 词越多，需要估计的组合越多。让每个词归入一个类别 $c(w)$，可先预测下一类别，再在该类里分概率给具体词。类别二元模型写成 $P(c(w_t)\mid c(w_{t-1}))P(w_t\mid c(w_t))$。不同词共享同一类别转移的计数。论文也研究如何从语料求类，而不是先用人工词性直接代替类别。
 

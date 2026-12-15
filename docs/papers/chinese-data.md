@@ -4,7 +4,7 @@
 
 ## 4｜Xue 等（2005）：为什么名词短语还要标功能？ { #chinese-treebank }
 
-**读原文：** Naiwen Xue、Fei Xia、Fu-Dong Chiou、Martha Palmer, *The Penn Chinese TreeBank: Phrase structure annotation of a large corpus*，[§2.1 数据介绍](https://faculty.washington.edu/fxia/mpapers/2005/CTB_NLE2005.pdf#page=3)，[功能标签表 6、例 5](https://faculty.washington.edu/fxia/mpapers/2005/CTB_NLE2005.pdf#page=18)。
+**读原文：** Naiwen Xue、Fei Xia、Fu-Dong Chiou、Martha Palmer, *The Penn Chinese TreeBank: Phrase structure annotation of a large corpus*，[§2.1 数据介绍](https://faculty.washington.edu/fxia/mpapers/2005/CTB_NLE2005.pdf#page=3)，[表 6 与例 5 的说明](https://faculty.washington.edu/fxia/mpapers/2005/CTB_NLE2005.pdf#page=18)、[例 5 的树图](https://faculty.washington.edu/fxia/mpapers/2005/CTB_NLE2005.pdf#page=19)。
 
 **问题与原理。** 汉语文本没有普遍的词间空格，很多语法线索也不靠屈折词缀表达。若不同团队各用一套切分、词性和括号规则，解析器分数很难比较。CTB 把词语切分、词性标注和短语结构标注明确分层。NP 指短语类别；例如 TPC（话题）、SBJ（主语）、TMP（时间）标记短语担任的功能。同是 NP，不等于担任同一功能。
 
@@ -19,7 +19,7 @@
 
 ## 5｜Emerson（2005）：为什么总 F1 高，生词却没切出来？ { #emerson }
 
-**读原文：** Thomas Emerson, *The Second International Chinese Word Segmentation Bakeoff*，[赛道和指标、表 3 与表 4](https://aclanthology.org/I05-3017.pdf#page=4)，[PKU 封闭测试表 11](https://aclanthology.org/I05-3017.pdf#page=9)。
+**读原文：** Thomas Emerson, *The Second International Chinese Word Segmentation Bakeoff*，[赛道、表 3 与表 4](https://aclanthology.org/I05-3017.pdf#page=4)、[指标定义](https://aclanthology.org/I05-3017.pdf#page=6)，[PKU 封闭测试表 11](https://aclanthology.org/I05-3017.pdf#page=9)。
 
 **问题与原理。** 共用一份金标，多个分词器的成绩才可按同一规则比较。词的边界要整段准确才算对：精确率的分母是系统切出的词数，召回率的分母是金标词数。未登录词召回率（OOV recall）的分母只含训练中没见过的金标词。封闭赛道只用指定训练材料；开放赛道允许外部资源。不同语料、字形、切分规范和资源条件要分开报告。
 
