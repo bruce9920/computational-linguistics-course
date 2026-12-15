@@ -51,6 +51,8 @@ jobs:
         run: python tools/check_built_labs.py
       - name: Verify experiment index links and legacy anchors
         run: python tools/check_practice_index.py
+      - name: Verify paper reading routes and worked answers
+        run: python tools/check_paper_library.py
       - name: Verify Chinese and technical-term searches
         run: node tests/test_built_search.cjs
       - name: Upload site artifact

@@ -2,6 +2,8 @@
 
 **建议 40 分钟。** 有人读完一篇论文，把结论写成“子词模型更擅长翻译生词”。你在表里却发现，换了子词模型，有一列分数反而低了。应该改笔记，还是质疑论文？这一讲从这个问题开始，最后交一张能让同伴找到原始证据的阅读卡。
 
+这是一堂读论文的方法课。想换一篇练习，去[论文导读专题](paper-library.md)，每篇都标出可直接核对的原文位置。
+
 ## 一、第一遍：把“生词”拆成两个问题（6 分钟）
 
 打开 Sennrich、Haddow 和 Birch 的 [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/)（ACL 2016）。先看摘要和[表 2，第 1720 页](https://aclanthology.org/P16-1162.pdf#page=6)，暂时跳过看不懂的算法符号。论文研究的是：神经机器翻译系统的词表有限，遇到生僻的复合词和人名，能否通过更小的单位来翻译？
@@ -93,6 +95,6 @@ for direction, (base, new) in rows.items():
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 2</p>
 </div>
 
-[上一讲](21-llm-language-research.md) · [返回模块](modules/module-06.md) · [下一讲：经典研究复现](23-replication.md)
+[上一讲](21-llm-language-research.md) · [返回模块](modules/module-06.md) · [选一篇原典](paper-library.md#paths) · [下一讲：经典研究复现](23-replication.md)
 
 **离线实验：** [Python 源码](assets/labs/22-paper-reading.py)。下载后用本地 Python 3 运行，无需第三方库。
