@@ -4,6 +4,8 @@
 
 ## 1｜Shannon（1948）：猜对一条通知，有时比另一次更意外 { #shannon }
 
+[跟原文读研究问题与证据](../paper-analysis/statistics.md#shannon) · [看中文图解](../paper-chinese/statistics.md#shannon)
+
 两位同学要用最短的暗号转告开馆情况。如果一周每天开、闭馆各半，和通常开馆、偶尔闭馆相比，哪一组消息平均更难猜？“偶尔闭馆”那一次格外意外，和“整个星期平均难猜”是两件事。
 
 **先备词。** $p$ 是某个结果发生的概率，写成 0 到 1 之间的数。$\log_2 x$ 问的是“2 要升到几次幂才得到 $x$”：比如 $1/4=2^{-2}$。概率越低，$-\log_2 p$ 越大。用 2 为底，单位叫 bit。
@@ -42,6 +44,8 @@
 **接回正课：** [第 6 讲：熵、交叉熵和困惑度](../06-information-theory.md#day6-editor)。
 
 ## 2｜Church 与 Hanks（1990）：共现 20 次，究竟多不多？ { #church-hanks }
+
+[跟原文读研究问题与证据](../paper-analysis/statistics.md#church-hanks) · [看中文图解](../paper-chinese/statistics.md#church-hanks)
 
 如果“校园通知”相邻出现 20 次，你会判它们常搭配吗？在很大的校园语料里，“通知”本来就到处出现。得先问：**如果两词只靠碰巧撞在一起，预期是多少次？**
 
@@ -82,6 +86,8 @@
 **接回正课：** [第 12 讲：共现、语境和词义](../12-computational-semantics.md#day12-editor)。
 
 ## 3｜Brown 等（1992）：没见过这两个词挨着，能借谁的数据？ { #brown }
+
+[跟原文读研究问题与证据](../paper-analysis/statistics.md#brown) · [看中文图解](../paper-chinese/statistics.md#brown)
 
 训练语料里常见“校园 南门”和“园区 图书馆”，没见过“校园 图书馆”。只数单个词对会给后者零次；然而“校园”和“园区”可能在相似位置引出地点。作者尝试的是**让同类词共享一部分预测证据**，不是让模型瞎填一个大于零的数。
 
