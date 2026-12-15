@@ -1,8 +1,6 @@
 # 计算语言学：理论、方法与研究实践
 
-**[5 分钟做第一个汉语实验](https://bruce9920.github.io/computational-linguistics-course/start-here/)** · [在线课程](https://bruce9920.github.io/computational-linguistics-course/) · [24 周大纲](https://bruce9920.github.io/computational-linguistics-course/course-outline/) · [第一讲](https://bruce9920.github.io/computational-linguistics-course/01-introduction/)
-
-假设两家博物馆的展览介绍，平均句长只差 2 个字。参观须知也只差 2 个字。把两类文章合在一起，差距能超过 9 个字吗？打开上面的实验，换一次抽样比例，再用三个问题检查自己的判断。不用登录或安装软件。
+**[从第 1 讲开始](https://bruce9920.github.io/computational-linguistics-course/01-introduction/)** · [在线课程](https://bruce9920.github.io/computational-linguistics-course/) · [24 周大纲](https://bruce9920.github.io/computational-linguistics-course/course-outline/)
 
 这是一门用中文讲授的计算语言学（Computational Linguistics）开放课程。**24 讲核心讲义、6 个模块**，从汉语歧义、分词与统计语言模型，讲到 Transformer、大模型评价与独立研究。项目与拓展实验可选，不计入 24 讲。
 

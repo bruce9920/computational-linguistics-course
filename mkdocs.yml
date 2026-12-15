@@ -80,7 +80,6 @@ extra_javascript:
 
 nav:
   - 首页: index.md
-  - 5 分钟汉语实验: start-here.md
   - 课程体系:
       - 24 周课程大纲: course-outline.md
       - 课程路线图: course-roadmap.md

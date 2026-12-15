@@ -10,11 +10,9 @@ hide:
 
 # 从一句汉语开始，学计算语言学
 
-假设两家博物馆的展览介绍，平均句长只差 2 个字。参观须知也只差 2 个字。把两类文章合在一起，差距会变大吗？
+从汉语歧义和语料分析出发，学会提出问题、建立模型，再用实验检验自己的解释。
 
-[5 分钟做第一个汉语实验](start-here.md){ .md-button .md-button--primary }
-
-[进入第一讲](01-introduction.md){ .md-button }
+[进入第一讲](01-introduction.md){ .md-button .md-button--primary }
 [查看 24 周大纲](course-outline.md){ .md-button }
 
 </div>

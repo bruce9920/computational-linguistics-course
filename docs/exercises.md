@@ -7,7 +7,7 @@
 
 ## 已提供的练习
 
-- Day 01：[第一讲课堂测验与研究思考](01-introduction.md) · [五分钟实验自测与解析](start-here.md#check)
+- Day 01：[第一讲课堂测验与研究思考](01-introduction.md)
 
 - Day 02：[习题](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/02-formalization.md) · [答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/02-formalization.md)
 
