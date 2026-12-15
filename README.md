@@ -58,4 +58,4 @@ python -m mkdocs serve
 - Aaron Steven White, [Introduction to Computational Linguistics](https://github.com/aaronstevenwhite/intro-to-cl)
 - fastai, [A Code-First Introduction to NLP](https://github.com/fastai/course-nlp)
 
-原创讲义与代码按 [MIT License](LICENSE) 发布。第三方图片、语料、论文和教材内容仍遵循其原有版权与许可；引用时请注明来源。
+原创讲义与代码按 [MIT License](LICENSE) 发布。第三方论文与译稿遵循页面注明的许可；[BERT 主文中文译稿](docs/paper-chinese/bert-translation.md)与 [FActScore 中文核心节译](docs/paper-chinese/factscore-translation.md)按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，不适用仓库根 MIT 许可。第三方图片、语料和教材仍遵循其原有许可。

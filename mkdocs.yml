@@ -141,5 +141,19 @@ nav:
       - 中文切分与句法标注: papers/chinese-data.md
       - 词向量、注意力与预训练: papers/neural.md
       - 翻译与生成评价: papers/evaluation.md
+      - 原文精读:
+          - 精读目录: paper-analysis/index.md
+          - 概率与计数: paper-analysis/statistics.md
+          - 中文切分与句法标注: paper-analysis/chinese-data.md
+          - 词向量、注意力与预训练: paper-analysis/neural.md
+          - 翻译与生成评价: paper-analysis/evaluation.md
+      - 中文图解:
+          - 图解目录: paper-chinese/index.md
+          - BERT 主文中文译稿: paper-chinese/bert-translation.md
+          - FActScore 中文核心节译: paper-chinese/factscore-translation.md
+          - 概率与计数: paper-chinese/statistics.md
+          - 中文切分与句法标注: paper-chinese/chinese-data.md
+          - 词向量、注意力与预训练: paper-chinese/neural.md
+          - 翻译与生成评价: paper-chinese/evaluation.md
   - 关于:
       - 项目说明: about.md

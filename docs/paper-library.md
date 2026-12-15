@@ -2,6 +2,12 @@
 
 如果上过语言学导论，但还没系统学过统计、编程或神经网络，可以从这里读。**一次选一篇，约 20–30 分钟**，不是 20 分钟读完整篇英文论文。四组可以按兴趣选，不必顺次读完 11 篇。
 
+## 三种读法：入门、精读、中文图解 { #reading-formats }
+
+- **第一次接触方法，**先用这页下方的逐步导读，做完一个中文例子再看英文资料。
+- **想读论文而不只是看例题，**去[原文精读](paper-analysis/index.md)：跟着作者的研究问题、数据、方法和图表走，分清哪种结论有证据、哪种没有。
+- **想先用中文搭起框架，**去[中文图解](paper-chinese/index.md)：看原创图和中英术语，再对照[英文 PDF](#paths)。图解是教学解读，不是全文译稿。另有 [BERT 主文译稿](paper-chinese/bert-translation.md)与 [FActScore 核心节译](paper-chinese/factscore-translation.md)，各自注明许可和翻译范围。
+
 ## 第一篇怎么读 { #first-reading }
 
 **只有纸笔，从[中文分词评测](papers/chinese-data.md#emerson)开始。** 先自己切“请到教学楼签到”，再比较另一种切法。会算“3 除以 5”就能继续，不需要先会 F1 或 Python。如果更熟悉句法，先给[树库里的话题和主语](papers/chinese-data.md#chinese-treebank)画条线；如果想研究模型回答，先做[公告里三条断言的证据标注](papers/evaluation.md#factscore)。

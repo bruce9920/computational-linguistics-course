@@ -4,6 +4,8 @@
 
 ## 4｜Xue 等（2005）：句首的“这份申请”是谁的什么？ { #chinese-treebank }
 
+[跟原文读研究问题与证据](../paper-analysis/chinese-data.md#chinese-treebank) · [看中文图解](../paper-chinese/chinese-data.md#chinese-treebank)
+
 > 这份申请，小陈昨天已经提交了。
 
 如果只按顺序标注，第一个名词短语会被当成主语。但“提交”的人是小陈，被提交的东西是申请。把标注给另一个同学，怎样让他不必猜我们把这两处理解成了什么？
@@ -37,6 +39,8 @@
 **接回正课：** [第 3 讲：标注单位与一致性](../03-corpus-design.md) · [第 11 讲：比较结构分析](../11-computational-syntax.md#day11-editor)。
 
 ## 5｜Emerson（2005）：每个字都在，怎么只切对三个词？ { #emerson }
+
+[跟原文读研究问题与证据](../paper-analysis/chinese-data.md#emerson) · [看中文图解](../paper-chinese/chinese-data.md#emerson)
 
 > 请到教学楼签到
 
