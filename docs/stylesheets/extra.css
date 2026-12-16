@@ -199,3 +199,10 @@ article.md-typeset :is(p, li, td) > a[href]:not([class]) {
 @media (min-width: 62em) {
   .md-typeset .cl-home-start { grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
 }
+
+/* Focus the scroll container, not an arbitrary table cell or formula token. */
+.md-typeset [data-cl-scrollable-reading]:focus-visible,
+.md-typeset .source-viewport:focus-visible {
+  outline: 2px solid var(--md-default-fg-color);
+  outline-offset: 2px;
+}

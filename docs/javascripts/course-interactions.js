@@ -527,7 +527,46 @@
     if (!editor.defaultValue.trim()) editor.value = window.Day4Examples.segment;
   }
 
+  // Material wraps tables after rendering. Only add a tab stop when the
+  // wrapper (or a scrollable MathML span) actually has content off-screen.
+  const scrollRegions = "article .md-typeset__scrollwrap, article .arithmatex";
+  function updateScrollableReadingRegions() {
+    document.querySelectorAll(scrollRegions).forEach(region => {
+      const scrollable = region.scrollWidth > region.clientWidth + 1 &&
+        /^(auto|scroll)$/.test(window.getComputedStyle(region).overflowX);
+      if (scrollable && !region.hasAttribute("tabindex")) {
+        const isTable = region.classList.contains("md-typeset__scrollwrap");
+        const caption = region.querySelector("caption")?.textContent.trim();
+        region.setAttribute("tabindex", "0");
+        region.setAttribute("role", "region");
+        region.setAttribute("aria-label", caption || (isTable ? "可横向滚动的表格" : "可横向滚动的公式"));
+        region.dataset.clScrollableReading = "1";
+      } else if (!scrollable && region.dataset.clScrollableReading) {
+        ["tabindex", "role", "aria-label", "data-cl-scrollable-reading"].forEach(
+          attr => region.removeAttribute(attr)
+        );
+      }
+    });
+  }
+
+  let scrollCheckQueued = false;
+  function scheduleScrollableReadingCheck() {
+    if (scrollCheckQueued || typeof window.requestAnimationFrame !== "function") return;
+    scrollCheckQueued = true;
+    window.requestAnimationFrame(() => {
+      scrollCheckQueued = false;
+      updateScrollableReadingRegions();
+    });
+  }
+
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("resize", scheduleScrollableReadingCheck, { passive: true });
+    window.addEventListener("load", scheduleScrollableReadingCheck, { once: true });
+    if (document.fonts) document.fonts.ready.then(scheduleScrollableReadingCheck);
+  }
+
   function init() {
+    scheduleScrollableReadingCheck();
     document.querySelectorAll('[data-cl-widget="ambiguity"]').forEach(initAmbiguity);
     document.querySelectorAll('[data-cl-widget="fsa"]').forEach(initFsa);
     document.querySelectorAll('[data-cl-widget="cfg"]').forEach(initCfg);

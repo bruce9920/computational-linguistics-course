@@ -1,3 +1,7 @@
+---
+description: 在浏览器运行并修改 Python，通过字符规范化、正则、分词和词频计算走完文本处理流程。
+---
+
 # 第四讲 · 从文本到词频：亲手运行一条处理流水线
 
 **建议 60–75 分钟。** 本课接续第三讲的语料设计。假设你收集了一组科普活动标题和标签，想知道“生命”出现了多少次。计算机首先看到字符，接着需要决定保留哪些片段、在哪里切词，最后才能数词频。本课每走一步，就在下面的实验器运行对应代码。
@@ -118,4 +122,7 @@ python src/text/text_lab.py
   <p class="cl-feedback" data-cl-feedback aria-live="polite">已答题目：0 / 3</p>
 </div>
 
-[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/04-text-computing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/04-text-computing.md) · [上一课](03-corpus-design.md) · [下一讲](05-probability.md)
+[课后练习](https://github.com/bruce9920/computational-linguistics-course/blob/main/exercises/04-text-computing.md) · [参考答案](https://github.com/bruce9920/computational-linguistics-course/blob/main/solutions/04-text-computing.md) · [上一课](03-corpus-design.md)
+
+- **按大纲系统学：** [第 5 讲 · 概率论基础](05-probability.md)。
+- **沿入门路线试学：** [第 7 讲 · 用计数预测下一个词](07-ngram-language-model.md)。如果条件概率还不熟，先补第 5 讲。

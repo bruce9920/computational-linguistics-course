@@ -101,6 +101,10 @@ def check_readers():
     routes = [link for link in home.links if link.startswith("/paper-parallel/")]
     assert routes == ["/paper-parallel/bert/", "/paper-parallel/factscore/"]
     assert "/paper-guides/" in home.links
+    assert "/paper-classics/#source-guides" in home.links
+    assert "source-guides" in Page("paper-classics").ids
+    for guide in ("transformer", "gpt3"):
+        assert f"/paper-classics/reading/{guide}/" in home.links
     for slug, count, figures, tables in (("bert", 66, 2, 8), ("factscore", 83, 3, 6)):
         data = json.loads(Path(f"tools/paper_parallel_data/{slug}.json").read_text(encoding="utf-8"))
         page = Page(f"paper-parallel/{slug}")
@@ -132,6 +136,15 @@ def check_readers():
                 for ref in pair.get("originals", []):
                     assert page.order[page.order.index(key) + 1] == "original-" + ref
         if slug == "bert":
+            image_tags = [attrs for tag, attrs in page.figures if tag == "img"]
+            assert len(image_tags) == 11 and image_tags[0]["src"].endswith("/figure-1.png")
+            assert image_tags[0].get("loading", "eager") == "eager"
+            assert all(a.get("loading") == "lazy" for a in image_tags[1:])
+            assert all(int(a["width"]) > 0 and int(a["height"]) > 0 for a in image_tags)
+            for a in image_tags:
+                original = next((i for i in data["originals"].values() if a["src"].endswith("/" + i["file"])), None)
+                if original:
+                    assert (int(a["width"]), int(a["height"])) == (original["width"], original["height"])
             assert page.order[page.order.index("sec-3-1-pair-4") + 1] == "mlm-80-10-10"
             assert page.order.index("original-table-8") < page.order.index("sec-3-1-pair-5")
             for anchor, minimum in (("footnote-3-pair", 3), ("sec-4-1-pair-2", 3),

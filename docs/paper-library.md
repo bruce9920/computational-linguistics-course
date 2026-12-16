@@ -1,4 +1,5 @@
 ---
+description: 计算语言学经典论文精读入口：8 篇中英对读和 13 篇中文原文导读。可按阅读方式找到 BERT、Transformer 等，并查看随段笔记和算例。
 hide:
   - toc
 ---
@@ -7,7 +8,13 @@ hide:
 
 从论文标题进入独立阅读页。这里收录 8 篇中英对读，其中 6 篇是主文对读，2 篇是章节对读。关键段落就地附讲解；原图表与公式按各页收录范围展示。
 
-[按研究主题浏览 20 篇经典论文](paper-classics/index.md){ .md-button }
+**想先读中文讲解，再去查英文原文？** [找 13 篇原文导读（含 Transformer、GPT-3）](paper-classics/index.md#source-guides){ .md-button }
+
+直接开读：[Transformer 中文导读](paper-classics/reading/transformer.md) · [GPT-3 中文导读](paper-classics/reading/gpt3.md)
+
+20 篇主题索引包含 13 篇导读和下列 8 篇对读中的 7 篇；FActScore 在本页单列，不重复计入主题索引。
+
+## 8 篇中英对读 { #bilingual-readings }
 
 <div class="paper-index" markdown="block">
 
