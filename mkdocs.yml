@@ -141,6 +141,12 @@ nav:
       - 20 篇经典论文: paper-classics/index.md
       - BERT: paper-parallel/bert.md
       - FActScore: paper-parallel/factscore.md
+      - Church：概率词性标注: paper-classics/reading/church.md
+      - Penn Treebank：英语树库: paper-classics/reading/penn-treebank.md
+      - BLEU：机器翻译评价: paper-classics/reading/bleu.md
+      - GloVe：从共现到词向量: paper-classics/reading/glove.md
+      - IBM 统计机器翻译（Model 1）: paper-classics/reading/ibm-mt.md
+      - 最大熵模型（第 3 节）: paper-classics/reading/maxent.md
   - 关于:
       - 项目说明: about.md
 
