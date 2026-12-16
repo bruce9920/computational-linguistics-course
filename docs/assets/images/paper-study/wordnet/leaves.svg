@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="346" viewBox="0 0 420 346" role="img" aria-labelledby="title desc">
+<title id="title">从 leaves 找哪一条边？</title><desc id="desc">先还原为动词或名词，再在名词中选择一个义项。只有书页义通向纸张。</desc>
+<rect width="418" height="344" x="1" y="1" fill="#f4f8f5" stroke="#b8cfc4" rx="15"/>
+<g font-family="system-ui,sans-serif" fill="#183e36" text-anchor="middle">
+<text x="210" y="33" font-size="21" font-weight="700" fill="#145d4b">leaves 出现在手稿目录里</text>
+<rect x="15" y="54" width="132" height="42" rx="9" stroke="#c1d4c8" fill="#fff" />
+<rect x="175" y="54" width="228" height="42" rx="9" stroke="#145d4b" fill="#145d4b" />
+<text x="81" y="81" font-size="17" font-weight="500" fill="#183e36">动词 leave</text>
+<text x="289" y="81" font-size="18" font-weight="600" fill="#fff">名词 leaf</text>
+<text x="289" y="120" font-size="24" font-weight="500" fill="#183e36">↓</text>
+<rect x="15" y="130" width="388" height="112" rx="9" stroke="#935630" fill="#fff" stroke-dasharray="5 4"/>
+<text x="209" y="155" font-size="16" font-weight="600" fill="#904619">用上下文选义：of the manuscript</text>
+<rect x="25" y="173" width="107" height="48" rx="9" stroke="#c1d4c8" fill="#fff" />
+<rect x="153" y="173" width="113" height="48" rx="9" stroke="#145d4b" fill="#145d4b" />
+<rect x="287" y="173" width="106" height="48" rx="9" stroke="#c1d4c8" fill="#fff" />
+<text x="78" y="203" font-size="17" font-weight="500" fill="#183e36">植物叶片</text>
+<text x="210" y="203" font-size="18" font-weight="700" fill="#fff">书叶</text>
+<text x="340" y="203" font-size="17" font-weight="500" fill="#183e36">活动板</text>
+<text x="210" y="268" font-size="17" font-weight="500" fill="#145d4b">↓  是哪一类？</text>
+<rect x="107" y="284" width="206" height="44" rx="9" stroke="#c1d4c8" fill="#fff" />
+<text x="210" y="312" font-size="19" font-weight="700" fill="#145d4b">一张纸</text>
+
+</g></svg>
