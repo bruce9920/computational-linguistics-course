@@ -1,3 +1,7 @@
+---
+description: 用“乒乓球拍卖完了”比较两种分词与语义解释，了解计算语言学的研究对象。含浏览器互动、测验和可选 Python 实践。
+---
+
 # 第一讲：什么是计算语言学？
 
 <div class="cl-lesson-hero">
@@ -6,6 +10,16 @@
   <p>计算语言学的研究对象、学科定位、语言层次与基本研究范式。</p>
   <div class="cl-meta"><span>35–40 分钟</span><span>理论 · 案例 · 互动测验</span><span>先修：语言学概论</span></div>
 </div>
+
+<div class="cl-lesson-jumps" markdown="block">
+
+**本讲任务**
+
+[1. 了解研究对象](#lesson-goals) · [2. 切换语境](#try-ambiguity) · [3. 做互动测验](#lesson-quiz) · [4. 选择下一讲](#after-lesson)
+
+</div>
+
+<span id="lesson-goals"></span>
 
 ## 本节学习目标
 
@@ -77,13 +91,19 @@
 - **解释 A：** “乒乓球拍”是名词短语，“卖完了”是谓语，意思是乒乓球拍已经售罄。
 - **解释 B：** “乒乓球”是名词，“拍卖”是动词，“完了”表示事件结束，意思是乒乓球的拍卖活动已经结束。
 
+<span id="try-ambiguity"></span>
+
 ### 互动：切换语境，观察解释
+
+同一句“乒乓球拍卖完了”，请选择它出现的场景。
+
+<noscript><p><strong>两种语境的解释：</strong>商店库存：乒乓球拍 / 卖完了。昨晚的活动：乒乓球 / 拍卖 / 完了。</p></noscript>
 
 <div class="cl-widget" data-cl-widget="ambiguity">
   <div class="cl-widget-heading">选择一个语境</div>
   <div class="cl-button-row">
-    <button type="button" class="cl-button is-active" data-cl-meaning="product">商店库存</button>
-    <button type="button" class="cl-button" data-cl-meaning="auction">昨晚的活动</button>
+    <button type="button" class="cl-button is-active" data-cl-meaning="product" aria-pressed="true">商店库存</button>
+    <button type="button" class="cl-button" data-cl-meaning="auction" aria-pressed="false">昨晚的活动</button>
   </div>
   <div class="cl-result" aria-live="polite">
     <div class="cl-result-label">当前解释</div>
@@ -149,6 +169,8 @@
 
 [Python 复现：体裁不平衡与加权均值](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/genre_confounding.py)
 
+<span id="lesson-quiz"></span>
+
 ## 6. 互动测验
 
 请选择每题答案，再点击“检查答案”。提交后会显示得分和解析。
@@ -160,6 +182,7 @@
     <button type="button" data-option="B">B. 研究自然语言现象，并建立计算模型进行分析和验证</button>
     <button type="button" data-option="C">C. 使用大语言模型开发一个聊天机器人</button>
     <button type="button" data-option="D">D. 训练一个准确率更高的文本分类器</button>
+    <p class="cl-question-result" data-cl-question-result hidden></p>
     <p class="cl-explanation" hidden>计算语言学的关键是把语言现象转化为计算模型，并研究和解释语言。其他选项可以是工具或应用，但不必然构成语言学研究。</p>
   </section>
   <section class="cl-question" data-correct="B">
@@ -168,6 +191,7 @@
     <button type="button" data-option="B">B. 分词、句法分析和语义消歧</button>
     <button type="button" data-option="C">C. 仅仅是语音识别</button>
     <button type="button" data-option="D">D. 仅仅是文本分类</button>
+    <p class="cl-question-result" data-cl-question-result hidden></p>
     <p class="cl-explanation" hidden>不同切分会形成不同句法结构，最终还需要结合语义和上下文判断解释。</p>
   </section>
   <section class="cl-question" data-correct="C">
@@ -176,6 +200,7 @@
     <button type="button" data-option="B">B. 只挑各馆首页一条最醒目的文案</button>
     <button type="button" data-option="C">C. 按相同体裁和时期抽样，再按统一规则统计礼貌表达</button>
     <button type="button" data-option="D">D. 只比较两个网站的加载速度</button>
+    <p class="cl-question-result" data-cl-question-result hidden></p>
     <p class="cl-explanation" hidden>体裁和时期相近的文案更便于比较。可以先定义“请”“欢迎”等表达的计数规则。</p>
   </section>
   <div class="cl-quiz-actions"><button type="button" class="cl-primary" data-cl-check>检查答案</button><button type="button" class="cl-button" data-cl-reset>重新作答</button></div>
@@ -184,11 +209,13 @@
 
 ## 7. Python 实践：用规则演示语境消歧
 
-[运行 Day 01 歧义分析源代码](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/ambiguity_demo.py)。程序展示两个**人工指定的**切分方案，并使用明确的语境关键词选择解释。它不是训练出的分词器；目的在于区分“观察到歧义”和“设计消歧模型”两个步骤。
+[在 GitHub 查看第 1 讲源码（供本地运行）](https://github.com/bruce9920/computational-linguistics-course/blob/main/src/linguistics/ambiguity_demo.py)。程序展示两个**人工指定的**切分方案，并使用明确的语境关键词选择解释。它不是训练出的分词器；目的在于区分“观察到歧义”和“设计消歧模型”两个步骤。
 
 ```bash
 python src/linguistics/ambiguity_demo.py
 ```
+
+想在浏览器里改代码？打开[第 4 讲的在线 Python 编辑器](04-text-computing.md#day4-editor)。它演示的是分词和词频，和本节脚本不是同一个实验。
 
 ## 8. 研究型思考
 
@@ -206,4 +233,11 @@ Jurafsky & Martin, *Speech and Language Processing*，第 1 章 Introduction。
 
 [在线教材](https://web.stanford.edu/~jurafsky/slp3/)
 
-[下一讲：语言的形式化表示](02-formalization.md)
+<span id="after-lesson"></span>
+
+## 学完后，选一条路
+
+- **按大纲系统学：** [第 2 讲 · 语言的形式化表示](02-formalization.md)，把今天的切分和结构写成规则。
+- **沿入门路线试学：** [第 3 讲 · 语料库与语言数据](03-corpus-design.md)，把一句话的观察扩展到一组样本。以后按大纲回补第 2 讲。
+
+[查看完整学习路线](learning-guide.md#routes)

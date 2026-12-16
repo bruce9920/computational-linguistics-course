@@ -8,11 +8,13 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from xml.etree import ElementTree
 
 from mkdocs.utils import get_relative_url
 
 DATA = Path(__file__).resolve().parents[1] / "tools" / "paper_parallel_data"
 MARKER = "<!-- paper-reader -->"
+DRAWINGS = DATA.parents[1] / "docs" / "assets" / "paper-chinese"
 
 
 def source(text):
@@ -53,21 +55,28 @@ def original(slug, paper, key, page_url):
     page = item["page"]
     wide = " wide-source" if item["wide"] else ""
     note = escape(item["note"])
+    # Keep BERT's first source figure eager, including when arriving by chapter anchor.
+    loading = ' loading="lazy" decoding="async"' if slug == "bert" and key != "figure-1" else ""
     return f'''<figure class="paper-original{wide}" id="original-{key}" aria-labelledby="caption-{key}">
 <div class="source-label"><strong>论文原件 · {title}</strong><a href="{paper['source']}#page={page}">PDF 第 {page} 页</a></div>
 <div class="source-viewport" tabindex="0" role="region" aria-label="{title}原件，宽图表可横向滑动">
-<img src="{url}" width="{item['width']}" height="{item['height']}" alt="{title}和英文原注。{note}">
+<img src="{url}" width="{item['width']}" height="{item['height']}" alt="{title}和英文原注。{note}"{loading}>
 </div>
 <figcaption id="caption-{key}"><b>中文阅读提示：</b>{note}</figcaption>
 </figure>'''
 
 
-def note(key, text, figure=None, check=None):
+def note(key, text, figure=None, check=None, *, lazy_figure=False):
     body = [f'<div class="paper-lesson" id="{key}" markdown="block">',
             '<div class="lesson-label">课程讲解</div>', text]
     if figure:
+        img_attrs = ""
+        if lazy_figure:
+            svg = ElementTree.parse(DRAWINGS / figure["figure"]).getroot()
+            width, height = int(svg.attrib["width"]), int(svg.attrib["height"])
+            img_attrs = f'{{ loading="lazy" decoding="async" width="{width}" height="{height}" }}'
         body.append(f'''<figure class="course-drawing" markdown="span">
-![{figure["figure_alt"]}](../assets/paper-chinese/{figure["figure"]})
+![{figure["figure_alt"]}](../assets/paper-chinese/{figure["figure"]}){img_attrs}
 <figcaption>课程自绘示意图</figcaption>
 </figure>''')
     if check:
@@ -113,7 +122,8 @@ def reading(slug, page_url):
                 parts.append(note(f"{key}-note", text))
             if n == after:
                 parts.append(note(f"{sid}-lesson", section["lesson"],
-                                  section if section.get("figure") else None, pair.get("check")))
+                                  section if section.get("figure") else None, pair.get("check"),
+                                  lazy_figure=(slug == "bert")))
     if sorted(emitted) != sorted(paper["originals"]):
         raise ValueError(f"{slug}: original illustrations must each appear once")
     return "\n\n".join(parts)

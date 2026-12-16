@@ -17,8 +17,16 @@ class IntroEntry(unittest.TestCase):
             self.assertNotIn("start-here", d.read_text(), d)
 
     def test_lesson_one_is_primary(self):
-        self.assertIn("[进入第一讲](01-introduction.md){ .md-button .md-button--primary }",
-                      (DOCS / "index.md").read_text())
+        home = (DOCS / "index.md").read_text()
+        primary_targets = re.findall(r"\[[^\]\n]+\]\(([^)]+)\)\{ \.md-button \.md-button--primary \}", home)
+        self.assertEqual(primary_targets, ["01-introduction.md"])
+
+    def test_sample_lands_in_the_full_lesson(self):
+        home = (DOCS / "index.md").read_text()
+        lesson = (DOCS / "01-introduction.md").read_text()
+        self.assertIn("(01-introduction.md#try-ambiguity)", home)
+        self.assertIn('id="try-ambiguity"', lesson)
+        self.assertIn('data-cl-widget="ambiguity"', lesson)
 
     def test_preserved_classroom_widget(self):
         lesson = (DOCS / "01-introduction.md").read_text()
