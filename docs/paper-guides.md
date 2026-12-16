@@ -1,6 +1,6 @@
 # 论文导读与原文资料
 
-[返回经典论文精读](paper-library.md) · [BERT 中英对读](paper-parallel/bert.md) · [FActScore 中英对读](paper-parallel/factscore.md)
+[返回经典论文精读](paper-library.md) · [按研究主题查看 20 篇经典论文](paper-classics/index.md) · [BERT 中英对读](paper-parallel/bert.md) · [FActScore 中英对读](paper-parallel/factscore.md)
 
 如果上过语言学导论，但还没系统学过统计、编程或神经网络，可以从这里读。**一次选一篇，约 20–30 分钟**，不是 20 分钟读完整篇英文论文。四组可以按兴趣选，不必顺次读完 11 篇。
 

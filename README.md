@@ -56,4 +56,4 @@ python -m mkdocs serve
 - Aaron Steven White, [Introduction to Computational Linguistics](https://github.com/aaronstevenwhite/intro-to-cl)
 - fastai, [A Code-First Introduction to NLP](https://github.com/fastai/course-nlp)
 
-原创讲义与代码按 [MIT License](LICENSE) 发布。第三方论文与译稿遵循页面注明的许可；[BERT](https://bruce9920.github.io/computational-linguistics-course/paper-parallel/bert/) 与 [FActScore](https://bruce9920.github.io/computational-linguistics-course/paper-parallel/factscore/) 页内的原文、原图表及非官方译稿按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，不适用仓库根 MIT 许可。第三方图片、语料和教材仍遵循其原有许可。
+原创讲义与代码按 [MIT License](LICENSE) 发布。第三方论文与译稿遵循页面注明的许可；[BERT](https://bruce9920.github.io/computational-linguistics-course/paper-parallel/bert/) 与 [FActScore](https://bruce9920.github.io/computational-linguistics-course/paper-parallel/factscore/) 页内的原文、原图表及非官方译稿按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供，不适用仓库根 MIT 许可。[20 篇经典论文](https://bruce9920.github.io/computational-linguistics-course/paper-classics/)中的选段与原件按页内标明的授权使用（部分为 CC BY-NC-SA 3.0）；中文导读和课程自绘图不作为原文或译稿。第三方图片、语料和教材仍遵循其原有许可。

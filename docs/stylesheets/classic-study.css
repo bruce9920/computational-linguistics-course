@@ -1,0 +1,45 @@
+/* Paper-local fallback for new scholarly readers using ordinary headings. */
+.md-typeset:has(.classic-study-marker) {
+  overflow-wrap: anywhere;
+  --read-accent: #1c604e;
+  --read-ink: #19352d;
+  --read-rule: #cbded3;
+  --read-mint: #eef5ef;
+  --read-sheet: #fff;
+  --read-gold: #956027;
+  --read-note: #fffaf0;
+}
+[data-md-color-scheme=slate] .md-typeset:has(.classic-study-marker) {
+  --read-accent: #90ddc0;
+  --read-ink: #e2f0ea;
+  --read-rule: #38594f;
+  --read-mint: #1b3535;
+  --read-sheet: #172537;
+  --read-gold: #e3b77b;
+  --read-note: #322c27;
+}
+.md-typeset:has(.classic-study-marker) :is(pre, .arithmatex, .source-viewport) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.md-typeset:has(.classic-study-marker) div.arithmatex math {
+  max-width: none;
+}
+.md-typeset:has(.classic-study-marker) img { height: auto; }
+@media (max-width: 42rem) {
+  .md-typeset:has(.classic-study-marker) .wide-source .source-viewport::before {
+    content: '左右滑动查看完整图表';
+    display: block;
+    position: sticky;
+    left: 0;
+    width: fit-content;
+    padding: .12rem .36rem;
+    color: #345a4b;
+    font-size: .68rem;
+  }
+}
+@media (max-width: 48em) {
+  .md-typeset:has(.classic-study-marker) .paper-mlm .flow-many > div {
+    display: block;
+  }
+}
