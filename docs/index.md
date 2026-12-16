@@ -1,41 +1,74 @@
 ---
 title: 从一句汉语开始学计算语言学
 description: 免费中文计算语言学自学课，六个模块、24 讲，从汉语歧义和词频手算到神经网络、论文精读和独立研究。
+template: course-home.html
 hide:
   - toc
 ---
 
-<div class="cl-hero cl-home cl-home-start" markdown="block">
+<section class="cl-syntax-band md-typeset" aria-labelledby="_1" data-cl-home-syntax markdown="block">
+<div class="cl-syntax-layout" markdown="block">
 
-<div class="cl-home-intro" markdown="block">
+<div class="cl-syntax-copy" markdown="block">
 
-<div class="cl-eyebrow">中文开放课程 · 24 讲 · 6 个模块</div>
+<div class="cl-syntax-eyebrow">中文开放课程 · 24 讲 · 6 个模块</div>
 
-# 从一句汉语开始，学计算语言学
+# 从一句汉语开始，<br><span>学计算语言学</span> {#_1}
 
-先判断一句话的意思，再用数据、模型和实验检验你的解释。
+从语言的结构出发，用数据、模型和实验检验你的解释。
+{ .cl-syntax-intro }
 
-**第 1 讲约 35–40 分钟 · 不用注册或安装软件**
+<div class="cl-syntax-actions" markdown="block">
 
 [开始第 1 讲](01-introduction.md){ .md-button .md-button--primary }
-
-[查看 24 周大纲](course-outline.md){ .cl-home-secondary }
-
-</div>
-
-<div class="cl-home-practice" markdown="block">
-
-<p class="cl-practice-label">第 1 讲里，你会做什么？</p>
-
-**“乒乓球拍卖完了”**
-
-店员和拍卖师分别说这句话，意思一样吗？
-
-[切换语境，试一试](01-introduction.md#try-ambiguity){ .cl-home-sample }
+[切换语境，试一试](01-introduction.md#try-ambiguity){ .cl-syntax-try }
 
 </div>
 
+<span class="cl-syntax-meta">第 1 讲约 35–40 分钟 · 不用注册或安装软件</span>
+
 </div>
+
+<div class="cl-syntax-art" role="img" aria-label="“机器读懂语言”的句法结构：句子分为名词短语“机器”和动词短语“读懂语言”；后者又分为动词“读懂”和名词短语“语言”。">
+<svg class="cl-syntax-tree" viewBox="0 0 530 365" aria-hidden="true">
+<defs><pattern id="cl-syntax-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#b3cdbc" stroke-opacity=".18" stroke-width=".7"/></pattern></defs>
+<rect x="0" y="0" width="530" height="365" fill="url(#cl-syntax-grid)" opacity=".53"/>
+<path class="register" d="M8 36h17m-17 2v-9m497 7h17m0-7v9M8 326h17m-17-4v8m497-4h17m0-4v8M0 244h530M0 331h530"/>
+<text x="9" y="24" class="index">FIG. 01</text>
+<text x="521" y="353" class="index" text-anchor="end">PHRASE STRUCTURE</text>
+<g class="register-fill"><text x="522" y="24" class="index" text-anchor="end">1956 / ARCHIVE</text></g>
+<path class="branch main high" pathLength="1" d="M107 125V110Q107 103 115 103H270Q279 103 279 95V77"/>
+<path class="branch main high" pathLength="1" d="M366 125V110Q366 103 358 103H286Q279 103 279 95V77"/>
+<path class="branch mid" pathLength="1" d="M277 228V202Q277 195 285 195H358Q366 195 366 187V159"/>
+<path class="branch mid" pathLength="1" d="M454 228V202Q454 195 446 195H374Q366 195 366 187V159"/>
+<path class="branch low" pathLength="1" d="M107 277V159"/>
+<path class="branch low" pathLength="1" d="M277 277V256"/>
+<path class="branch low" pathLength="1" d="M454 277V256"/>
+<g class="top"><rect class="root" x="227" y="43" width="104" height="34" rx="4"/><text class="caption root-type" x="279" y="66" text-anchor="middle">S · 句子</text></g>
+<g class="groups">
+<rect class="node" x="43" y="125" width="128" height="34" rx="4"/><text class="caption" x="107" y="148" text-anchor="middle">NP · 名词短语</text>
+<rect class="node" x="302" y="125" width="128" height="34" rx="4"/><text class="caption" x="366" y="148" text-anchor="middle">VP · 动词短语</text>
+</g>
+<g class="term-label">
+<rect class="node" x="230" y="228" width="94" height="28" rx="4"/><text class="caption" x="277" y="248" text-anchor="middle">V · 动词</text>
+<rect class="node" x="390" y="228" width="128" height="28" rx="4"/><text class="caption" x="454" y="248" text-anchor="middle">NP · 名词短语</text>
+</g>
+<g text-anchor="middle"><rect class="wordplate" x="50" y="277" width="114" height="51" rx="3"/><rect class="wordplate" x="220" y="277" width="114" height="51" rx="3"/><rect class="wordplate" x="397" y="277" width="114" height="51" rx="3"/>
+<text class="glyph" x="107" y="313">机器</text><text class="glyph" x="277" y="313">读懂</text><text class="glyph" x="454" y="313">语言</text></g>
+</svg>
+</div>
+
+<div class="cl-syntax-caption" markdown="block">
+
+[读经典：乔姆斯基，1956](paper-classics/reading/chomsky.md){ .cl-syntax-reference }
+<button type="button" class="cl-syntax-replay" data-cl-syntax-replay hidden>重播句法树</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- cl-course-home-body -->
 
 ## 学习路径
 

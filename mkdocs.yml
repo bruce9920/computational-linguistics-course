@@ -8,6 +8,7 @@ copyright: Copyright &copy; 2026
 
 theme:
   name: material
+  custom_dir: overrides
   language: zh
   font:
     text: Noto Sans SC

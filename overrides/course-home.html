@@ -1,0 +1,24 @@
+{% extends "main.html" %}
+{% set home_sections = page.content.split("<!-- cl-course-home-body -->", 1) %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'stylesheets/course-home.css' | url }}">
+{% endblock %}
+
+{% block tabs %}
+  {{ super() }}
+  {{ home_sections[0] }}
+{% endblock %}
+
+{% block content %}
+  {{ home_sections[1] }}
+  {% include "partials/source-file.html" %}
+  {% include "partials/feedback.html" %}
+  {% include "partials/comments.html" %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'javascripts/course-home.js' | url }}" defer></script>
+{% endblock %}
