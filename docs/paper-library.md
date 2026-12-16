@@ -5,7 +5,9 @@ hide:
 
 # 经典论文精读
 
-点论文标题开始。每段英文都配有对应的中文译文，关键段落下方是原图表、公式和课程讲解。
+从论文标题进入独立阅读页。下方两篇提供主文逐段中英对读：关键段落配原图表、公式与课程讲解。
+
+[按研究主题浏览 20 篇经典论文](paper-classics/index.md){ .md-button }
 
 <div class="paper-index" markdown="block">
 

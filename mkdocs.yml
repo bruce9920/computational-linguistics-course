@@ -72,6 +72,7 @@ extra_css:
   - stylesheets/model-visual-lab.css
   - stylesheets/attention-visual-lab.css
   - stylesheets/paper-reader.css
+  - stylesheets/classic-study.css
 extra_javascript:
   - javascripts/day4-examples.js
   - javascripts/course-interactions.js
@@ -137,6 +138,7 @@ nav:
       - 逐组留一敏感性实验: group-sensitivity.md
   - 经典论文精读:
       - 论文索引: paper-library.md
+      - 20 篇经典论文: paper-classics/index.md
       - BERT: paper-parallel/bert.md
       - FActScore: paper-parallel/factscore.md
   - 关于:
@@ -146,6 +148,7 @@ nav:
 # without a second topic or format tree in the paper reader navigation.
 not_in_nav: |
   paper-guides.md
+  paper-classics/reading/*
   papers/*
   paper-analysis/*
   paper-chinese/*

@@ -55,6 +55,8 @@ jobs:
         run: python tools/check_paper_library.py
       - name: Verify original-paper and illustrated Chinese tracks
         run: python tools/check_paper_tracks.py
+      - name: Verify twenty-paper classics index and readers
+        run: python tools/check_classics.py
       - name: Verify Chinese and technical-term searches
         run: node tests/test_built_search.cjs
       - name: Upload site artifact
