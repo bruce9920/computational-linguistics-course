@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="365" viewBox="0 0 420 365" role="img" aria-labelledby="title desc">
+<title id="title">分母的两种范围</title><desc id="desc">单出口局部归一化后两路各占一半；整条路径全局比较得九比一。</desc>
+<rect width="418" height="363" x="1" y="1" fill="#f4f8f5" stroke="#b8cfc4" rx="15"/>
+<g font-family="system-ui,sans-serif" fill="#183e36" text-anchor="middle">
+<text x="210" y="32" font-size="21" font-weight="700" fill="#145d4b">分母决定谁和谁竞争</text>
+<text x="210" y="59" font-size="17" font-weight="500" fill="#183e36">两条路径起点各占一半</text>
+<rect x="13" y="76" width="394" height="130" rx="9" stroke="#c1d4c8" fill="#fff" />
+<text x="210" y="103" font-size="18" font-weight="650" fill="#145d4b">局部：各自只有一个出口</text>
+<text x="112" y="132" font-size="18" font-weight="550" fill="#145d4b">½ × 9/9</text>
+<text x="307" y="132" font-size="18" font-weight="550" fill="#904619">½ × 1/1</text>
+<rect x="30" y="145" width="180" height="19" fill="#145d4b"/><rect x="210" y="145" width="180" height="19" fill="#904619"/>
+<text x="112" y="189" font-size="18" font-weight="650" fill="#145d4b">上路 50%</text>
+<text x="307" y="189" font-size="18" font-weight="650" fill="#904619">下路 50%</text>
+<rect x="13" y="219" width="394" height="130" rx="9" stroke="#c1d4c8" fill="#fff" />
+<text x="210" y="246" font-size="18" font-weight="650" fill="#145d4b">全局：整条路径共用分母</text>
+<text x="112" y="275" font-size="18" font-weight="550" fill="#145d4b">9/(9+1)</text>
+<text x="307" y="275" font-size="18" font-weight="550" fill="#904619">1/(9+1)</text>
+<rect x="30" y="288" width="324" height="19" fill="#145d4b"/><rect x="354" y="288" width="36" height="19" fill="#904619"/>
+<text x="112" y="332" font-size="18" font-weight="650" fill="#145d4b">上路 90%</text>
+<text x="307" y="332" font-size="18" font-weight="650" fill="#904619">下路 10%</text>
+
+</g></svg>

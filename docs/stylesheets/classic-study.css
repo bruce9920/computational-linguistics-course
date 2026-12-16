@@ -43,3 +43,12 @@
     display: block;
   }
 }
+
+/* Without Material's JavaScript table wrapper, keep wide guide tables readable. */
+@media (max-width: 42rem) {
+  html.no-js .md-typeset:has(.paper-guide-record) table:not([class]) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
