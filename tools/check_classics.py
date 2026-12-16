@@ -11,6 +11,10 @@ SLUGS = (
     "lstm", "seq2seq", "bahdanau", "transformer", "gpt3", "instructgpt",
 )
 
+# Existing on-page links must not regress to a summary or a bare PDF.
+MIN_PAIRED_ROWS = {"church": 45, "bleu": 70, "ibm-mt": 32, "maxent": 40, "glove": 80, "penn-treebank": 85}
+
+
 
 class Article(HTMLParser):
     def __init__(self, route):
@@ -23,6 +27,7 @@ class Article(HTMLParser):
         self.h1 = 0
         self.math = 0
         self.edit = False
+        self.rights_notice = False
         self.feed((SITE / route / "index.html").read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -41,6 +46,8 @@ class Article(HTMLParser):
             self.edit = True
         if tag == "a" and a.get("href"):
             self.hrefs.append(a["href"])
+        if tag == "aside" and "paper-rights-notice" in (a.get("class") or "").split():
+            self.rights_notice = True
         if tag == "img":
             self.images.append(a)
 
@@ -56,8 +63,10 @@ class Article(HTMLParser):
 def main():
     home = Article("paper-library")
     assert "/paper-classics/" in [home.normalized(h).path for h in home.hrefs]
+    assert home.rights_notice
     index = Article("paper-classics")
     entries = [index.normalized(h).path for h in index.hrefs]
+    assert index.rights_notice
     expected = [f"/paper-classics/reading/{slug}/" for slug in SLUGS]
     assert sorted(p for p in entries if p.startswith("/paper-classics/reading/")) == sorted(expected)
     assert entries.count("/paper-parallel/bert/") == 1
@@ -65,6 +74,7 @@ def main():
     pairs, math, originals = 0, 0, 0
     for slug in SLUGS:
         page = Article(f"paper-classics/reading/{slug}")
+        assert page.rights_notice and any("issues/new?title=" in h for h in page.hrefs), slug
         assert page.h1 == 1 and not page.edit, (slug, "missing/duplicate title or edit control")
         urls = [page.normalized(h) for h in page.hrefs]
         assert any(u.scheme == "https" and u.netloc not in {
@@ -78,6 +88,7 @@ def main():
                 if "/paper-originals/" in u.path or "/classics/glove/" in u.path:
                     originals += 1
             assert img.get("alt"), (slug, img)
+        assert page.pairs >= MIN_PAIRED_ROWS.get(slug, 0), (slug, page.pairs)
         pairs += page.pairs
         math += page.math
     assert pairs >= 81 and math >= 272 and originals == 51
