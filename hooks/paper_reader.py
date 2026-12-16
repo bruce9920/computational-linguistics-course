@@ -126,8 +126,29 @@ READING_NOTICE = """<aside class="paper-rights-notice" markdown="block">
 </aside>"""
 
 
+def guide_record(data):
+    links = [f'[原始发布记录]({data["source"]})']
+    for doi in data.get("doi", ()):
+        links.append(f'出版 DOI：[`{doi}`](https://doi.org/{doi})')
+    if doi := data.get("preprint"):
+        links.append(f'arXiv 预印本 DOI：[`{doi}`](https://doi.org/{doi})')
+    return (
+        '<div class="paper-guide-record" markdown="block">\n\n'
+        f'**英文题名：** {data["title"]}（{data["year"]}）\n\n'
+        + " · ".join(links) + "\n\n</div>"
+    )
+
+
 def on_page_markdown(markdown, *, page, config, files):
     path = Path(page.file.src_uri)
+    if path.parent == Path("paper-classics/reading"):
+        guides = json.loads((DATA / "guide-sources.json").read_text(encoding="utf-8"))
+        if entry := guides.get(path.stem):
+            header = re.search(r"^# .+$", markdown, flags=re.M)
+            if not header:
+                raise ValueError(f"No title in paper guide: {path}")
+            i = header.end()
+            markdown = markdown[:i] + "\n\n" + guide_record(entry) + markdown[i:]
     if MARKER in markdown:
         if path.parent != Path("paper-parallel") or markdown.count(MARKER) != 1:
             raise ValueError(f"Unexpected paper marker in {path}")

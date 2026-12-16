@@ -28,6 +28,7 @@ class Article(HTMLParser):
         self.math = 0
         self.edit = False
         self.rights_notice = False
+        self.guide_record = False
         self.feed((SITE / route / "index.html").read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
@@ -48,6 +49,8 @@ class Article(HTMLParser):
             self.hrefs.append(a["href"])
         if tag == "aside" and "paper-rights-notice" in (a.get("class") or "").split():
             self.rights_notice = True
+        if tag == "div" and "paper-guide-record" in (a.get("class") or "").split():
+            self.guide_record = True
         if tag == "img":
             self.images.append(a)
 
@@ -81,18 +84,22 @@ def main():
             "course.test", "creativecommons.org", "github.com",
         } for u in urls), (slug, "no original external source")
         assert "/paper-classics/" in [u.path for u in urls], (slug, "no index return")
+        assert page.guide_record == (slug not in MIN_PAIRED_ROWS), (slug, "guide source record")
+        if page.guide_record:
+            assert page.pairs <= 2, (slug, "guide uses more than brief original excerpts")
         for img in page.images:
             u = page.normalized(img["src"])
             if u.netloc == "course.test":
                 assert (SITE / unquote(u.path).lstrip("/")).is_file(), (slug, u.path)
                 if "/paper-originals/" in u.path or "/classics/glove/" in u.path:
+                    assert not page.guide_record, (slug, "original image embedded in a guide")
                     originals += 1
             assert img.get("alt"), (slug, img)
         assert page.pairs >= MIN_PAIRED_ROWS.get(slug, 0), (slug, page.pairs)
         pairs += page.pairs
         math += page.math
-    assert pairs >= 81 and math >= 272 and originals == 51
-    print(f"Verified 20 syllabus titles, 19 study pages; {pairs} selected parallel blocks, {math} MathML, {originals} original graphics.")
+    assert pairs >= 81 and math >= 272 and originals == 42
+    print(f"Verified 20 syllabus titles, 19 study pages; {pairs} parallel blocks, {math} MathML, {originals} original graphics.")
 
 
 if __name__ == "__main__":
