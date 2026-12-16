@@ -1,51 +1,75 @@
 ---
-title: 计算语言学：理论、方法与研究实践
+title: 从一句汉语开始学计算语言学
+description: 免费中文计算语言学自学课，六个模块、24 讲，从汉语歧义和词频手算到神经网络、论文精读和独立研究。
 hide:
   - toc
 ---
 
-<div class="cl-hero cl-home" markdown>
+<div class="cl-hero cl-home cl-home-start" markdown="block">
+
+<div class="cl-home-intro" markdown="block">
 
 <div class="cl-eyebrow">中文开放课程 · 24 讲 · 6 个模块</div>
 
 # 从一句汉语开始，学计算语言学
 
-从汉语歧义和语料分析出发，学会提出问题、建立模型，再用实验检验自己的解释。
+先判断一句话的意思，再用数据、模型和实验检验你的解释。
 
-[进入第一讲](01-introduction.md){ .md-button .md-button--primary }
-[查看 24 周大纲](course-outline.md){ .md-button }
+**第 1 讲约 35–40 分钟 · 不用注册或安装软件**
+
+[开始第 1 讲](01-introduction.md){ .md-button .md-button--primary }
+
+[查看 24 周大纲](course-outline.md){ .cl-home-secondary }
+
+</div>
+
+<div class="cl-home-practice" markdown="block">
+
+<p class="cl-practice-label">第 1 讲里，你会做什么？</p>
+
+**“乒乓球拍卖完了”**
+
+店员和拍卖师分别说这句话，意思一样吗？
+
+[切换语境，试一试](01-introduction.md#try-ambiguity){ .cl-home-sample }
+
+</div>
 
 </div>
 
 ## 学习路径
 
-<div class="grid cards cl-home-paths" markdown>
+选一个目前想做的任务。系统学习按[课程大纲](course-outline.md)，下面是试学入口。
+
+<div class="grid cards cl-home-paths" markdown="block">
 
 -   **第一次学：从歧义到预测**
 
     ---
 
-    “乒乓球拍卖完了”有几种切法？试着换个词典，看词频怎样改变，再用计数预测下一个词。
+    第 1 讲 · 从两种切分开始，不需要先学 Python。
 
-    [第 1 讲 · 歧义](01-introduction.md) → [第 3 讲 · 抽样](03-corpus-design.md) → [第 4 讲 · 分词](04-text-computing.md) → [第 7 讲 · 预测](07-ngram-language-model.md)
+    [从第 1 讲开始](01-introduction.md)
 
--   **想写代码：做一次通知分类**
-
-    ---
-
-    “临时窗口不暂停办理”值得推送吗？在 120 条自拟通知上比较三种方法，找出误报和漏报。
-
-    [第 14 讲 · 分类](14-text-classification.md) → [校园通知分类项目](classification-project.md)
-
--   **想做研究：检查一句话的证据**
+-   **会一点 Python：比较三个分类器**
 
     ---
 
-    说对了闭馆时间，却引错了公告，应该怎么评分？给出判断依据，再设计自己的检验。
+    校园通知分类 · 改一个特征，找出一条误报和一条漏报。
 
-    [第 21 讲 · 评价](21-llm-language-research.md) → [证据核查实验](evidence-checker.md) → [第 24 讲 · 研究计划](24-independent-research.md)
+    [开始通知分类项目](classification-project.md)
+
+-   **想做小研究：检查一句话的证据**
+
+    ---
+
+    证据核查 · 先自己判断，再和程序对照，说明证据在哪。
+
+    [做证据核查实验](evidence-checker.md)
 
 </div>
+
+[看完整试学路线与先修建议](learning-guide.md#routes)
 
 ## 六大课程模块
 

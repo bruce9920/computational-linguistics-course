@@ -152,3 +152,50 @@
 }
 /* Without the theme script the long site title can extend past the viewport. */
 .no-js .md-header__title { overflow: hidden; }
+
+/* Start from a concrete learning task instead of a decorative hero image. */
+.md-typeset .cl-home-start {
+  display: grid;
+  gap: .8rem 1.2rem;
+  min-height: 0;
+}
+.md-typeset .cl-home-start .cl-home-intro,
+.md-typeset .cl-home-start .cl-home-practice { min-width: 0; }
+.md-typeset .cl-home-start .cl-home-intro strong { color: #f7f9ff; font-size: .77rem; }
+.md-typeset .cl-home-start .cl-home-practice {
+  align-self: center;
+  border-radius: .55rem;
+  padding: .6rem .85rem;
+  background: #132c43;
+  color: #fff;
+}
+.md-typeset .cl-home-start .cl-practice-label { color: #adfaf1; font-size: .72rem; font-weight: 700; }
+.md-typeset .cl-home-start :is(.cl-home-secondary, .cl-home-sample) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #c1faf1;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.md-typeset .cl-home-start :is(.md-button--primary, .cl-home-secondary) { margin-inline-end: .55rem; }
+.md-typeset .cl-home-start .md-button--primary { min-height: 44px; display: inline-flex; align-items: center; }
+.md-typeset .cl-home-start a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.md-typeset .cl-lesson-jumps {
+  border: 1px solid var(--cl-line);
+  border-inline-start: .2rem solid var(--md-accent-fg-color);
+  border-radius: .4rem;
+  padding: .1rem .65rem;
+  margin-block-end: 1.2rem;
+}
+.md-typeset .cl-lesson-jumps a,
+article.md-typeset :is(p, li, td) > a[href]:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.md-typeset :is(#try-ambiguity,#lesson-goals,#lesson-quiz,#after-lesson) { scroll-margin-top: 5.5rem; }
+.md-typeset [data-cl-widget="ambiguity"] button { min-height: 44px; }
+.no-js .md-typeset [data-cl-widget="ambiguity"] { display: none; }
+@media (min-width: 62em) {
+  .md-typeset .cl-home-start { grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
+}

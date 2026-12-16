@@ -25,7 +25,10 @@
     choices.forEach(button => button.addEventListener("click", () => {
       const item = content[button.dataset.clMeaning];
       if (!item) return;
-      choices.forEach(b => b.classList.toggle("is-active", b === button));
+      choices.forEach(b => {
+        b.classList.toggle("is-active", b === button);
+        b.setAttribute("aria-pressed", b === button ? "true" : "false");
+      });
       title.textContent = item.title;
       detail.textContent = item.detail;
       tokens.replaceChildren(...item.tokens.map(t => {
@@ -69,6 +72,12 @@
           q.classList.toggle("is-wrong", !correct);
           const explanation = $(q, ".cl-explanation");
           if (explanation) explanation.hidden = false;
+          const result = $(q, "[data-cl-question-result]");
+          if (result) {
+            result.textContent = (correct ? "答对了。" : "答错了。") +
+              "你的选择：" + q.dataset.selected + "；正确答案：" + q.dataset.correct + "。";
+            result.hidden = false;
+          }
           $$(q, "[data-option]").forEach(b => {
             b.disabled = true;
             if (b.dataset.option === q.dataset.correct) b.classList.add("is-answer");
@@ -84,6 +93,11 @@
           q.classList.remove("is-correct", "is-wrong");
           const explanation = $(q, ".cl-explanation");
           if (explanation) explanation.hidden = true;
+          const result = $(q, "[data-cl-question-result]");
+          if (result) {
+            result.textContent = "";
+            result.hidden = true;
+          }
           $$(q, "[data-option]").forEach(b => {
             b.disabled = false;
             b.classList.remove("is-selected", "is-answer");
