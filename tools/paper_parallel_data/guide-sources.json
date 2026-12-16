@@ -1,0 +1,15 @@
+{
+  "shannon": {"title":"A Mathematical Theory of Communication","year":1948,"source":"https://doi.org/10.1002/j.1538-7305.1948.tb01338.x","doi":["10.1002/j.1538-7305.1948.tb01338.x","10.1002/j.1538-7305.1948.tb00917.x"]},
+  "harris": {"title":"Distributional Structure","year":1954,"source":"https://doi.org/10.1080/00437956.1954.11659520","doi":["10.1080/00437956.1954.11659520"]},
+  "chomsky": {"title":"Three Models for the Description of Language","year":1956,"source":"https://doi.org/10.1109/TIT.1956.1056813","doi":["10.1109/TIT.1956.1056813"]},
+  "crf": {"title":"Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data","year":2001,"source":"https://hdl.handle.net/20.500.14332/6188"},
+  "wordnet": {"title":"WordNet: A Lexical Database for English","year":1995,"source":"https://doi.org/10.1145/219717.219748","doi":["10.1145/219717.219748"]},
+  "lda": {"title":"Latent Dirichlet Allocation","year":2003,"source":"https://www.jmlr.org/papers/v3/blei03a.html"},
+  "word2vec": {"title":"Efficient Estimation of Word Representations in Vector Space","year":2013,"source":"https://arxiv.org/abs/1301.3781","preprint":"10.48550/arXiv.1301.3781"},
+  "lstm": {"title":"Long Short-Term Memory","year":1997,"source":"https://doi.org/10.1162/neco.1997.9.8.1735","doi":["10.1162/neco.1997.9.8.1735"]},
+  "seq2seq": {"title":"Sequence to Sequence Learning with Neural Networks","year":2014,"source":"https://proceedings.neurips.cc/paper_files/paper/2014/hash/5a18e133cbf9f257297f410bb7eca942-Abstract.html","preprint":"10.48550/arXiv.1409.3215"},
+  "bahdanau": {"title":"Neural Machine Translation by Jointly Learning to Align and Translate","year":2015,"source":"https://arxiv.org/abs/1409.0473v7","preprint":"10.48550/arXiv.1409.0473"},
+  "transformer": {"title":"Attention Is All You Need","year":2017,"source":"https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html","preprint":"10.48550/arXiv.1706.03762"},
+  "gpt3": {"title":"Language Models are Few-Shot Learners","year":2020,"source":"https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html","preprint":"10.48550/arXiv.2005.14165"},
+  "instructgpt": {"title":"Training language models to follow instructions with human feedback","year":2022,"source":"https://proceedings.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract.html","preprint":"10.48550/arXiv.2203.02155"}
+}

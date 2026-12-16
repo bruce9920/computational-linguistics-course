@@ -119,10 +119,42 @@ def reading(slug, page_url):
     return "\n\n".join(parts)
 
 
+READING_NOTICE = """<aside class="paper-rights-notice" markdown="block">
+
+**学习交流与权利反馈。** 本栏仅为非商业学习交流整理。原文、图表和译文按各页标注的许可提供，本说明不额外限制原许可允许的使用。如发现内容涉嫌侵权，请通过[项目权利反馈](https://github.com/bruce9920/computational-linguistics-course/issues/new?title=%E8%AE%BA%E6%96%87%E5%86%85%E5%AE%B9%E6%9D%83%E5%88%A9%E5%8F%8D%E9%A6%88)联系维护者，附上页面链接及涉及的内容；核实后立即移除相关内容。反馈帖公开可见，请勿填写个人信息。
+
+</aside>"""
+
+
+def guide_record(data):
+    links = [f'[原始发布记录]({data["source"]})']
+    for doi in data.get("doi", ()):
+        links.append(f'出版 DOI：[`{doi}`](https://doi.org/{doi})')
+    if doi := data.get("preprint"):
+        links.append(f'arXiv 预印本 DOI：[`{doi}`](https://doi.org/{doi})')
+    return (
+        '<div class="paper-guide-record" markdown="block">\n\n'
+        f'**英文题名：** {data["title"]}（{data["year"]}）\n\n'
+        + " · ".join(links) + "\n\n</div>"
+    )
+
+
 def on_page_markdown(markdown, *, page, config, files):
-    if MARKER not in markdown:
-        return markdown
     path = Path(page.file.src_uri)
-    if path.parent != Path("paper-parallel") or markdown.count(MARKER) != 1:
-        raise ValueError(f"Unexpected paper marker in {path}")
-    return markdown.replace(MARKER, reading(path.stem, page.url))
+    if path.parent == Path("paper-classics/reading"):
+        guides = json.loads((DATA / "guide-sources.json").read_text(encoding="utf-8"))
+        if entry := guides.get(path.stem):
+            header = re.search(r"^# .+$", markdown, flags=re.M)
+            if not header:
+                raise ValueError(f"No title in paper guide: {path}")
+            i = header.end()
+            markdown = markdown[:i] + "\n\n" + guide_record(entry) + markdown[i:]
+    if MARKER in markdown:
+        if path.parent != Path("paper-parallel") or markdown.count(MARKER) != 1:
+            raise ValueError(f"Unexpected paper marker in {path}")
+        markdown = markdown.replace(MARKER, reading(path.stem, page.url))
+    if path.name in {"paper-library.md", "paper-guides.md"} or path.parts[0] in {
+        "paper-classics", "paper-parallel"
+    }:
+        markdown = markdown.rstrip() + "\n\n" + READING_NOTICE + "\n"
+    return markdown

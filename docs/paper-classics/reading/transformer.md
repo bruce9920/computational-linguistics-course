@@ -17,7 +17,7 @@ Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Ai
 
 [从式 (1) 手算注意力](#scaled-dot-product){ .paper-jump }　[看消融实验](#ablation)
 
-<span class="paper-scope">按 arXiv 第 7 版精读，含原文短引与中译、5 张原图、4 张原表及关键公式。正文讲解是课程撰写的学术评析，不是全文译稿。</span>
+<span class="paper-scope">课程精读笔记，按 arXiv 第 7 版定位。站内收录自绘示意图和手算例，保留少量原文短引，不转载全文或原图表；每处读图提示均链接到论文 PDF 对应页。</span>
 
 </div>
 
@@ -36,12 +36,13 @@ Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Ai
 
 作者从一种**序列转写**任务出发：读一段源文，写另一段译文。请先分清两种“顺序”。一种是模型计算一句话的表示时，必须先算完前一个位置才能处理后一个；另一种是译文还没写出来，生成下一个词必须依赖已写的词。Transformer 拆掉了第一类循环依赖，并没有让第二类条件消失。
 
-<figure class="paper-original" id="original-figure-1" aria-labelledby="caption-figure-1">
-<div class="source-label"><strong>论文原件 · 图 1 · 编码器与解码器</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=3">Vaswani 等 · 第 3 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="图 1 · 编码器与解码器及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/figure-1.webp" alt="图 1 · 编码器与解码器。从左下角沿箭头向上读完整个源句；再从右下角读已生成的译文。横跨两边的箭头把源句表示送到解码器中间的注意力层。" width="762" height="1143" loading="lazy">
-</div>
-<figcaption id="caption-figure-1"><b>中文阅读提示：</b>从左下角沿箭头向上读完整个源句；再从右下角读已生成的译文。横跨两边的箭头把源句表示送到解码器中间的注意力层。</figcaption>
+**读原文：[图 1 · 编码器与解码器（PDF 第 3 页）](https://arxiv.org/pdf/1706.03762v7#page=3)。** 从左下角沿箭头向上读完整个源句；再从右下角读已生成的译文。横跨两边的箭头把源句表示送到解码器中间的注意力层。
+
+<figure class="course-drawing" markdown="block">
+
+![同一步译词：译文曾经写到哪里，解码器就只能从哪里读取；源句则完整可见。](../../assets/images/paper-study/transformer/visible-prefix.svg)
+
+<figcaption><b>课程自绘：</b>自设译例。右移输入中的 cancelled 位于未来位置，不能让当前查询看见。</figcaption>
 </figure>
 
 <div class="cl-parallel-pair" id="attention-types">
@@ -55,7 +56,7 @@ Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Ai
 </div>
 </div>
 
-图 1 里相似的方框实际在做三件事。假设源句是“今天停课”，目标句是 *Class is cancelled today*。
+[§3.2.3（PDF 第 5 页）](https://arxiv.org/pdf/1706.03762v7#page=5)描述了三种使用方式。图 1 里相似的方框实际在做三件事。假设源句是“今天停课”，目标句是 *Class is cancelled today*。
 
 | 图中位置 | 查询从哪里来 | 能向谁取信息 |
 | --- | --- | --- |
@@ -65,15 +66,9 @@ Ashish Vaswani、Noam Shazeer、Niki Parmar、Jakob Uszkoreit、Llion Jones、Ai
 
 为什么既要**右移**又要**遮挡**？训练时要预测 *cancelled*，这个位置作为输入放的是 *is*，而不是答案本身；同时还要挡住右边那个已经放入 *cancelled* 的输入位置。只做一件，答案仍可能泄露。训练时所有正确前缀已知，整批位置可以并行计算；真正生成时还不知道下一个词，需要逐步写。
 
-## §3.2.1 · 顺着原图手算一次 { #scaled-dot-product }
+## §3.2.1 · 把注意力从头算一次 { #scaled-dot-product }
 
-<figure class="paper-original wide-source" id="original-figure-2" aria-labelledby="caption-figure-2">
-<div class="source-label"><strong>论文原件 · 图 2 · 缩放点积与多头注意力</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=4">Vaswani 等 · 第 4 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="图 2 · 缩放点积与多头注意力及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/figure-2.webp" alt="图 2 · 缩放点积与多头注意力。左图自下往上读：Q 与 K 矩阵相乘、缩放、必要时遮挡、归一化，最后才引入 V。右图把相同流程放到多组不同的投影中。" width="1326" height="763" loading="lazy">
-</div>
-<figcaption id="caption-figure-2"><b>中文阅读提示：</b>左图自下往上读：Q 与 K 矩阵相乘、缩放、必要时遮挡、归一化，最后才引入 V。右图把相同流程放到多组不同的投影中。</figcaption>
-</figure>
+**读原文：[图 2 · 缩放点积与多头注意力（PDF 第 4 页）](https://arxiv.org/pdf/1706.03762v7#page=4)。** 左图自下往上读：Q 与 K 矩阵相乘、缩放、必要时遮挡、归一化，最后才引入 V。右图把相同流程放到多组不同的投影中。
 
 [原文式 (1) · 第 4 页](https://arxiv.org/pdf/1706.03762v7#page=4)把所有位置的计算叠在一起：
 
@@ -104,7 +99,7 @@ $$
 
 **为什么要除以根号？** 对照原文脚注 4。若两边分量独立、均值为 0、方差为 1，点积是 $d_k$ 个乘积之和，方差为 $d_k$。除以 $\sqrt{d_k}$ 后方差回到 1。这样做是为了减轻分数差距过大带来的 softmax 饱和；这里的独立性是假设，不是对任意训练后网络的测量结论。
 
-<details><summary>自检：如果位置二是未来词，直接把它的 V 改成 0 可以吗？</summary><p>不可以。只改值会得到约 1.462，因为位置二还占了 0.269 的权重。应在 softmax 之前把那个分数设为负无穷。于是权重变成 1 和 0，读出值才是 2。原图中 Mask 必须放在 SoftMax 前面，理由就在这里。</p></details>
+<details><summary>自检：如果位置二是未来词，直接把它的 V 改成 0 可以吗？</summary><p>不可以。只改值会得到约 1.462，因为位置二还占了 0.269 的权重。应在 softmax 之前把那个分数设为负无穷。于是权重变成 1 和 0，读出值才是 2。论文图 2 的 Mask 必须放在 SoftMax 前面，理由就在这里。</p></details>
 
 ## §3.2.2–3.4 · 八个头是八次重复吗？ { #multi-head }
 
@@ -143,12 +138,13 @@ $$
 
 ## §4–5 · “路径短”和“运算少”是两回事 { #complexity }
 
-<figure class="paper-original wide-source" id="original-table-1" aria-labelledby="caption-table-1">
-<div class="source-label"><strong>论文原件 · 表 1 · 路径长度与计算量</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=6">Vaswani 等 · 第 6 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="表 1 · 路径长度与计算量及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/table-1.webp" alt="表 1 · 路径长度与计算量。第二列是每层复杂度，第三列是必须串行的操作量，最后一列才是最长路径。不要把三列混成一个“快”。" width="1326" height="424" loading="lazy">
-</div>
-<figcaption id="caption-table-1"><b>中文阅读提示：</b>第二列是每层复杂度，第三列是必须串行的操作量，最后一列才是最长路径。不要把三列混成一个“快”。</figcaption>
+**读原文：[表 1 · 路径长度与计算量（PDF 第 6 页）](https://arxiv.org/pdf/1706.03762v7#page=6)。** 第二列是每层复杂度，第三列是必须串行的操作量，最后一列才是最长路径。不要把三列混成一个“快”。
+
+<figure class="course-drawing" markdown="block">
+
+![从三个位置扩到六个位置时，全局注意力打分表由九格扩到三十六格。](../../assets/images/paper-study/transformer/score-growth.svg)
+
+<figcaption><b>课程自绘：</b>自设序列长度。每格是一对查询和键的分数；这里只数打分格子，不是计时。</figcaption>
 </figure>
 
 令 $n$ 为序列长度、$d$ 为表示维数。表中的全局自注意力项是 $O(n^2d)$，循环层是 $O(nd^2)$。若 $n$ 从 100 变为 200，注意力打分矩阵从一万个格子增至四万个。两个相隔很远的词在一层内就可直接联系，不代表序列加长没有代价；这张表也不是整套模型真实用时的测量。
@@ -163,67 +159,38 @@ $$
 
 ## §6 · 先认清哪张表能回答哪一个问题 { #ablation }
 
-<figure class="paper-original wide-source" id="original-table-2" aria-labelledby="caption-table-2">
-<div class="source-label"><strong>论文原件 · 表 2 · 机器翻译测试结果</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=8">Vaswani 等 · 第 8 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="表 2 · 机器翻译测试结果及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/table-2.webp" alt="表 2 · 机器翻译测试结果。同看英译德列：基础版 27.3、大模型 28.4，相差 1.1 BLEU。这里是 newstest2014 测试集，不能与表 3 的开发集分数直接相减。" width="1326" height="596" loading="lazy">
-</div>
-<figcaption id="caption-table-2"><b>中文阅读提示：</b>同看英译德列：基础版 27.3、大模型 28.4，相差 1.1 BLEU。这里是 newstest2014 测试集，不能与表 3 的开发集分数直接相减。</figcaption>
-</figure>
+**读原文：[表 2 · 机器翻译测试结果（PDF 第 8 页）](https://arxiv.org/pdf/1706.03762v7#page=8)。** 同看英译德列：基础版 27.3、大模型 28.4，相差 1.1 BLEU。这里是 newstest2014 测试集，不能与表 3 的开发集分数直接相减。
 
-<figure class="paper-original wide-source" id="original-table-3" aria-labelledby="caption-table-3">
-<div class="source-label"><strong>论文原件 · 表 3 · 结构消融</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=9">Vaswani 等 · 第 9 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="表 3 · 结构消融及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/table-3.webp" alt="表 3 · 结构消融。看列 h，先取基础行的八头 25.8，再读 (A) 组的一头 24.9、十六头 25.8、三十二头 25.4。横向同时看每头宽度。" width="1326" height="1054" loading="lazy">
-</div>
-<figcaption id="caption-table-3"><b>中文阅读提示：</b>看列 h，先取基础行的八头 25.8，再读 (A) 组的一头 24.9、十六头 25.8、三十二头 25.4。横向同时看每头宽度。</figcaption>
-</figure>
+**读原文：[表 3 · 结构消融（PDF 第 9 页）](https://arxiv.org/pdf/1706.03762v7#page=9)。** 看列 h，先取基础行的八头 25.8，再读 (A) 组的一头 24.9、十六头 25.8、三十二头 25.4。横向同时看每头宽度。
 
 **“头越多越好”经得起这张表吗？** 从 1 到 8 确实提高了 0.9 BLEU，但从 8 到 16 没有提高，32 头还下降了。并且随着头数增加，每头宽度在减小。实验比较的是这一组总宽度受限的方案，不能把结论推广为任意网络的最佳头数。
 
 看 (E) 行，可学习的位置向量得到 25.7，基础版为 25.8。两个数非常接近，只能说在这项开发集实验中差别很小，不能证明两者在更长句子上也一样。
 
-<figure class="paper-original wide-source" id="original-table-4" aria-labelledby="caption-table-4">
-<div class="source-label"><strong>论文原件 · 表 4 · 英语成分句法分析</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=10">Vaswani 等 · 第 10 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="表 4 · 英语成分句法分析及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/table-4.webp" alt="表 4 · 英语成分句法分析。先看训练条件，再看 WSJ 第 23 节上的 F1。同为四层 Transformer，只用 WSJ 时是 91.3，半监督时是 92.7。" width="1326" height="574" loading="lazy">
-</div>
-<figcaption id="caption-table-4"><b>中文阅读提示：</b>先看训练条件，再看 WSJ 第 23 节上的 F1。同为四层 Transformer，只用 WSJ 时是 91.3，半监督时是 92.7。</figcaption>
-</figure>
+**读原文：[表 4 · 英语成分句法分析（PDF 第 10 页）](https://arxiv.org/pdf/1706.03762v7#page=10)。** 先看训练条件，再看 WSJ 第 23 节上的 F1。同为四层 Transformer，只用 WSJ 时是 91.3，半监督时是 92.7。
 
 最后一张表换了任务：比较的是预测成分与参考成分的匹配，不再是译文的 BLEU。作者把句法树写成可生成的序列，测试这种结构能否迁移到翻译以外。读到 92.7 时应同时记住训练条件，不把它当成只用树库就能达到的分数。
 
 ## 附图 · 一条注意力连线能证明什么？ { #attention-plots }
 
-<figure class="paper-original wide-source" id="original-figure-3" aria-labelledby="caption-figure-3">
-<div class="source-label"><strong>论文原件 · 图 3 · 远距离依赖</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=13">Vaswani 等 · 第 13 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="图 3 · 远距离依赖及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/figure-3.webp" alt="图 3 · 远距离依赖。这里只展示了从 making 出发的注意力。观察跨过多个词、连向 more difficult 的线，不要把它误读为所有位置的完整矩阵。" width="1326" height="859" loading="lazy">
-</div>
-<figcaption id="caption-figure-3"><b>中文阅读提示：</b>这里只展示了从 making 出发的注意力。观察跨过多个词、连向 more difficult 的线，不要把它误读为所有位置的完整矩阵。</figcaption>
-</figure>
+**读原文：[图 3 · 远距离依赖（PDF 第 13 页）](https://arxiv.org/pdf/1706.03762v7#page=13)。** 这里只展示了从 making 出发的注意力。观察跨过多个词、连向 more difficult 的线，不要把它误读为所有位置的完整矩阵。
 
-<figure class="paper-original wide-source" id="original-figure-4" aria-labelledby="caption-figure-4">
-<div class="source-label"><strong>论文原件 · 图 4 · 代词回指</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=14">Vaswani 等 · 第 14 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="图 4 · 代词回指及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/figure-4.webp" alt="图 4 · 代词回指。下半幅只保留 its 这个查询。两个头分别突出了 Law 和 application，连起来可提出一个有关领属与回指的假设。" width="1326" height="1898" loading="lazy">
-</div>
-<figcaption id="caption-figure-4"><b>中文阅读提示：</b>下半幅只保留 its 这个查询。两个头分别突出了 Law 和 application，连起来可提出一个有关领属与回指的假设。</figcaption>
-</figure>
+**读原文：[图 4 · 代词回指（PDF 第 14 页）](https://arxiv.org/pdf/1706.03762v7#page=14)。** 下半幅只保留 its 这个查询。两个头分别突出了 Law 和 application，连起来可提出一个有关领属与回指的假设。
 
-<figure class="paper-original wide-source" id="original-figure-5" aria-labelledby="caption-figure-5">
-<div class="source-label"><strong>论文原件 · 图 5 · 不同头的结构偏好</strong><a href="https://arxiv.org/pdf/1706.03762v7#page=15">Vaswani 等 · 第 15 页</a></div>
-<div class="source-viewport" tabindex="0" role="region" aria-label="图 5 · 不同头的结构偏好及英文原注，可横向滑动">
-<img src="../../../assets/images/paper-originals/transformer/figure-5.webp" alt="图 5 · 不同头的结构偏好。同一句、同一层的两个头画出了不同的连线模式。比较颜色之前要确认查询和键在哪一侧。" width="1326" height="1860" loading="lazy">
-</div>
-<figcaption id="caption-figure-5"><b>中文阅读提示：</b>同一句、同一层的两个头画出了不同的连线模式。比较颜色之前要确认查询和键在哪一侧。</figcaption>
+**读原文：[图 5 · 不同头的结构偏好（PDF 第 15 页）](https://arxiv.org/pdf/1706.03762v7#page=15)。** 同一句、同一层的两个头画出了不同的连线模式。比较颜色之前要确认查询和键在哪一侧。
+
+<figure class="course-drawing" markdown="block">
+
+![自拟对照句把 它 前的动物从 猫 换成 狗，比较一个头的关注位置，并用干预验证预测是否改变。](../../assets/images/paper-study/transformer/attention-probe.svg)
+
+<figcaption><b>课程自绘：</b>课程自拟检验方案，不是论文的注意力权重或实验结果。</figcaption>
 </figure>
 
 <details><summary>能否据此断言某个头专门负责回指？</summary><p>还不能。挑一个可检验的说法：若这个头稳定追踪先行词，那么更换名词、改变干扰词的位置后，连线应跟着正确的先行词移动。需要在多句标注数据上比较，还可以检查屏蔽这个头时真正的预测是否改变。几幅可视化本身不能完成这些检验。</p></details>
 
 ## 出处与使用范围 { #credits }
 
-Vaswani 等，*Attention Is All You Need*，2017。[论文第 7 版首页的图表授权](https://arxiv.org/pdf/1706.03762v7#page=1)允许在明确署名的学术或新闻作品中复现图表。本页作为学术教学评析，依 Google 的该项许可复现图 1–5 和表 1–4，原注一并保留，仅裁去页面周围内容并转为图片。该授权仅针对图表，不代表论文全文开放转载；原图表不适用本仓库代码许可。短引译文、算例和评析由课程编写。
+Vaswani 等，*Attention Is All You Need*，2017。[论文版本记录](https://arxiv.org/abs/1706.03762v7) · [英文原文 PDF](https://arxiv.org/pdf/1706.03762v7)。站内提供课程笔记、自绘示意图、必要短引和原文入口；涉及论文的结构、公式和实验数据，均可通过就近的页码链接核对。站内短引及页码供对照；本站内容仅供学习交流；如有权利问题，请通过[仓库联系维护者](https://github.com/bruce9920/computational-linguistics-course/issues)。
 
 接着读 [BERT：怎样把 Transformer 编码器用于预训练？](../../paper-parallel/bert.md#sec-3-1-pair-4)
 
