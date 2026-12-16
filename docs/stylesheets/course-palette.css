@@ -1,0 +1,148 @@
+/* Course surfaces and controls. Source figures and data encodings keep their own colors. */
+[data-md-color-scheme="default"] {
+  --cl-paper: #f6f4ee;
+  --cl-ink: #202e28;
+  --cl-muted: #506056;
+  --cl-line: #d9dacf;
+  --cl-control-line: #687c70;
+  --cl-ui-surface: #fffdf8;
+  --cl-ui-surface-soft: #f1eee5;
+  --cl-ui-accent: #245849;
+  --cl-ui-shadow: 0 12px 36px #233b2e0b;
+  --cl-copper: #875427;
+  --cl-paper-note: #faf0dd;
+  --cl-paper-translation: #eef3e9;
+  --cl-selected: #deecdf;
+  --cl-selected-text: #204639;
+  --cl-correct: #e6f0e3;
+  --cl-correct-text: #275635;
+  --cl-error: #923d34;
+  --cl-code: #eceee5;
+  --md-default-fg-color--light: #4c5e52;
+  --md-default-fg-color--lighter: #68756b;
+  --md-primary-fg-color--light: #366555;
+  --md-primary-fg-color--dark: #132f27;
+  --md-default-bg-color--light: #f6f4eeb3;
+  --md-default-bg-color--lighter: #f6f4ee4d;
+  --md-default-bg-color--lightest: #f6f4ee1f;
+  --md-footer-bg-color: #1c3c32;
+  --md-footer-bg-color--dark: #122a22;
+}
+[data-md-color-scheme="slate"] {
+  --cl-paper: #101e19;
+  --cl-ink: #e7eee5;
+  --cl-muted: #b8c8be;
+  --cl-line: #384e43;
+  --cl-control-line: #849d8f;
+  --cl-ui-surface: #192b23;
+  --cl-ui-surface-soft: #22382e;
+  --cl-ui-accent: #abd9c3;
+  --cl-ui-shadow: 0 12px 36px #00000028;
+  --cl-copper: #e9c18d;
+  --cl-paper-note: #342d22;
+  --cl-paper-translation: #22372d;
+  --cl-selected: #284b3c;
+  --cl-selected-text: #e4f3e9;
+  --cl-correct: #273e2b;
+  --cl-correct-text: #c1e1bd;
+  --cl-error: #f5a79e;
+  --cl-code: #24362e;
+  --md-default-fg-color--light: #b7c8bd;
+  --md-default-fg-color--lighter: #a1b5a8;
+  --md-primary-fg-color--light: #366555;
+  --md-primary-fg-color--dark: #10251d;
+  --md-default-bg-color--light: #101e19b3;
+  --md-default-bg-color--lighter: #101e194d;
+  --md-default-bg-color--lightest: #101e191f;
+  --md-footer-bg-color: #132720;
+  --md-footer-bg-color--dark: #0d1c16;
+}
+:is([data-md-color-scheme="default"], [data-md-color-scheme="slate"])[data-md-color-primary] {
+  --cl-ui-border: var(--cl-line);
+  --cl-ui-text: var(--cl-ink);
+  --cl-ui-muted: var(--cl-muted);
+  --cl-pine: #1c4034;
+  --cl-action: #245849;
+  --cl-on-pine: #f9f6ed;
+  --md-default-bg-color: var(--cl-paper);
+  --md-default-fg-color: var(--cl-ink);
+  --md-default-fg-color--lightest: var(--cl-line);
+  --md-primary-fg-color: var(--cl-pine);
+  --md-primary-bg-color: var(--cl-on-pine);
+  --md-primary-bg-color--light: #e2ebe0;
+  --md-accent-fg-color: var(--cl-ui-accent);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--cl-ui-accent) 10%, transparent);
+  --md-accent-bg-color: var(--cl-ui-surface);
+  --md-accent-bg-color--light: var(--cl-ui-surface-soft);
+  --md-footer-fg-color: #f9f6ed;
+  --md-footer-fg-color--light: #e1e9df;
+  --md-footer-fg-color--lighter: #b9cbbf;
+  --md-typeset-color: var(--cl-ink);
+  --md-typeset-a-color: var(--cl-ui-accent);
+  --md-code-fg-color: var(--cl-ink);
+  --md-code-bg-color: var(--cl-code);
+  --md-typeset-table-color: var(--cl-line);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--cl-ui-accent) 6%, var(--cl-ui-surface));
+}
+.md-header { box-shadow: 0 4px 20px #142a201c; }
+.md-tabs { background: var(--cl-ui-surface); color: var(--cl-ui-text); border-color: var(--cl-line); }
+.md-tabs .md-tabs__link { color: var(--cl-muted); opacity: 1; }
+.md-tabs .md-tabs__link--active, .md-tabs .md-tabs__link:hover { color: var(--cl-ui-accent); }
+.md-header .md-search__form { border-color: #e3ede05c; }
+.md-header :is(a, button, label, input):focus-visible { outline: 2px solid #eac48e; outline-offset: 2px; }
+.md-search__output :is(a, button):focus-visible, .md-main :is(a, button, select, input, summary):focus-visible {
+  outline: 2px solid var(--cl-ui-accent);
+  outline-offset: 2px;
+}
+.md-typeset table:not([class]) th { background: var(--cl-ui-surface-soft); }
+.md-typeset .grid.cards > :is(ul, ol) > li { background: var(--cl-ui-surface); box-shadow: 0 5px 22px #20372b0c; }
+.md-typeset :is(.cl-hero, .cl-lesson-hero) {
+  background: linear-gradient(120deg, #152f27, #275345);
+  color: var(--cl-on-pine);
+  box-shadow: 0 14px 34px #162e2420;
+}
+.md-typeset :is(.cl-hero, .cl-lesson-hero) .cl-eyebrow { color: #ebc58c; }
+.md-typeset .cl-hero .md-button--primary { color: #183f32; background: #e3eee1; border-color: #e3eee1; }
+.md-typeset .cl-flow strong { color: var(--cl-ui-accent); }
+.md-typeset .md-button--primary:not(.cl-syntax-band .md-button--primary, .cl-hero .md-button--primary),
+.cl-primary, .cl-quiz-actions .cl-primary {
+  background: var(--cl-action);
+  color: var(--cl-on-pine);
+  border-color: var(--cl-action);
+}
+.md-typeset .md-button:not(.md-button--primary, .cl-hero .md-button) { color: var(--cl-ui-accent); }
+:is(.cl-widget, .cl-quiz) { background: var(--cl-ui-surface-soft); }
+.cl-widget :is(.cl-button, .cl-input), .cl-quiz [data-option] { border-color: var(--cl-control-line); }
+.cl-widget .cl-button:is(.is-active, .is-selected),
+.cl-widget .cl-design-switch .cl-button.is-active,
+.cl-quiz .cl-question [data-option].is-selected {
+  color: var(--cl-selected-text);
+  background: var(--cl-selected);
+  border-color: var(--cl-ui-accent);
+}
+.cl-quiz .cl-question [data-option].is-answer, .cl-state-track span.is-current {
+  color: var(--cl-correct-text);
+  background: var(--cl-correct);
+  border-color: var(--cl-correct-text);
+}
+.cl-question.is-correct { border-left-color: var(--cl-correct-text); }
+.cl-question.is-wrong { border-left-color: var(--cl-error); }
+.cl-result, .cl-result p, .cl-derivation-output { color: var(--cl-ink); background: var(--cl-ui-surface); }
+.cl-result-title { color: var(--cl-ink); }
+.cl-result-label { color: var(--cl-muted); }
+.cl-token-row span, .cl-state-track span { color: var(--cl-selected-text); background: var(--cl-selected); }
+.cl-explanation { background: var(--cl-paper-translation); }
+.cl-widget :is(.cl-button, .cl-primary, select, input):focus-visible, .cl-quiz button:focus-visible {
+  outline-color: var(--cl-ui-accent);
+}
+:is([data-md-color-scheme="default"], [data-md-color-scheme="slate"])
+:is(.paper-index, .paper-more, .md-typeset:has(.paper-intro, .classic-study-marker)) {
+  --read-accent: var(--cl-ui-accent);
+  --read-ink: var(--cl-ink);
+  --read-rule: var(--cl-line);
+  --read-mint: var(--cl-paper-translation);
+  --read-sheet: var(--cl-ui-surface);
+  --read-gold: var(--cl-copper);
+  --read-note: var(--cl-paper-note);
+}
+.md-typeset .paper-intro { border-bottom-color: var(--cl-copper); }

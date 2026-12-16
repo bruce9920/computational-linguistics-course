@@ -74,6 +74,7 @@ extra_css:
   - stylesheets/attention-visual-lab.css
   - stylesheets/paper-reader.css
   - stylesheets/classic-study.css
+  - stylesheets/course-palette.css
 extra_javascript:
   - javascripts/day4-examples.js
   - javascripts/course-interactions.js
